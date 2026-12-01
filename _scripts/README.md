@@ -41,3 +41,4 @@ python3 _scripts/01_baixar_fontes.py                 # só baixa o que falta; co
 - Radicais por nível da lista drkameleon, “peças novas” (§3)
   e a lista de 13 pares opostos: ainda sem script.
 - Tons de Zhang e Lai (2010) e demais números de artigos são citações, não contagens; ficam só na pesquisa.
+- `gerar_pagina.py`: gera o `index.html` (página do GitHub Pages) a partir do roteiro; rodar de novo quando o roteiro mudar.
