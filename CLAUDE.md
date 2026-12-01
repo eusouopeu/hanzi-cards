@@ -15,4 +15,4 @@ Dados: toda contagem nova vira script em `_scripts/` (log em `_logs/`, fontes so
 
 Site de prática das falas: `~/Codigos/web/hsk4-oral` (público, GitHub Pages https://eusouopeu.github.io/hsk4-oral/). Mudou o roteiro .docx, rodar `python3 scripts/extrair_frases.py "<roteiro>.docx"` lá e dar push.
 
-Repositório: `github.com/eusouopeu/hsk-4` (privado), para trabalhar em mais de um computador. Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`, para a versão mais nova nunca ficar presa num computador só. O Figma já vive na nuvem; o repositório guarda roteiro, dados, scripts e docs.
+Repositório: `github.com/eusouopeu/hsk-4` (público; página em https://eusouopeu.github.io/hsk-4/, gerada por `_scripts/gerar_pagina.py`, rodar de novo quando o roteiro mudar), para trabalhar em mais de um computador. Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`, para a versão mais nova nunca ficar presa num computador só. O Figma já vive na nuvem; o repositório guarda roteiro, dados, scripts e docs.
