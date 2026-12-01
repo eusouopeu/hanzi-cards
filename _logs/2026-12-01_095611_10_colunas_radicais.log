@@ -1,0 +1,64 @@
+Script: _scripts/10_colunas_radicais.py
+SHA-256 do script: d3eba331157a86c8358817a989ce08667cbb91c446153aa56bf8457646a94487
+Início: 2026-12-01 09:56:11
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/tongyong_guifan_nivel1.txt  sha256=79a6c710013cc86617d5db65871f59b2d67dee72415d380a2cc7145a51450fe4
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+Colunas completas (2 fonéticos × 3 radicais): 1883
+Escolha: 16 de 18 caracteres no HSK 1-4
+  fonéticos 京 青 × radicais 忄 日 讠: 惊情 · 景晴 · 谅请  (níveis 4 2 4 2 4 1)
+  fonéticos 古 方 × radicais 亻 户 攵: 估仿 · 居房 · 故放  (níveis 4 5 3 2 3 3)
+  fonéticos 各 奇 × radicais 宀 木 马: 客寄 · 格椅 · 骆骑  (níveis 1 4 4 1 7 3)
+
+Melhores colunas candidatas:
+  6/6 · 京 青 × 忄 日 讠: 惊情 · 景晴 · 谅请
+  5/6 · 乍 青 × 忄 日 讠: 怎情 · 昨晴 · 诈请
+  5/6 · 舌 青 × 忄 氵 讠: 恬情 · 活清 · 话请
+  5/6 · 乍 京 × 忄 日 讠: 怎惊 · 昨景 · 诈谅
+  5/6 · 古 方 × 亻 户 攵: 估仿 · 居房 · 故放
+  5/6 · 各 奇 × 宀 木 马: 客寄 · 格椅 · 骆骑
+  5/6 · 奇 子 × 亻 宀 木: 倚仔 · 寄字 · 椅李
+  5/6 · 斩 青 × 忄 日 氵: 惭情 · 暂晴 · 渐清
+  5/6 · 京 隹 × 冫 扌 讠: 凉准 · 掠推 · 谅谁
+  5/6 · 每 青 × 忄 氵 讠: 悔情 · 海清 · 诲请
+  5/6 · 者 青 × 日 犭 讠: 暑晴 · 猪猜 · 诸请
+  5/6 · 舌 隹 × 扌 氵 讠: 括推 · 活淮 · 话谁
+  5/6 · 且 工 × 力 氵 纟: 助功 · 沮江 · 组红
+  5/6 · 古 方 × 户 攵 艹: 居房 · 故放 · 苦芳
+  5/6 · 每 青 × 忄 日 氵: 悔情 · 晦晴 · 海清
+  5/6 · 者 青 × 日 犭 目: 暑晴 · 猪猜 · 睹睛
+  5/6 · 付 佥 × ⺮ 月 阝: 符签 · 腐脸 · 附险
+  5/6 · 昜 立 × 土 扌 氵: 场垃 · 扬拉 · 汤泣
+  4/6 · 乍 门 × 亻 口 忄: 作们 · 咋问 · 怎闷
+  4/6 · 殳 舌 × 扌 氵 讠: 投括 · 没活 · 设话
+  4/6 · 交 佥 × 月 木 阝: 胶脸 · 校检 · 郊险
+  4/6 · 古 方 × 女 户 攵: 姑妨 · 居房 · 故放
+  4/6 · 只 隹 × 禾 纟 讠: 积稚 · 织维 · 识谁
+  4/6 · 者 青 × 日 目 讠: 暑晴 · 睹睛 · 诸请
+  4/6 · 艮 青 × 忄 犭 目: 恨情 · 狠猜 · 眼睛
+  4/6 · 交 工 × 木 纟 车: 校杠 · 绞红 · 较轻
+  4/6 · 古 方 × 月 户 攵: 胡肪 · 居房 · 故放
+  4/6 · 各 奇 × 宀 木 田: 客寄 · 格椅 · 略畸
+  4/6 · 少 马 × 口 女 石: 吵吗 · 妙妈 · 砂码
+  4/6 · 戋 艮 × 木 ⻊ 钅: 栈根 · 践跟 · 钱银
+  4/6 · 不 艮 × 土 忄 木: 坏垦 · 怀恨 · 杯根
+  4/6 · 主 舌 × 亻 扌 氵: 住舍 · 拄括 · 注活
+  4/6 · 乍 九 × 亻 日 穴: 作仇 · 昨旭 · 窄究
+  4/6 · 交 佥 × 月 攵 木: 胶脸 · 效敛 · 校检
+  4/6 · 交 及 × 口 木 纟: 咬吸 · 校极 · 绞级
+  4/6 · 交 工 × 攵 木 车: 效攻 · 校杠 · 较轻
+  4/6 · 交 艮 × 木 ⻊ 阝: 校根 · 跤跟 · 郊限
+  4/6 · 佥 其 × ⺮ 月 木: 签箕 · 脸期 · 检棋
+  4/6 · 分 合 × 扌 皿 纟: 扮拿 · 盆盒 · 纷给
+  4/6 · 只 周 × 禾 纟 讠: 积稠 · 织绸 · 识调
+SAÍDA    _dados/planilhas/colunas_radicais.xlsx  sha256=2199e82504265523a56056d129b3caa17bfdadcd2793c810417ec34e6d91620d
+
+Fim: 2026-12-01 09:56:14

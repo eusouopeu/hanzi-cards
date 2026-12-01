@@ -1,0 +1,34 @@
+Script: _scripts/11_conexoes_hsk.py
+SHA-256 do script: a99e6d01bc370ee3f4adb7e3df2b56b94f5b71ac43489b56eecc66d1523a3e19
+Início: 2026-12-01 11:13:53
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: ['6']
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  _dados/brutos/makemeahanzi_graphics.txt  sha256=a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee
+Caracteres distintos: 2632 · sem traços no Make Me a Hanzi: nenhum
+Palavras HSK 1-6: 4993 · com 2+ caracteres: 4296
+Corte do 15º lugar: 27 conexões · empatados que ficaram de fora: nenhum
+不: HSK1 2 HSK2 0 HSK3 0 HSK4 8 HSK5 19 HSK6 37 · total 66 · traços 4 · média palavras 19.9 · 不客气 对不起 不但 不过 不得不 不管 不仅 差不多 来不及 受不了 不必 不断 不见得 不耐烦 不要紧 不安 不得了 不好意思 不免 不然 不如 不足 怪不得 看不起 了不起 忍不住 舍不得 说不定 要不 爱不释手 巴不得 不顾 不愧 不料 不像话 不屑一顾 不得已 不妨 不敢当 不禁 不堪 不可思议 不时 不惜 不相上下 不言而喻 不由得 不择手段 不止 层出不穷 川流不息 从容不迫 大不了 得不偿失 供不应求 恨不得 刻不容缓 络绎不绝 迫不及待 锲而不舍 滔滔不绝 微不足道 无微不至 要不然 一丝不苟 有条不紊
+子: HSK1 4 HSK2 2 HSK3 8 HSK4 12 HSK5 22 HSK6 8 · total 56 · traços 3 · média palavras 12.2 · 杯子 儿子 椅子 桌子 孩子 妻子 鼻子 电子 句子 裤子 筷子 帽子 盘子 裙子 肚子 个子 盒子 猴子 饺子 镜子 瓶子 狮子 孙子 袜子 样子 叶子 包子 被子 脖子 叉子 池子 尺子 鸽子 管子 夹子 桔子 嗓子 扇子 勺子 绳子 梳子 兔子 王子 屋子 小伙子 一辈子 影子 竹子 辫子 钩子 面子 曲子 嫂子 亭子 种子 子弹
+心: HSK1 0 HSK2 0 HSK3 4 HSK4 5 HSK5 13 HSK6 20 · total 42 · traços 4 · média palavras 13.9 · 担心 放心 关心 小心 粗心 耐心 伤心 心情 信心 爱心 操心 点心 核心 灰心 决心 开心 热心 心理 心脏 虚心 中心 专心 称心如意 成心 当心 恶心 甘心 狠心 精心 良心 齐心协力 上进心 小心翼翼 心得 心灵 心态 心疼 心血 心眼儿 野心 衷心 重心
+发: HSK1 0 HSK2 0 HSK3 3 HSK4 5 HSK5 10 HSK6 21 · total 39 · traços 5 · média palavras 13.6 · 发烧 发现 头发 出发 发生 发展 理发 沙发 发表 发愁 发达 发抖 发挥 发明 发票 发言 开发 启发 颁发 爆发 迸发 发布 发财 发呆 发动 发火 发觉 发射 发誓 发行 发炎 发扬 发育 激发 揭发 批发 散发 蒸发 自发
+气: HSK1 2 HSK2 0 HSK3 1 HSK4 4 HSK5 5 HSK6 26 · total 38 · traços 4 · média palavras 13.3 · 不客气 天气 生气 空气 力气 脾气 气候 气氛 小气 勇气 语气 运气 喘气 风气 服气 福气 和气 娇气 口气 理直气壮 气概 气功 气魄 气色 气势 气味 气象 气压 神气 叹气 淘气 天然气 泄气 氧气 朝气蓬勃 争气 正气 志气
+人: HSK1 0 HSK2 2 HSK3 2 HSK4 1 HSK5 13 HSK6 16 · total 34 · traços 2 · média palavras 9.1 · 男人 女人 别人 客人 人民币 敌人 个人 工人 人才 人口 人类 人生 人事 人物 人员 私人 行人 主人 本人 当事人 丢人 法人 风土人情 夫人 迷人 人道 人格 人工 人家 人间 人士 人为 人性 人质
+动: HSK1 0 HSK2 1 HSK3 1 HSK4 5 HSK5 7 HSK6 20 · total 34 · traços 6 · média palavras 14.4 · 运动 动物 动作 感动 活动 激动 主动 动画片 劳动 生动 行动 移动 振动 自动 被动 冲动 调动 动荡 动机 动静 动力 动脉 动身 动手 动态 动员 发动 反动 鼓动 轰动 机动 惊动 举动 无动于衷
+实: HSK1 0 HSK2 0 HSK3 1 HSK4 4 HSK5 13 HSK6 16 · total 34 · traços 8 · média palavras 16.7 · 其实 诚实 确实 实际 实在 果实 结实 老实 实话 实践 实习 实现 实行 实验 实用 事实 现实 真实 充实 坚实 落实 名副其实 朴实 切实 实惠 实力 实施 实事求是 实质 踏实 务实 扎实 证实 忠实
+理: HSK1 0 HSK2 0 HSK3 1 HSK4 5 HSK5 11 HSK6 17 · total 34 · traços 11 · média palavras 21.1 · 经理 管理 理发 理解 理想 整理 办理 处理 道理 地理 合理 理论 理由 物理 心理 真理 总理 代理 理睬 理所当然 理直气壮 理智 岂有此理 清理 情理 审理 生理 条理 推理 无理取闹 修理 原理 治理 助理
+力: HSK1 0 HSK2 0 HSK3 1 HSK4 4 HSK5 5 HSK6 22 · total 32 · traços 2 · média palavras 13.6 · 努力 力气 能力 巧克力 压力 尽力 精力 力量 魅力 权力 暴力 吃力 得力 动力 活力 竭尽全力 力所能及 力图 力争 魄力 齐心协力 潜力 全力以赴 实力 势力 视力 威力 无能为力 毅力 致力于 智力 自力更生
+生: HSK1 3 HSK2 2 HSK3 1 HSK4 6 HSK5 7 HSK6 13 · total 32 · traços 5 · média palavras 13.8 · 先生 学生 医生 生病 生日 生气 出生 发生 生活 生命 研究生 做生意 产生 花生 陌生 人生 生产 生动 卫生间 诞生 生存 生机 生理 生疏 生态 生物 生效 生锈 生育 天生 维生素 自力更生
+一: HSK1 0 HSK2 2 HSK3 7 HSK4 1 HSK5 7 HSK6 12 · total 29 · traços 1 · média palavras 12.1 · 第一 一起 一定 一共 一会儿 一样 一般 一边 一直 一切 统一 万一 唯一 一辈子 一旦 一路 一致 不屑一顾 一流 一度 一贯 一律 一目了然 一向 一再 一帆风顺 一举两得 一如既往 一丝不苟
+成: HSK1 0 HSK2 0 HSK3 2 HSK4 5 HSK5 10 HSK6 12 · total 29 · traços 6 · média palavras 14.9 · 成绩 完成 成功 成熟 成为 养成 组成 成分 成果 成就 成立 成语 成长 构成 形成 赞成 造成 成本 成交 成天 成效 成心 成员 达成 合成 急于求成 落成 现成 相辅相成
+意: HSK1 0 HSK2 1 HSK3 4 HSK4 5 HSK5 4 HSK6 14 · total 28 · traços 13 · média palavras 22.1 · 意思 满意 同意 愿意 注意 得意 故意 意见 主意 做生意 不好意思 特意 意外 意义 称心如意 大意 乐意 任意 示意 随意 玩意儿 意料 意识 意图 意味着 意向 意志 在意
+分: HSK1 1 HSK2 0 HSK3 0 HSK4 3 HSK5 7 HSK6 16 · total 27 · traços 4 · média palavras 11.7 · 分钟 部分 分之 十分 成分 充分 分别 分布 分配 分析 过分 百分点 处分 分辨 分寸 分红 分解 分裂 分泌 分明 分歧 分散 分手 分量 划分 区分 万分
+SAÍDA    _dados/planilhas/conexoes_hsk1a6.xlsx  sha256=56f4116efd50fddcd57aa91e9bdc598f53a8155de96bdbac50c862f2d31581e9
+
+Fim: 2026-12-01 11:13:53

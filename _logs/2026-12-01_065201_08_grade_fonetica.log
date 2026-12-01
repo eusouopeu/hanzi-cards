@@ -1,0 +1,85 @@
+Script: _scripts/08_grade_fonetica.py
+SHA-256 do script: 9eff6c197e89d892db6988e8f4a7b901c8d1dde2ad594bb669606953b5b35ef8
+Início: 2026-12-01 06:52:01
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/tongyong_guifan_nivel1.txt  sha256=79a6c710013cc86617d5db65871f59b2d67dee72415d380a2cc7145a51450fe4
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+3.500 comuns: 2156 casas fonético × semântico
+  grades 4 × 4: 1
+    fonéticos 尚 昜 莫 隹 · semânticos 土 扌 木 氵 · 12 no HSK, 16 nos 3.500 · 堂掌棠淌 | 场扬杨汤 | 墓摸模漠 | 堆推椎淮
+  grades 4 × 3: 419
+    fonéticos 仓 肖 舌 齐 · semânticos 刂 扌 氵 · 12 no HSK, 12 nos 3.500 · 创抢沧 | 削捎消 | 刮括活 | 剂挤济
+    fonéticos 主 仓 肖 莫 · semânticos 扌 木 氵 · 12 no HSK, 12 nos 3.500 · 拄柱注 | 抢枪沧 | 捎梢消 | 摸模漠
+    fonéticos 丁 分 垂 少 · semânticos 口 扌 目 · 11 no HSK, 12 nos 3.500 · 叮打盯 | 吩扮盼 | 唾捶睡 | 吵抄省
+    fonéticos 圭 少 曷 肖 · semânticos 口 扌 氵 · 11 no HSK, 12 nos 3.500 · 哇挂洼 | 吵抄沙 | 喝揭渴 | 哨捎消
+    fonéticos 仓 少 曷 肖 · semânticos 口 扌 氵 · 11 no HSK, 12 nos 3.500 · 呛抢沧 | 吵抄沙 | 喝揭渴 | 哨捎消
+  grades 3 × 4: 15
+    fonéticos 少 甫 肖 · semânticos 口 扌 氵 钅 · 11 no HSK, 12 nos 3.500 · 吵抄沙钞 | 哺捕浦铺 | 哨捎消销
+    fonéticos 昜 莫 隹 · semânticos 土 扌 木 氵 · 10 no HSK, 12 nos 3.500 · 场扬杨汤 | 墓摸模漠 | 堆推椎淮
+    fonéticos 尚 莫 隹 · semânticos 土 巾 扌 木 · 10 no HSK, 12 nos 3.500 · 堂常掌棠 | 墓幕摸模 | 堆帷推椎
+    fonéticos 包 各 喿 · semânticos 月 氵 灬 ⻊ · 9 no HSK, 12 nos 3.500 · 胞泡炮跑 | 胳洛烙路 | 臊澡燥躁
+    fonéticos 尚 昜 莫 · semânticos 土 扌 木 氵 · 9 no HSK, 12 nos 3.500 · 堂掌棠淌 | 场扬杨汤 | 墓摸模漠
+Grades 4 × 4 com até 2 casas vazias (3.500 comuns, 30 famílias semânticas mais produtivas; sem repetir 3 fonéticos e 3 semânticos de uma grade já listada):
+  fonéticos 少 肖 甫 曷 · semânticos 口 扌 氵 钅 · 14 no HSK, 1 vazias · 吵抄沙钞 | 哨捎消销 | 哺捕浦铺 | 喝揭渴—
+  fonéticos 仓 肖 舌 齐 · semânticos 刂 扌 木 氵 · 14 no HSK, 2 vazias · 创抢枪沧 | 削捎梢消 | 刮括—活 | 剂挤—济
+  fonéticos 莫 肖 由 主 · semânticos 宀 扌 木 氵 · 14 no HSK, 2 vazias · 寞摸模漠 | 宵捎梢消 | 宙抽—油 | —拄柱注
+  fonéticos 兆 甬 艮 巨 · semânticos 扌 木 ⻊ 辶 · 13 no HSK, 2 vazias · 挑桃跳逃 | 捅桶踊通 | —根跟退 | 拒柜距—
+  fonéticos 丁 少 分 垂 · semânticos 口 扌 灬 目 · 13 no HSK, 2 vazias · 叮打灯盯 | 吵抄炒省 | 吩扮—盼 | 唾捶—睡
+  fonéticos 莫 昜 殳 旦 · semânticos 月 土 扌 氵 · 13 no HSK, 2 vazias · 膜墓摸漠 | 肠场扬汤 | 股—投没 | 胆坦担—
+  fonéticos 尧 少 柬 喿 · semânticos 扌 氵 灬 纟 · 13 no HSK, 2 vazias · 挠浇烧绕 | 抄沙炒纱 | 拣—炼练 | 操澡燥—
+  fonéticos 合 分 非 肖 · semânticos 口 忄 扌 纟 · 13 no HSK, 2 vazias · 哈恰拿给 | 吩忿扮纷 | 啡悲排— | 哨悄捎—
+  fonéticos 白 舌 禺 尤 · semânticos 亻 忄 扌 辶 · 13 no HSK, 2 vazias · 伯怕拍迫 | 舍恬括适 | 偶愚—遇 | 优忧扰—
+  fonéticos 白 舌 肖 曷 · semânticos 忄 扌 氵 辶 · 13 no HSK, 2 vazias · 怕拍泊迫 | 恬括活适 | 悄捎消— | —揭渴遏
+  fonéticos 莫 昜 隹 主 · semânticos 土 扌 木 氵 · 13 no HSK, 1 vazias · 墓摸模漠 | 场扬杨汤 | 堆推椎淮 | —拄柱注
+  fonéticos 半 佥 舌 辟 · semânticos 月 亻 刂 扌 · 13 no HSK, 2 vazias · 胖伴判拌 | 脸俭剑捡 | —舍刮括 | 臂僻劈—
+  fonéticos 肖 仓 亥 干 · semânticos 刂 口 木 氵 · 13 no HSK, 2 vazias · 削哨梢消 | 创呛枪沧 | 刻咳核— | 刊—杆汗
+  fonéticos 青 每 乍 斩 · semânticos 忄 日 氵 讠 · 12 no HSK, 2 vazias · 情晴清请 | 悔晦海诲 | 怎昨—诈 | 惭暂渐—
+  fonéticos 隹 甬 羊 殳 · semânticos 扌 木 氵 讠 · 12 no HSK, 2 vazias · 推椎淮谁 | 捅桶涌诵 | —样洋详 | 投—没设
+Grades 3 × 3 completas (3.500 comuns; sem repetir 2 fonéticos e 2 semânticos de uma grade já listada):
+  fonéticos 乍 京 青 · semânticos 忄 日 讠 · 9 no HSK, 9 nos 3.500 · 怎昨诈 | 惊晾谅 | 情晴请
+  fonéticos 只 周 隹 · semânticos 禾 纟 讠 · 9 no HSK, 9 nos 3.500 · 积织识 | 稠绸调 | 稚维谁
+  fonéticos 兆 甬 艮 · semânticos 木 ⻊ 辶 · 9 no HSK, 9 nos 3.500 · 桃跳逃 | 桶踊通 | 根跟退
+  fonéticos 少 曷 肖 · semânticos 口 扌 氵 · 9 no HSK, 9 nos 3.500 · 吵抄沙 | 喝揭渴 | 哨捎消
+  fonéticos 喿 少 尧 · semânticos 扌 氵 灬 · 9 no HSK, 9 nos 3.500 · 操澡燥 | 抄沙炒 | 挠浇烧
+  fonéticos 丁 分 少 · semânticos 口 扌 目 · 9 no HSK, 9 nos 3.500 · 叮打盯 | 吩扮盼 | 吵抄省
+  fonéticos 仓 舌 齐 · semânticos 刂 扌 氵 · 9 no HSK, 9 nos 3.500 · 创抢沧 | 刮括活 | 剂挤济
+  fonéticos 合 肖 非 · semânticos 口 忄 扌 · 9 no HSK, 9 nos 3.500 · 哈恰拿 | 哨悄捎 | 啡悲排
+  fonéticos 佥 支 莫 · semânticos 月 扌 木 · 9 no HSK, 9 nos 3.500 · 脸捡检 | 肢技枝 | 膜摸模
+  fonéticos 曷 白 舌 · semânticos 扌 氵 辶 · 9 no HSK, 9 nos 3.500 · 揭渴遏 | 拍泊迫 | 括活适
+  fonéticos 由 肖 莫 · semânticos 宀 扌 氵 · 9 no HSK, 9 nos 3.500 · 宙抽油 | 宵捎消 | 寞摸漠
+  fonéticos 主 仓 莫 · semânticos 扌 木 氵 · 9 no HSK, 9 nos 3.500 · 拄柱注 | 抢枪沧 | 摸模漠
+  fonéticos 丁 肖 龙 · semânticos 口 宀 扌 · 9 no HSK, 9 nos 3.500 · 叮宁打 | 哨宵捎 | 咙宠拢
+  fonéticos 仓 干 肖 · semânticos 刂 木 氵 · 9 no HSK, 9 nos 3.500 · 创枪沧 | 刊杆汗 | 削梢消
+  fonéticos 斩 每 青 · semânticos 忄 日 氵 · 8 no HSK, 9 nos 3.500 · 惭暂渐 | 悔晦海 | 情晴清
+  fonéticos 甬 羊 隹 · semânticos 木 氵 讠 · 8 no HSK, 9 nos 3.500 · 桶涌诵 | 样洋详 | 椎淮谁
+  fonéticos 昜 立 莫 · semânticos 土 扌 氵 · 8 no HSK, 9 nos 3.500 · 场扬汤 | 垃拉泣 | 墓摸漠
+  fonéticos 佥 古 方 · semânticos 月 亻 攵 · 8 no HSK, 9 nos 3.500 · 脸俭敛 | 胡估故 | 肪仿放
+  fonéticos 喿 殳 莫 · semânticos 月 扌 氵 · 8 no HSK, 9 nos 3.500 · 臊操澡 | 股投没 | 膜摸漠
+  fonéticos 俞 白 禺 · semânticos 亻 忄 辶 · 8 no HSK, 9 nos 3.500 · 偷愉逾 | 伯怕迫 | 偶愚遇
+Make Me a Hanzi inteiro: 6211 casas · grades 4 × 4: 67049
+  fonéticos 劳 少 甫 肖 · semânticos 口 扌 氵 钅 · 13 no HSK, 15 nos 3.500 · 唠捞涝铹 | 吵抄沙钞 | 哺捕浦铺 | 哨捎消销
+  fonéticos 分 合 肖 非 · semânticos 口 忄 扌 纟 · 13 no HSK, 14 nos 3.500 · 吩忿扮纷 | 哈恰拿给 | 哨悄捎绡 | 啡悲排緋
+  fonéticos 少 尧 甫 肖 · semânticos 口 扌 氵 钅 · 13 no HSK, 14 nos 3.500 · 吵抄沙钞 | 哓挠浇铙 | 哺捕浦铺 | 哨捎消销
+  fonéticos 仓 票 肖 舌 · semânticos 刂 扌 木 氵 · 13 no HSK, 13 nos 3.500 · 创抢枪沧 | 剽摽标漂 | 削捎梢消 | 刮括栝活
+  fonéticos 由 肖 莫 龙 · semânticos 宀 扌 木 氵 · 13 no HSK, 13 nos 3.500 · 宙抽柚油 | 宵捎梢消 | 寞摸模漠 | 宠拢栊泷
+  fonéticos 尚 昜 莫 隹 · semânticos 土 扌 木 氵 · 12 no HSK, 16 nos 3.500 · 堂掌棠淌 | 场扬杨汤 | 墓摸模漠 | 堆推椎淮
+  fonéticos 昜 甬 莫 隹 · semânticos 土 扌 木 氵 · 12 no HSK, 15 nos 3.500 · 场扬杨汤 | 埇捅桶涌 | 墓摸模漠 | 堆推椎淮
+  fonéticos 甬 白 肖 舌 · semânticos 忄 扌 氵 辶 · 12 no HSK, 14 nos 3.500 · 恿捅涌通 | 怕拍泊迫 | 悄捎消逍 | 恬括活适
+  fonéticos 兆 甬 白 舌 · semânticos 扌 木 氵 辶 · 12 no HSK, 14 nos 3.500 · 挑桃洮逃 | 捅桶涌通 | 拍柏泊迫 | 括栝活适
+  fonéticos 主 甬 莫 隹 · semânticos 扌 木 氵 讠 · 12 no HSK, 14 nos 3.500 · 拄柱注註 | 捅桶涌诵 | 摸模漠謨 | 推椎淮谁
+  fonéticos 甬 白 肖 舌 · semânticos 扌 木 氵 辶 · 12 no HSK, 14 nos 3.500 · 捅桶涌通 | 拍柏泊迫 | 捎梢消逍 | 括栝活适
+  fonéticos 主 甬 肖 隹 · semânticos 扌 木 氵 讠 · 12 no HSK, 14 nos 3.500 · 拄柱注註 | 捅桶涌诵 | 捎梢消誚 | 推椎淮谁
+  fonéticos 昜 莫 隹 龙 · semânticos 土 扌 木 氵 · 12 no HSK, 14 nos 3.500 · 场扬杨汤 | 墓摸模漠 | 堆推椎淮 | 垄拢栊泷
+  fonéticos 甬 肖 莫 隹 · semânticos 扌 木 氵 讠 · 12 no HSK, 14 nos 3.500 · 捅桶涌诵 | 捎梢消誚 | 摸模漠謨 | 推椎淮谁
+  fonéticos 仓 白 肖 舌 · semânticos 忄 扌 木 氵 · 12 no HSK, 14 nos 3.500 · 怆抢枪沧 | 怕拍柏泊 | 悄捎梢消 | 恬括栝活
+SAÍDA    _dados/planilhas/grade_fonetica.xlsx  sha256=d778cb6e1b83db3dbb5f23e6e4932ea39f7e321ae21e5e006d49f5ca271fd77d
+
+Fim: 2026-12-01 06:52:03

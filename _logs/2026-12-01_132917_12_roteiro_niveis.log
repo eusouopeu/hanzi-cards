@@ -1,0 +1,61 @@
+Script: _scripts/12_roteiro_niveis.py
+SHA-256 do script: 81dffe03e8975a24fcf0640889137c20cdc018b50d64f9730f3cb9a2f625c3d3
+Início: 2026-12-01 13:29:17
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  Roteiro da apresentação - 学中文，难不难.docx  sha256=a0adc76af2b4e8646e3c2a8d360f017a95f4931021dd682bcb8f3f15e615520a
+Falas lidas: 92
+Ocorrências de caractere nível 4+: 98
+Palavras distintas: 42
+  slide 1: 词汇 (palavra HSK 6) · 汇=5
+  slide 3: 分之 (palavra HSK 4) · 之=4
+  slide 4: 组合 (palavra HSK 5) · 组=4 合=4
+  slide 5: 象 (palavra HSK fora) · 象=4
+  slide 5: 形 (palavra HSK fora) · 形=5
+  slide 5: 指 (palavra HSK 4) · 指=4
+  slide 6: 规律 (palavra HSK 5) · 规=4 律=4
+  slide 7: 部 (palavra HSK fora) · 部=4
+  slide 8: 部分 (palavra HSK 4) · 部=4
+  slide 9: 偏 (palavra HSK fora) · 偏=6
+  slide 9: 扌 (palavra HSK fora) · 扌=7
+  slide 9: 氵 (palavra HSK fora) · 氵=7
+  slide 10: 列 (palavra HSK fora) · 列=4
+  slide 10: 青 (palavra HSK 5) · 青=5
+  slide 10: 讠 (palavra HSK fora) · 讠=7
+  slide 10: 忄 (palavra HSK fora) · 忄=7
+  slide 10: 江 (palavra HSK fora) · 江=4
+  slide 11: 欧洲 (palavra HSK 6) · 欧=6 洲=4
+  slide 11: 语言 (palavra HSK 4) · 言=4
+  slide 11: 拉 (palavra HSK 4) · 拉=4
+  slide 11: 丁 (palavra HSK 5) · 丁=5
+  slide 11: 腊 (palavra HSK fora) · 腊=7
+  slide 11: 英 (palavra HSK fora) · 英=5
+  slide 11: 沙发 (palavra HSK 4) · 沙=4
+  slide 11: 牙 (palavra HSK fora) · 牙=4
+  slide 12: 组成 (palavra HSK 4) · 组=4
+  slide 12: 组 (palavra HSK 6) · 组=4
+  slide 12: 平均 (palavra HSK 5) · 均=5
+  slide 15: 老鼠 (palavra HSK 5) · 鼠=5
+  slide 15: 松 (palavra HSK fora) · 松=4
+  slide 15: 鼠 (palavra HSK fora) · 鼠=5
+  slide 15: 袋 (palavra HSK fora) · 袋=4
+  slide 15: 斑 (palavra HSK fora) · 斑=6
+  slide 16: 相反 (palavra HSK 4) · 反=4
+  slide 17: 缀 (palavra HSK fora) · 缀=6
+  slide 17: 性 (palavra HSK fora) · 性=4
+  slide 17: 义 (palavra HSK fora) · 义=5
+  slide 18: 反 (palavra HSK fora) · 反=4
+  slide 18: 反对 (palavra HSK 4) · 反=4
+  slide 19: 连 (palavra HSK 4) · 连=4
+  slide 20: 内容 (palavra HSK 4) · 内=4
+  slide 23: 另 (palavra HSK fora) · 另=4
+SAÍDA    _dados/planilhas/roteiro_niveis.xlsx  sha256=e12347b4c12e09c8d34290569e3186fb9ccfd4664261844df157dfd85a9933b1
+
+Fim: 2026-12-01 13:29:17

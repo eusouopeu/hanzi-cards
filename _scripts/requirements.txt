@@ -1,0 +1,6 @@
+# Versões usadas na primeira rodada (30 de novembro de 2026).
+# Instalar num ambiente virtual fora da pasta do projeto:
+#   python3 -m venv ~/.venvs/hsk && ~/.venvs/hsk/bin/pip install -r _scripts/requirements.txt
+jieba==0.42.1
+openpyxl==3.1.5
+python-docx

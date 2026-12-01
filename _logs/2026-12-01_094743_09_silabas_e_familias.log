@@ -1,0 +1,43 @@
+Script: _scripts/09_silabas_e_familias.py
+SHA-256 do script: ccd20df65bf28936efd327151a1daacc238ca37d827686eaa9d896fb80c5aeae
+Início: 2026-12-01 09:47:43
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+Palavras distintas: 4993 · repetidas ignoradas: 得 (2 e 2), 还 (2 e 2), 长 (2 e 2), 只 (3 e 3), 等 (4 e 4), 对 (4 e 4), 过 (4 e 4)
+HSK 1: 150 palavras · 1 sílaba(s) 83 (55.3%) · 2 sílaba(s) 60 (40.0%) · 3 sílaba(s) 7 (4.7%) · 4+ sílaba(s) 0 (0.0%)
+HSK 2: 147 palavras · 1 sílaba(s) 71 (48.3%) · 2 sílaba(s) 72 (49.0%) · 3 sílaba(s) 3 (2.0%) · 4+ sílaba(s) 1 (0.7%)
+HSK 3: 298 palavras · 1 sílaba(s) 92 (30.9%) · 2 sílaba(s) 198 (66.4%) · 3 sílaba(s) 8 (2.7%) · 4+ sílaba(s) 0 (0.0%)
+HSK 4: 598 palavras · 1 sílaba(s) 117 (19.6%) · 2 sílaba(s) 459 (76.8%) · 3 sílaba(s) 22 (3.7%) · 4+ sílaba(s) 0 (0.0%)
+HSK 5: 1300 palavras · 1 sílaba(s) 184 (14.2%) · 2 sílaba(s) 1070 (82.3%) · 3 sílaba(s) 45 (3.5%) · 4+ sílaba(s) 1 (0.1%)
+HSK 6: 2500 palavras · 1 sílaba(s) 150 (6.0%) · 2 sílaba(s) 2174 (87.0%) · 3 sílaba(s) 59 (2.4%) · 4+ sílaba(s) 117 (4.7%)
+HSK 1-6: 4993 palavras · 1 sílaba(s) 697 (14.0%) · 2 sílaba(s) 4033 (80.8%) · 3 sílaba(s) 144 (2.9%) · 4+ sílaba(s) 119 (2.4%)
+Família 工: 14 palavras no HSK 1-6 · 工作 工具 工资 打工 工厂 工程师 工人 工业 手工 罢工 工夫 工艺品 加工 人工
+  slide 手工: HSK 5
+  slide 电工: fora do HSK
+  slide 木工: fora do HSK
+  slide 工人: HSK 5
+  slide 工厂: HSK 5
+  slide 工具: HSK 4
+  slide 工资: HSK 4
+  slide 工会: fora do HSK
+  slide 工地: fora do HSK
+Família 学: 16 palavras no HSK 1-6 · 同学 学生 学习 学校 数学 科学 留学 化学 文学 学期 学术 学问 哲学 学历 学说 学位
+  slide 自学: fora do HSK
+  slide 科学: HSK 4
+  slide 文学: HSK 5
+  slide 化学: HSK 5
+  slide 哲学: HSK 5
+  slide 数学: HSK 3
+  slide 学科: fora do HSK
+  slide 学期: HSK 5
+  slide 学费: fora do HSK
+SAÍDA    _dados/planilhas/silabas_e_familias.xlsx  sha256=02d57252717dda0cf7367edccee3439df2157402b37f2f43747311c6dba56ff7
+
+Fim: 2026-12-01 09:47:44

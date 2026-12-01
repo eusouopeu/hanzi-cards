@@ -1,0 +1,27 @@
+Script: _scripts/06_afixos.py
+SHA-256 do script: c5a6cf59c7bba617fe1bd04037567e3a3d483e0ba71a593884d05d86648c321d
+Início: 2026-11-30 23:40:19
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  _dados/brutos/complete_hsk_vocabulary.json  sha256=c869a0ce353279c9333d9b42c31fc3549785e8b40673dab57ee42bc99cd14131
+SAÍDA    _dados/planilhas/afixos.xlsx  sha256=bcc9612e8ca0e62a5a06a55f7a91d6bb3e62a3ebec0808a34821314bddac9fe9
+
+Afixo | lista | total | afixal | palavras afixais
+家 | HSK 2.0 (1–6) | 4 | 1 | 专家
+家 | HSK 3.0 (1–6) | 12 | 4 | 专家 作家 画家 科学家
+家 | HSK 3.0 (1–9) | 21 | 5 | 专家 作家 画家 科学家 行家
+可 | HSK 2.0 (1–6) | 14 | 11 | 可爱 可怜 可惜 可怕 可靠 可见 可口 可恶 可笑 可行 可观
+可 | HSK 3.0 (1–6) | 10 | 7 | 可爱 可怜 可惜 可怕 可靠 可见 可乐
+可 | HSK 3.0 (1–9) | 25 | 18 | 可爱 可怜 可惜 可怕 可靠 可见 可口 可恶 可笑 可行 可观 可乐 可信 可悲 可疑 可耻 可谓 可贵
+反 | HSK 2.0 (1–6) | 18 | 13 | 反对 反映 反应 反抗 反问 反常 反思 反感 反面 反馈 反驳 反动 反射
+反 | HSK 3.0 (1–6) | 9 | 6 | 反对 反映 反应 反抗 反问 反响
+反 | HSK 3.0 (1–9) | 21 | 16 | 反对 反映 反应 反抗 反问 反常 反思 反感 反面 反馈 反驳 反响 反击 反差 反弹 反省
+
+Fim: 2026-11-30 23:40:19

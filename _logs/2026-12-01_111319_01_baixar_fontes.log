@@ -1,0 +1,20 @@
+Script: _scripts/01_baixar_fontes.py
+SHA-256 do script: cce03cad4e0430287263205e2abc8be4c621f2a252d17ec95943ee30fef46291
+Início: 2026-12-01 11:13:19
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+OK       makemeahanzi_dictionary.txt confere com o manifesto (744bb05d5b07…)
+OK       hsk20_nivel1.json confere com o manifesto (63ebbe4aa1b8…)
+OK       hsk20_nivel2.json confere com o manifesto (ff3eec98bb02…)
+OK       hsk20_nivel3.json confere com o manifesto (92823c20766b…)
+OK       hsk20_nivel4.json confere com o manifesto (fe3217e67103…)
+OK       hsk20_nivel5.json confere com o manifesto (4079e551ad78…)
+OK       hsk20_nivel6.json confere com o manifesto (eb10d2c2c8ec…)
+OK       tongyong_guifan_nivel1.txt confere com o manifesto (79a6c710013c…)
+BAIXADO  makemeahanzi_graphics.txt  30778076 bytes  sha256=a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee
+OK       complete_hsk_vocabulary.json confere com o manifesto (c869a0ce3532…)
+SAÍDA    _dados/brutos/MANIFESTO.json  sha256=24ce6cfe59919bde2a0ad9fdfc81d123b97b7d633b100d07a7dbfbe9075ae983
+Problemas: 0
+
+Fim: 2026-12-01 11:13:25

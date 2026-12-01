@@ -1,0 +1,20 @@
+Script: _scripts/03_montar_planilha.py
+SHA-256 do script: 83413be9cebc4119138940a488174ba00346f3c87ed8a7e23294b0b98e841979
+Início: 2026-11-30 21:47:24
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/tongyong_guifan_nivel1.txt  sha256=79a6c710013cc86617d5db65871f59b2d67dee72415d380a2cc7145a51450fe4
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  _dados/derivados/vocabulario_apresentacao.csv  sha256=79c2d61eeed15c781c21274f55b20472616f958fe1279eecd58410fdf35f7c84
+Palavras: 5000 · caracteres: 2632 · 通用规范: 3500 · tokens do vocabulário: 458
+Indicadores na aba Verificação: 102
+SAÍDA    _dados/planilhas/hsk_dados_consolidados.xlsx  sha256=8bce5cf7a1b5c570037ebb46455be17b21f1c7251c7ff167af8c7aedbc8ea607
+
+Fim: 2026-11-30 21:47:25

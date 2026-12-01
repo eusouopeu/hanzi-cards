@@ -1,0 +1,23 @@
+Script: _scripts/07_radicais_por_nivel.py
+SHA-256 do script: 641cd25c6be6017c3d964086fcd77bc83ee44d1a183bbfe120c2c30d025ad77d
+Início: 2026-12-01 03:53:34
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+HSK 1: 178 caracteres novos · 口 12 (6.7%) 亻 10 (5.6%) 讠 9 (5.1%) 木 7 (3.9%) 日 5 (2.8%) 月 4 (2.2%) 女 4 (2.2%) 囗 3 (1.7%) 土 3 (1.7%) 氵 3 (1.7%) · total 33.7%
+HSK 2: 168 caracteres novos · 忄 9 (5.4%) 辶 9 (5.4%) 口 7 (4.2%) 纟 6 (3.6%) 女 5 (3.0%) 亻 4 (2.4%) 氵 4 (2.4%) 讠 4 (2.4%) ⻊ 4 (2.4%) ⺮ 3 (1.8%) · total 32.7%
+HSK 3: 272 caracteres novos · 扌 11 (4.0%) 木 11 (4.0%) 氵 9 (3.3%) 口 8 (2.9%) 忄 7 (2.6%) 艹 7 (2.6%) 灬 6 (2.2%) 纟 6 (2.2%) 讠 6 (2.2%) ⺮ 5 (1.8%) · total 27.9%
+HSK 4: 453 caracteres novos · 扌 29 (6.4%) 氵 23 (5.1%) 亻 20 (4.4%) 忄 16 (3.5%) 木 15 (3.3%) 讠 15 (3.3%) 口 13 (2.9%) 土 9 (2.0%) 纟 9 (2.0%) 贝 9 (2.0%) · total 34.9%
+HSK 5: 639 caracteres novos · 扌 40 (6.3%) 口 26 (4.1%) 木 26 (4.1%) 氵 25 (3.9%) 亻 24 (3.8%) 忄 22 (3.4%) 月 20 (3.1%) 纟 18 (2.8%) 辶 18 (2.8%) 灬 15 (2.3%) · total 36.6%
+HSK 6: 922 caracteres novos · 扌 75 (8.1%) 氵 70 (7.6%) 口 54 (5.9%) 亻 33 (3.6%) 忄 33 (3.6%) 木 27 (2.9%) 艹 25 (2.7%) 讠 25 (2.7%) 纟 23 (2.5%) 日 22 (2.4%) · total 42.0%
+HSK 1–6: 2632 caracteres novos · 扌 158 (6.0%) 氵 134 (5.1%) 口 120 (4.6%) 亻 96 (3.6%) 忄 89 (3.4%) 木 86 (3.3%) 讠 72 (2.7%) 纟 63 (2.4%) 月 57 (2.2%) 辶 56 (2.1%) · total 35.4%
+SAÍDA    _dados/planilhas/radicais_por_nivel.xlsx  sha256=e94dc214273207b6df47a9f073eb024de43eb0817f7d5bbc495108e6fa3a6b65
+
+Fim: 2026-12-01 03:53:34

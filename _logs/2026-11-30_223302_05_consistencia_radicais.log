@@ -1,0 +1,79 @@
+Script: _scripts/05_consistencia_radicais.py
+SHA-256 do script: 429f02a6ed9bbaefa7d9d29fbe8d707b8fbdedde15291d25d58ceca056873446
+Início: 2026-11-30 22:33:02
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+Caracteres distintos no HSK 1–6: 2632 (sem verbete no Make Me a Hanzi: 0)
+Famílias com ≥10 caracteres e campo semântico: 58
+Famílias com ≥10 caracteres deixadas de fora (sem campo de sentido): 一 (26), 又 (16), 儿 (15), 十 (15), 厂 (14), 丿 (12)
+SAÍDA    _dados/planilhas/radicais_consistencia.xlsx  sha256=151f0b67bd8e042d2578df974a9c87c152b79abdc63e9feb74492e8a197d022e
+
+Família | campo | N | conservam | % | % semântico | % só classificação | exemplos sim | exemplos não
+疒 | doença | 22 | 20 | 91% | 95% | 0% | 病疼瘦疗疯疲疾痒 | 瘩瘾
+足 | pé | 25 | 19 | 76% | 92% | 0% | 跑路跳踢跟距足跃 | 蹲趴跨踌躁躇
+贝 | concha, dinheiro | 36 | 26 | 72% | 67% | 3% | 贵货购费贺资赚赢 | 赛负责败贴赞贤贪
+走 | andar, correr | 10 | 7 | 70% | 90% | 0% | 起走超越赶趋赴 | 趣趟趁
+酉 | bebida fermentada | 13 | 9 | 69% | 69% | 0% | 酒酸酱醉醋酌酗酝 | 醒配酬酷
+虫 | inseto, bicho | 13 | 9 | 69% | 77% | 8% | 蛋蛇蜂蜜蜡蝴蝶虫 | 虽虹蛮蠢
+王 | jade | 13 | 9 | 69% | 69% | 0% | 玩球环玉玻珍璃珠 | 现班理王
+山 | montanha | 19 | 13 | 68% | 47% | 11% | 山岛屿岩岳峡峭峰 | 岁岸岂岔岗崩
+力 | força | 19 | 13 | 68% | 68% | 0% | 助力努功励勇劝劲 | 动办加劣勃勘
+目 | olho | 30 | 20 | 67% | 63% | 7% | 看睡睛目盼眉眠睁 | 真眼着直相省盾睦
+忄 | coração, sentimento | 92 | 61 | 66% | 80% | 2% | 想思情意懂心必忘 | 怎忙快息您慢怪总
+氵 | água | 138 | 91 | 66% | 81% | 2% | 水没漂汽泳洗汁河 | 汉游法注满演永污
+灬 | fogo | 44 | 29 | 66% | 68% | 2% | 火热灯烧照熊烟熟 | 点炼然烦燥灭灾炮
+辶 | caminhar, movimento | 57 | 37 | 65% | 84% | 2% | 迎运近还进远送道 | 这边选连适造遍违
+钅 | metal | 37 | 24 | 65% | 73% | 0% | 钟钱铁铅银锻镜金 | 错钓销钦钩铭铺锈
+礻 | divindade, ritual | 11 | 7 | 64% | 64% | 0% | 示祝社神福祖祥 | 票礼禁祸
+⺼ | corpo, carne | 60 | 38 | 63% | 68% | 3% | 脑胖脚脸腿肚肤肥 | 月有朋服期能望育
+饣 | comida | 19 | 12 | 63% | 63% | 0% | 饭饱饿食饮饺饼餐 | 馆饰蚀饶馅馈馋
+米 | arroz, grão | 13 | 8 | 62% | 85% | 0% | 米糕糖粒粘粮粉粥 | 粗精糊糟粹
+扌 | mão | 164 | 99 | 60% | 76% | 2% | 打手扫把担拿提扔 | 找报才护择换据接
+石 | pedra | 25 | 15 | 60% | 88% | 0% | 研破础硬石矿碎磁 | 碗码硕确砍碍碰磅
+犭 | animal | 20 | 12 | 60% | 95% | 0% | 狗猫狮猪猴狂狼狈 | 猜犯犹狡独猾狭狱
+衤 | roupa | 22 | 13 | 59% | 64% | 0% | 衣衫衬裙裤袋袜装 | 表被补裁裔衰衷裂
+囗 | cercado | 12 | 7 | 58% | 42% | 8% | 国园困围圆团圈 | 四回因图固
+雨 | chuva, clima | 14 | 8 | 57% | 71% | 0% | 雨雪雷雾露雹霜霞 | 零需震霉霍霸
+土 | terra | 49 | 28 | 57% | 82% | 4% | 场地城境址基堵塑 | 在坐块坏圾坚垃增
+女 | mulher | 43 | 24 | 56% | 63% | 2% | 女她妈姐奶妹妻姨 | 好始姓如妙妨委姿
+木 | árvore, madeira | 97 | 53 | 55% | 67% | 10% | 本机杯果桌椅李板 | 来校样末朵束条查
+日 | sol, tempo | 48 | 26 | 54% | 52% | 4% | 日时明星昨早晚晴 | 是旧易春普景暂晕
+马 | cavalo | 13 | 7 | 54% | 77% | 0% | 马骑驶驾骤驰驱 | 骄验骗驳驻骚
+口 | boca, voz | 137 | 73 | 53% | 67% | 10% | 叫吃吗呢喂喝号吧 | 同名后听和哪商喜
+车 | veículo | 18 | 9 | 50% | 61% | 0% | 车辆输转轮舆轨辖 | 轻较软军辅辑斩轰
+刂 | faca | 35 | 17 | 49% | 66% | 6% | 分别刮刻刀切创删 | 前到刚刷划列则判
+⺮ | bambu | 27 | 13 | 48% | 67% | 4% | 篮笔筷箱签管籍笼 | 笑第答简算符笨等
+纟 | fio, seda | 63 | 30 | 48% | 90% | 0% | 系绍结织继纲纷线 | 累红纸经给级练终
+巾 | pano | 21 | 10 | 48% | 33% | 19% | 带帽巾帘席幕帆帐 | 师希帮常市币帅布
+讠 | fala | 73 | 34 | 47% | 79% | 0% | 话语说请读诉课议 | 认识谁谢让试记该
+穴 | caverna, buraco | 11 | 5 | 45% | 55% | 9% | 穿空窗穴窝 | 突究穷窄窃窜
+宀 | telhado, casa | 39 | 17 | 44% | 54% | 18% | 客家完室安定宾宁 | 它宜实害容宽寄密
+田 | campo cultivado | 15 | 6 | 40% | 27% | 33% | 界田略畔畴疆 | 男画由申留甲畏畜
+冫 | gelo, frio | 15 | 6 | 40% | 73% | 20% | 冷冰凉冻凄凝 | 习准决净况减冲凌
+页 | cabeça | 21 | 8 | 38% | 76% | 10% | 题颜顶项领颈额颠 | 顾页顺顿预频颗顽
+彳 | caminho, andar | 19 | 7 | 37% | 42% | 16% | 往征径徊徒徙循 | 很得律微彻彼待德
+艹 | planta | 55 | 20 | 36% | 69% | 13% | 苹茶菜药花草萄葡 | 节艺苦范获著荐荣
+皿 | recipiente | 11 | 4 | 36% | 55% | 27% | 盘盒盆盖 | 盐益盈监盗盛盟
+广 | abrigo, construção | 23 | 8 | 35% | 35% | 22% | 店床广座库庙庭庇 | 平应康序底度庆府
+立 | ficar de pé | 10 | 3 | 30% | 30% | 20% | 站立竖 | 亲竞竟章童竭端
+尸 | corpo, moradia | 17 | 5 | 29% | 29% | 29% | 尾屋尸屁履 | 层尽展尺局屈屉届
+耳 | orelha | 11 | 3 | 27% | 82% | 9% | 耳聪聋 | 聊职联聘耽聚耸耻
+禾 | grão, cereal | 23 | 6 | 26% | 57% | 9% | 租秋种科税稻 | 秀积程稍私秒秘秩
+阝 | colina, cidade | 42 | 10 | 24% | 60% | 5% | 都际降郊阶阻陆郑 | 那院阴邻阳阿附除
+门 | porta | 14 | 3 | 21% | 21% | 7% | 门闭阐 | 问间闻闹阅闪闯闲
+欠 | sopro, boca aberta | 11 | 2 | 18% | 64% | 18% | 歌欠 | 欢次歉欣款歇欧欲
+子 | criança | 11 | 2 | 18% | 27% | 0% | 子孩 | 字学季孙孤存孝孔
+亻 | pessoa | 114 | 13 | 11% | 46% | 14% | 人他你亿伙伴佛佣 | 什今们会住作候做
+戈 | arma, guerra | 10 | 1 | 10% | 10% | 40% | 战 | 我戏成或戚戴戒载
+大 | grande | 23 | 2 | 9% | 17% | 26% | 大太 | 买天夫头奇失奋奖
+攵 | bater, agir | 17 | 0 | 0% | 71% | 12% |  | 教放故敢数收改效
+
+Fim: 2026-11-30 22:33:02

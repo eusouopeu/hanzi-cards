@@ -1,0 +1,29 @@
+Script: _scripts/11_conexoes_hsk1a4.py
+SHA-256 do script: 01db675804f02c365f5130c9b8687eaf9c4c0d21f85dab639e039a7d7a1fe6b7
+Início: 2026-12-01 11:07:12
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+Palavras HSK 1-4: 1193 · com 2+ caracteres: 830
+子: HSK1 4 HSK2 2 HSK3 8 HSK4 12 · total 26 · 杯子 儿子 椅子 桌子 孩子 妻子 鼻子 电子 句子 裤子 筷子 帽子 盘子 裙子 肚子 个子 盒子 猴子 饺子 镜子 瓶子 狮子 孙子 袜子 样子 叶子
+生: HSK1 3 HSK2 2 HSK3 1 HSK4 6 · total 12 · 先生 学生 医生 生病 生日 生气 出生 发生 生活 生命 研究生 做生意
+然: HSK1 0 HSK2 0 HSK3 4 HSK4 7 · total 11 · 当然 然后 虽然 突然 果然 忽然 既然 竟然 然而 仍然 自然
+一: HSK1 0 HSK2 2 HSK3 7 HSK4 1 · total 10 · 第一 一起 一定 一共 一会儿 一样 一般 一边 一直 一切
+不: HSK1 2 HSK2 0 HSK3 0 HSK4 8 · total 10 · 不客气 对不起 不但 不过 不得不 不管 不仅 差不多 来不及 受不了
+意: HSK1 0 HSK2 1 HSK3 4 HSK4 5 · total 10 · 意思 满意 同意 愿意 注意 得意 故意 意见 主意 做生意
+心: HSK1 0 HSK2 0 HSK3 4 HSK4 5 · total 9 · 担心 放心 关心 小心 粗心 耐心 伤心 心情 信心
+打: HSK1 1 HSK2 1 HSK3 2 HSK4 5 · total 9 · 打电话 打篮球 打扫 打算 打扮 打扰 打印 打折 打针
+时: HSK1 1 HSK2 2 HSK3 0 HSK4 6 · total 9 · 时候 时间 小时 按时 当时 及时 平时 暂时 准时
+发: HSK1 0 HSK2 0 HSK3 3 HSK4 5 · total 8 · 发烧 发现 头发 出发 发生 发展 理发 沙发
+好: HSK1 0 HSK2 1 HSK3 1 HSK4 6 · total 8 · 好吃 爱好 好处 好像 友好 正好 只好 最好
+来: HSK1 0 HSK2 0 HSK3 0 HSK4 8 · total 8 · 本来 从来 后来 将来 来不及 来得及 起来 原来
+动: HSK1 0 HSK2 1 HSK3 1 HSK4 5 · total 7 · 运动 动物 动作 感动 活动 激动 主动
+学: HSK1 4 HSK2 0 HSK3 1 HSK4 2 · total 7 · 同学 学生 学习 学校 数学 科学 留学
+得: HSK1 0 HSK2 1 HSK3 1 HSK4 5 · total 7 · 觉得 记得 不得不 得意 获得 来得及 值得
+SAÍDA    _dados/planilhas/conexoes_hsk1a4.xlsx  sha256=5341b5461658f5eed24a45058d5c5c7d679bdbad846f7e5ac441b5bf2333265f
+
+Fim: 2026-12-01 11:07:12

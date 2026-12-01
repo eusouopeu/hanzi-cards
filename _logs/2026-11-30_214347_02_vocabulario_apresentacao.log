@@ -1,0 +1,22 @@
+Script: _scripts/02_vocabulario_apresentacao.py
+SHA-256 do script: ea8a40aefa9ae07bebe9c3a08666c82a1f3d3262db15efa390937ae6a1d8a4c4
+Início: 2026-11-30 21:43:47
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  Apresentação HSK - 学中文，难不难.pptx  sha256=1dfe23119d1789c40c5a97a90cdab51cfbe80f839db117f4ee7d494514e43e92
+jieba 0.42.1
+Termos do tema somados ao dicionário: 形声字 象形字 指事字 会意字 简化字 长颈鹿 猫头鹰 乐高 粤语 普通话 声调 音节 偏旁 线索 规律 旋律 空格 语序 动词
+Falas em hanzi: 12
+Ocorrências de palavras: 99 · palavras distintas: 66
+Exemplos entre aspas (fora da contagem): 3
+SAÍDA    _dados/derivados/vocabulario_apresentacao.csv  sha256=53245c3e1d2e753e3bdd6c31013469c2e12d5d7117322e021eb5f9e4f36572c0
+SAÍDA    _dados/derivados/vocabulario_exemplos_entre_aspas.csv  sha256=b1e9deb1587a29fa6106b1e2d031fc8a49691d0a5e564bc39fcadcfd15471d71
+
+Fim: 2026-11-30 21:43:47
