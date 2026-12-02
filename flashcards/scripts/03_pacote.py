@@ -94,7 +94,7 @@ M_PALAVRA = genanki.Model(
                 '<div class="ex-py">{{ExemploPinyin}}</div><div>{{ExemploTraducao}}</div></div>{{/Exemplo}}'
                 '<div class="bloco">{{Caracteres}}'
                 '<div class="meta">{{Classe}} · tons {{Tons}}{{#Tradicional}} · tradicional {{Tradicional}}{{/Tradicional}}'
-                '{{#NivelHSK3}} · HSK 3.0 nível {{NivelHSK3}}{{/NivelHSK3}} · frequência nº {{Frequencia}}</div>'
+                '{{#NivelHSK3}} · HSK {{NivelHSK3}}{{/NivelHSK3}} · frequência em palavras nº {{Frequencia}}</div>'
                 '</div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, sort_field_index=0)
@@ -113,7 +113,7 @@ M_CARACTERE = genanki.Model(
                  '{{#Semantico}}<br><b>Componente de sentido:</b> {{Semantico}}{{/Semantico}}<br><b>Tipo:</b> {{Tipo}}'
                  '<br><b>Composição:</b> {{Decomposicao}} · {{Tracos}} traços'
                  '</div>'
-                 '<div class="bloco"><b>Palavras:</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}}</div></div>'
+                 '<div class="bloco"><b>Palavras:</b> {{Palavras}}<div class="meta">frequência em palavras nº {{Frequencia}}</div></div>'
                  '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
         {"name": "音 Som",
          "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">音</div>',
@@ -279,7 +279,9 @@ def main():
         tags += [f"radical::{car_de[x]['radical']}" for x in dict.fromkeys(cs)]
         tags += [f"fono::{car_de[x]['fonetico']}" for x in dict.fromkeys(cs) if car_de[x]["fonetico"]]
         tags = list(dict.fromkeys(tags))
-        detalhe = "<br>".join(f"<b>{x}</b> {car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
+        # Palavra de um caractere: o hanzi já está na frente, então só pinyin e tradução.
+        detalhe = "<br>".join(("" if len(h) == 1 else f"<b>{x}</b> ")
+                              + f"{car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
                               for x in dict.fromkeys(cs))
         linhas_p.append({"Hanzi": h, "Pinyin": p["pinyin"], "Tons": p["tons"], "Traducao": k["pt"],
                          "Imagem": imagem("palavra", h), "Audio": audio("palavra", h),
