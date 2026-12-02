@@ -1,0 +1,55 @@
+# Publica o site de estudos no GitHub Pages. Spec: _specs/site/README.md
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+      - name: Copiar páginas do arquivo
+        # Mantém o endereço antigo do roteiro da apresentação de 1º de dezembro de 2026.
+        run: |
+          mkdir -p dist/arquivo/apresentacao-261201/pagina
+          cp -R ../arquivo/apresentacao-261201/pagina/index.html ../arquivo/apresentacao-261201/pagina/fonts \
+            dist/arquivo/apresentacao-261201/pagina/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

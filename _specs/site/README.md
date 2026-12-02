@@ -2,13 +2,13 @@
 
 Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
-Situação (2 de dezembro de 2026): estrutura planejada, nada construído.
+Situação (2 de dezembro de 2026): passo 1 pronto (esqueleto Astro com início e sobre, publicado pelo Actions). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
 ## Decisões
 
 Tomadas em 2 de dezembro de 2026:
 
-- **Gerador:** Astro estático, com JavaScript só nas ilhas que precisam (gráficos interativos, prática). Publicação por GitHub Actions a cada push em `main`.
+- **Gerador:** Astro estático, com JavaScript só nas ilhas que precisam (gráficos interativos, prática). Publicação por GitHub Actions a cada push em `main` (`.github/workflows/site.yml`); o workflow roda `astro check` antes do build. Dev local: `pnpm --dir site dev` ou a configuração `site` de `.claude/launch.json`.
 - **Prática:** dois modos, folhear livre (filtros por baralho, nível e etiqueta) e sessão de repetição espaçada com progresso salvo no navegador, exportável e importável em JSON.
 - **Mídia e pacotes:** imagens, áudio e `.apkg` continuam fora do git. Cada leva vira um GitHub Release com os `.apkg` e um `.zip` de mídia; o workflow do site baixa o Release no build e serve a mídia junto com as páginas.
 
@@ -27,6 +27,7 @@ site/                          projeto Astro (o único lugar com Node; instalar 
 │   │   ├── baixar.astro                   .apkg por baralho, CSV, mídia, créditos
 │   │   └── sobre.astro                    fontes, licenças, como os dados são gerados
 │   ├── components/                        Grafico, Tabela, Matriz, Diagrama, Cartao, Filtros
+│   ├── lib/hub.ts                         leitura, no build, de arquivos do hub fora de site/ (MANIFESTO.json)
 │   ├── lib/srs.ts                         agendador (FSRS) e persistência em localStorage
 │   └── styles/tokens.css                  cores e fonte de _specs/_comum/design-tokens.md
 └── public/dados/                          gerado no build, fora do git
