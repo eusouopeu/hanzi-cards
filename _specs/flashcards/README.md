@@ -44,8 +44,8 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
 
 | Nota | Campos (fonte) | Cartões |
 |---|---|---|
-| Palavra | hanzi, pinyin, tons, tradução PT, imagem, áudio, classe, exemplo (hanzi, pinyin, PT), caracteres, tradicional, inglês, nível HSK 3.0, frequência (`hsk20_nivel*`, `complete_hsk_vocabulary`, curadoria) | Reconhecer |
-| Caractere | hanzi, leituras, tradução PT, imagem, áudio por leitura, tipo, radical (部首), componente semântico, fonético, decomposição, traços, palavras, pista etimológica (EN), inglês, frequência (Make Me a Hanzi, listas HSK, curadoria) | 义 Sentido (eixo do radical); 音 Som (eixo do fonético) |
+| Palavra | hanzi, pinyin, tons, tradução PT, imagem, áudio, classe, exemplo (hanzi, pinyin, PT), caracteres, tradicional, nível HSK 3.0, frequência; inglês guardado na nota, sem aparecer no cartão (`hsk20_nivel*`, `complete_hsk_vocabulary`, curadoria) | Reconhecer |
+| Caractere | hanzi, leituras, tradução PT, imagem, áudio por leitura, tipo, radical (部首), componente semântico, fonético, decomposição, traços, palavras, frequência (pista etimológica e inglês ficam guardados na nota, sem aparecer no cartão) (Make Me a Hanzi, listas HSK, curadoria) | 义 Sentido (eixo do radical); 音 Som (eixo do fonético) |
 | Radical | forma, nome (三点水), pinyin, tradução PT, imagem, áudio do nome, nº de caracteres no HSK 1-6, exemplos (Make Me a Hanzi, curadoria) | Reconhecer |
 | Grade | fonético × semântico → caractere (`grade_fonetica.xlsx`, `colunas_radicais.xlsx`) | Cloze por casa (levas futuras) |
 

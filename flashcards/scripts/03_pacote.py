@@ -95,7 +95,7 @@ M_PALAVRA = genanki.Model(
                 '<div class="bloco">{{Caracteres}}'
                 '<div class="meta">{{Classe}} · tons {{Tons}}{{#Tradicional}} · tradicional {{Tradicional}}{{/Tradicional}}'
                 '{{#NivelHSK3}} · HSK 3.0 nível {{NivelHSK3}}{{/NivelHSK3}} · frequência nº {{Frequencia}}</div>'
-                '<div class="meta">EN: {{Ingles}}</div></div>'
+                '</div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, sort_field_index=0)
 
@@ -112,8 +112,8 @@ M_CARACTERE = genanki.Model(
          "afmt": AFMT_CAR + '<div class="bloco"><b>部首</b> {{Radical}}'
                  '{{#Semantico}}<br><b>形旁</b> {{Semantico}}{{/Semantico}}<br><b>类型</b> {{Tipo}}'
                  '<br><b>组成</b> {{Decomposicao}} · {{Tracos}} traços'
-                 '{{#Pista}}<div class="meta">pista (EN): {{Pista}}</div>{{/Pista}}</div>'
-                 '<div class="bloco"><b>词</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}} · EN: {{Ingles}}</div></div>'
+                 '</div>'
+                 '<div class="bloco"><b>词</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}}</div></div>'
                  '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
         {"name": "音 Som",
          "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">音</div>',
@@ -134,7 +134,7 @@ M_RADICAL = genanki.Model(
         "afmt": '{{FrontSide}}<hr id="answer"><div class="img">{{Imagem}}</div>'
                 '<div class="pinyin">{{Nome}}{{#Pinyin}} · {{Pinyin}}{{/Pinyin}}</div>' + TRAD +
                 '<div class="audio">{{Audio}}</div>'
-                '<div class="bloco"><b>例</b> {{Exemplos}}<div class="meta">{{Caracteres}} caracteres no HSK 1-6 · EN: {{Ingles}}</div></div>'
+                '<div class="bloco"><b>例</b> {{Exemplos}}<div class="meta">{{Caracteres}} caracteres no HSK 1-6</div></div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, sort_field_index=0)
 
