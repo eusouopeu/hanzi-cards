@@ -40,7 +40,7 @@ Etiquetas hierárquicas do Anki (`::`). As faixas de frequência levam zeros à 
 
 ## Tipos de nota
 
-Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouvir (frente em áudio) e de produzir (frente em português) ficam para outro baralho, no futuro.
+Toda frente é só hanzi, sem áudio e sem português, exceto na gramática: lá a tradução da frase fica na frente, abaixo da lacuna, porque sem ela várias estruturas cabem na mesma lacuna (未免 e 难免, 以便 e 免得, 宁可 e 宁愿). Cartões de ouvir (frente em áudio) e de produzir (frente em português) ficam para outro baralho, no futuro.
 
 | Nota | Campos (fonte) | Cartões |
 |---|---|---|
@@ -59,7 +59,7 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
 
 ## Layout do cartão e mídia
 
-**Frente:** hanzi (na gramática, a frase em cloze).
+**Frente:** hanzi (na gramática, a frase em cloze com a tradução PT logo abaixo).
 
 **Verso:** imagem de sentido, pinyin, tradução, áudio do item (toca ao virar) e exemplos em hanzi, pinyin e tradução, sem áudio.
 

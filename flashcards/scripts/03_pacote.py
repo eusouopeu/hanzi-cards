@@ -184,9 +184,9 @@ M_GRAMATICA = genanki.Model(
                                    "Exemplo", "ExemploPinyin", "ExemploTraducao", "Id", "Revisar"]],
     templates=[{
         "name": "Lacuna",
-        "qfmt": '<div class="frase">{{cloze:Texto}}</div>',
-        "afmt": '<div class="frase">{{cloze:Texto}}</div><hr id="answer">'
-                '<div class="frase-py">{{Pinyin}}</div><div class="traducao">{{Traducao}}</div>'
+        "qfmt": '<div class="frase">{{cloze:Texto}}</div><div class="traducao">{{Traducao}}</div>',
+        "afmt": '<div class="frase">{{cloze:Texto}}</div><div class="traducao">{{Traducao}}</div><hr id="answer">'
+                '<div class="frase-py">{{Pinyin}}</div>'
                 '<div class="audio">{{Audio}}</div>'
                 '<div class="bloco"><b>Estrutura:</b> {{Estrutura}}<br>{{Explicacao}}</div>'
                 '{{#Exemplo}}<div class="bloco"><div class="ex-hz">{{Exemplo}}</div>'
