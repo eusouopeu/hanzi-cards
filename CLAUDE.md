@@ -26,6 +26,18 @@ Pedido de um tipo novo de produto: criar `_specs/<produto>/README.md` e uma linh
 | `flashcards/` | `scripts/`, `logs/`, `csv/` (fonte da verdade dos baralhos); `midia/` e `apkg/` ficam fora do git. |
 | `arquivo/` | Projetos encerrados, guardados como estavam. Não recebem mudança sem pedido. |
 
+## Estilo das respostas no chat
+
+Caveman intermediário (entre o full e o ultra da skill `caveman`), só nas respostas do chat:
+
+- **Base full:** sem artigos, frases em fragmento, palavras curtas, sem enrolação nem narração de ferramenta.
+- **Do ultra, só "cada fato uma vez":** sem recapitulação, sem repetir o mesmo dado em duas seções.
+- **Conjunções ficam** (porque, mas, senão, então): o porquê de cada decisão e de cada ressalva aparece explícito.
+- **Listas e tabelas** só quando têm estrutura real.
+- Sem abreviação inventada e sem setas (→).
+
+Fora do chat vale prosa normal: commits, specs, CLAUDE.md, memórias, READMEs e documentos. Avisos de segurança e confirmações de ação irreversível também saem em prosa normal.
+
 ## Regras do hub
 
 - Dados rastreáveis: ver [`_specs/_comum/dados-rastreaveis.md`](_specs/_comum/dados-rastreaveis.md).
