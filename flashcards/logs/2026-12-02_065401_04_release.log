@@ -1,0 +1,20 @@
+Script: flashcards/scripts/04_release.py
+SHA-256 do script: d704d8d35b8a9c08c22a489a7da6362d7c7f0d9cf135b0d4efff661ad7e74712
+Início: 2026-12-02 06:54:01
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  flashcards/apkg/学中文_HSK1-3.apkg  sha256=5f1ffce2fe5b44f53c8ca542f489483d33fae7416edaf86caba6e2f7d4a77dae
+ENTRADA  flashcards/creditos.md  sha256=d36521449619eeaa114c0b15e3caa3562dd2ed2965fa078b9253423fc2c298af
+Mídia: 1877 arquivos em 学中文_midia_hsk1-3.zip
+SAÍDA    flashcards/apkg/学中文_midia_hsk1-3.zip  sha256=6ce897798669cb0f5cba7e09254309b500241e38f33ed255d70d4fbf5e16a58b
+Release baralhos-hsk1-3 criado
+URL: https://github.com/eusouopeu/estudos-china-mandarim/releases/tag/baralhos-hsk1-3
+  creditos.md  5600 bytes
+  xuezhongwen-hsk1-3.apkg  21438744 bytes
+  xuezhongwen-midia-hsk1-3.zip  19156427 bytes
+PUBLICADO xuezhongwen-hsk1-3.apkg  sha256=5f1ffce2fe5b44f53c8ca542f489483d33fae7416edaf86caba6e2f7d4a77dae
+PUBLICADO xuezhongwen-midia-hsk1-3.zip  sha256=6ce897798669cb0f5cba7e09254309b500241e38f33ed255d70d4fbf5e16a58b
+PUBLICADO creditos.md  sha256=d36521449619eeaa114c0b15e3caa3562dd2ed2965fa078b9253423fc2c298af
+
+Fim: 2026-12-02 06:54:16
