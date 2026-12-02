@@ -1,0 +1,14 @@
+Script: flashcards/scripts/02_midia.py
+SHA-256 do script: 5f2d7b49a27f9e84434d477a708c29766529f4d24329be6f69d00a826fecac8e
+Início: 2026-12-02 04:31:55
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/derivados/flashcards/palavras.tsv  sha256=310d7d6e7c4159facbc98c37d98e1e3ef05a271f2c8eba529324adb14c3d6011
+ENTRADA  _dados/derivados/flashcards/caracteres.tsv  sha256=7ddbf8825aca88ecfd0a18299b016eb76ef6a6d4b047d9c2532d059887d47970
+ENTRADA  flashcards/curadoria/palavras_pt.tsv  sha256=a12a2e213fbd56e7df060c756066994e8630ec79f1ce64572e8ecf35d886afce
+ENTRADA  flashcards/curadoria/caracteres_pt.tsv  sha256=4a42ad85865c1a4b460fbf565a4860f7f5a10931deef6ef9f4c161f3b1b6ad9f
+ENTRADA  flashcards/curadoria/radicais_pt.tsv  sha256=b1d7dbe8a498dfb362f15ff41953120f565606aad510cdb68db4be2326f3a30d
+FONTE    https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/data/openmoji.json  ->  flashcards/midia/_fontes/openmoji.json  sha256=1817f5121bdae14613b4931ad814bb9626ab72b3f52e3e5302c4475107da3ff8
+FONTE    https://github.com/hfg-gmuend/openmoji/releases/latest/download/openmoji-618x618-color.zip  ->  flashcards/midia/_fontes/openmoji-618x618-color.zip  sha256=569628cc330a2c4ae2c38bbb2def190e08bb5fe4a76e657ea4bcc46bd2015d44
+COMMONS  File:天安门夜景.jpg  Public domain  Charlie fong冯成

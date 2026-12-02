@@ -14,4 +14,4 @@ Regras:
 - Cada produto mantém um arquivo de créditos (uso, arquivo com link, licença). Modelo: `arquivo/apresentacao-261201/Créditos das imagens.md`, cujas fotos podem ser reaproveitadas.
 - Recorte e ajuste são permitidos; o crédito aponta para o original.
 - Sem imagem gerada por IA apresentada como foto.
-- Palavra abstrata sem imagem honesta recebe diagrama (composição dos caracteres), não foto forçada.
+- Palavra abstrata sem imagem honesta fica sem imagem, não com foto ou ícone forçado.

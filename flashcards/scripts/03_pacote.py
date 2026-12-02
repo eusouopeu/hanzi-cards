@@ -1,0 +1,352 @@
+"""Monta os CSVs (fonte da verdade) e o pacote .apkg da leva HSK 1.
+
+Entradas: _dados/derivados/flashcards/{palavras,caracteres,radicais,foneticos,midia}.tsv
+e flashcards/curadoria/*_pt.tsv.
+
+Saídas:
+- flashcards/csv/{radicais,caracteres,palavras}.tsv: uma linha por nota, com campos,
+  sub-baralho(s) e etiquetas.
+- flashcards/apkg/学中文_HSK1.apkg (fora do git).
+
+Regras (ver _specs/flashcards/README.md):
+- Sub-baralho de radical ou de fonético só quando ele tem cinco ou mais caracteres no
+  HSK 1-6; os demais vão para "其他 · Outros". Caractere sem fonético vai para
+  "无声旁 · Sem fonético" no eixo do fonético.
+- Caractere: uma nota, dois cartões. 义 (sentido) vai para o eixo do radical; 音 (som)
+  para o eixo do fonético.
+- Ordem dos cartões novos (campo due): radical antes do primeiro caractere que o usa;
+  caracteres por número de palavras do HSK 1-6 (desc), depois traços; palavra logo
+  depois que todos os seus caracteres entraram.
+"""
+import html
+
+import genanki
+
+from comum_fc import IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, Log, escrever_tsv, ler_tsv
+
+NIVEIS = {"1"}
+MINIMO_SUBBARALHO = 5
+RAIZ_DECK = "学中文"
+D_RAD = f"{RAIZ_DECK}::1 偏旁 · Componentes::部首 · Radicais"
+D_CAR_R = f"{RAIZ_DECK}::2 汉字 · Caracteres::部首 · Por radical"
+D_CAR_F = f"{RAIZ_DECK}::2 汉字 · Caracteres::声旁 · Por fonético"
+D_PAL = f"{RAIZ_DECK}::3 词汇 · Palavras"
+OUTROS = "其他 · Outros"
+SEM_FON = "无声旁 · Sem fonético"
+CLASSES = {
+    "substantivo": "名词 · Substantivos", "verbo": "动词 · Verbos", "adjetivo": "形容词 · Adjetivos",
+    "adverbio": "副词 · Advérbios", "numeral": "数词 · Numerais", "medida": "量词 · Medidas",
+    "pronome": "代词 · Pronomes", "preposicao": "介词 · Preposições", "conjuncao": "连词 · Conjunções",
+    "particula": "助词 · Partículas", "interjeicao": "叹词 · Interjeições", "tempo": "时间词 · Tempo",
+    "localizador": "方位词 · Localizadores", "expressao": "惯用语 · Expressões",
+}
+SINGULAR = {"substantivo": "substantivo", "verbo": "verbo", "adjetivo": "adjetivo", "adverbio": "advérbio",
+            "numeral": "numeral", "medida": "classificador", "pronome": "pronome", "preposicao": "preposição",
+            "conjuncao": "conjunção", "particula": "partícula", "interjeicao": "interjeição", "tempo": "palavra de tempo",
+            "localizador": "localizador", "expressao": "expressão"}
+TIPOS_PT = {"pictograma": "pictograma (象形)", "ideograma::simples": "ideograma simples (指事)",
+            "ideograma::composto": "ideograma composto (会意)", "fonosemantico": "fonossemântico (形声)",
+            "sem-dados": "sem dados"}
+
+CSS = """
+.card { font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  text-align: center; color: #111827; background: #FFFFFF; font-size: 20px; padding: 12px; }
+.nightMode.card, .night_mode .card { color: #F3F4F6; background: #1F2937; }
+.hanzi { font-size: 96px; line-height: 1.15; margin: 12px 0 4px; }
+.tarefa { display: inline-block; font-size: 18px; color: #FFFFFF; background: #7E22CE;
+  border-radius: 999px; padding: 2px 12px; }
+.pinyin { font-size: 30px; color: #6B7280; margin-top: 8px; }
+.nightMode .pinyin { color: #D1D5DB; }
+.traducao { font-size: 26px; margin: 6px 0 10px; }
+.dica { display: none; margin: 6px 0 10px; }
+.img img { max-width: 220px; max-height: 220px; border-radius: 20px; margin-top: 8px; }
+.audio { margin: 6px 0; font-size: 18px; color: #6B7280; }
+.bloco { text-align: left; max-width: 560px; margin: 14px auto 0; padding: 12px 16px;
+  background: #F9FAFB; border: 2px solid #E5E7EB; border-radius: 16px; font-size: 18px; }
+.nightMode .bloco { background: #111827; border-color: #374151; }
+.bloco b { color: #7E22CE; }
+.nightMode .bloco b { color: #D8B4FE; }
+.ex-hz { font-size: 24px; }
+.ex-py, .meta { color: #6B7280; font-size: 16px; }
+.revisar { color: #9CA3AF; font-size: 13px; margin-top: 10px; }
+
+/* MODO SÓ IMAGEM: para esconder a tradução nos cartões que têm imagem de sentido,
+   apague o "/*" do início e o "*/" do fim da linha abaixo. Cartão sem imagem continua
+   mostrando a tradução. */
+/* .traducao.tem-imagem { display: none; } .dica.tem-imagem { display: block; } */
+"""
+
+TRAD = """<div class="traducao {{#Imagem}}tem-imagem{{/Imagem}}">{{Traducao}}</div>
+<div class="dica {{#Imagem}}tem-imagem{{/Imagem}}">{{hint:Traducao}}</div>"""
+
+M_PALAVRA = genanki.Model(
+    1739200101, "学中文 Palavra",
+    fields=[{"name": n} for n in ["Hanzi", "Pinyin", "Tons", "Traducao", "Imagem", "Audio", "Classe",
+                                   "Exemplo", "ExemploPinyin", "ExemploTraducao", "Caracteres",
+                                   "Tradicional", "Ingles", "NivelHSK3", "Frequencia", "Revisar"]],
+    templates=[{
+        "name": "Reconhecer",
+        "qfmt": '<div class="hanzi">{{Hanzi}}</div>',
+        "afmt": '{{FrontSide}}<hr id="answer"><div class="img">{{Imagem}}</div>'
+                '<div class="pinyin">{{Pinyin}}</div>' + TRAD +
+                '<div class="audio">{{Audio}}</div>'
+                '{{#Exemplo}}<div class="bloco"><div class="ex-hz">{{Exemplo}}</div>'
+                '<div class="ex-py">{{ExemploPinyin}}</div><div>{{ExemploTraducao}}</div></div>{{/Exemplo}}'
+                '<div class="bloco">{{Caracteres}}'
+                '<div class="meta">{{Classe}} · tons {{Tons}}{{#Tradicional}} · tradicional {{Tradicional}}{{/Tradicional}}'
+                '{{#NivelHSK3}} · HSK 3.0 nível {{NivelHSK3}}{{/NivelHSK3}} · frequência nº {{Frequencia}}</div>'
+                '<div class="meta">EN: {{Ingles}}</div></div>'
+                '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
+    }], css=CSS, sort_field_index=0)
+
+AFMT_CAR = ('{{FrontSide}}<hr id="answer"><div class="img">{{Imagem}}</div>'
+            '<div class="pinyin">{{Pinyin}}</div>' + TRAD + '<div class="audio">{{Audio}}</div>')
+M_CARACTERE = genanki.Model(
+    1739200102, "学中文 Caractere",
+    fields=[{"name": n} for n in ["Hanzi", "Pinyin", "Traducao", "Imagem", "Audio", "Tipo", "Radical",
+                                   "Semantico", "Fonetico", "Decomposicao", "Tracos", "Palavras", "Pista",
+                                   "Ingles", "Frequencia", "Revisar"]],
+    templates=[
+        {"name": "义 Sentido",
+         "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">义</div>',
+         "afmt": AFMT_CAR + '<div class="bloco"><b>部首</b> {{Radical}}'
+                 '{{#Semantico}}<br><b>形旁</b> {{Semantico}}{{/Semantico}}<br><b>类型</b> {{Tipo}}'
+                 '<br><b>组成</b> {{Decomposicao}} · {{Tracos}} traços'
+                 '{{#Pista}}<div class="meta">pista (EN): {{Pista}}</div>{{/Pista}}</div>'
+                 '<div class="bloco"><b>词</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}} · EN: {{Ingles}}</div></div>'
+                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
+        {"name": "音 Som",
+         "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">音</div>',
+         "afmt": AFMT_CAR + '<div class="bloco">{{#Fonetico}}<b>声旁</b> {{Fonetico}}{{/Fonetico}}'
+                 '{{^Fonetico}}<b>声旁</b> sem componente fonético ({{Tipo}}){{/Fonetico}}'
+                 '<br><b>部首</b> {{Radical}}</div>'
+                 '<div class="bloco"><b>词</b> {{Palavras}}</div>'
+                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
+    ], css=CSS, sort_field_index=0)
+
+M_RADICAL = genanki.Model(
+    1739200103, "学中文 Radical",
+    fields=[{"name": n} for n in ["Radical", "Nome", "Pinyin", "Traducao", "Imagem", "Audio",
+                                   "Caracteres", "Exemplos", "Ingles", "Revisar"]],
+    templates=[{
+        "name": "Reconhecer",
+        "qfmt": '<div class="hanzi">{{Radical}}</div>',
+        "afmt": '{{FrontSide}}<hr id="answer"><div class="img">{{Imagem}}</div>'
+                '<div class="pinyin">{{Nome}}{{#Pinyin}} · {{Pinyin}}{{/Pinyin}}</div>' + TRAD +
+                '<div class="audio">{{Audio}}</div>'
+                '<div class="bloco"><b>例</b> {{Exemplos}}<div class="meta">{{Caracteres}} caracteres no HSK 1-6 · EN: {{Ingles}}</div></div>'
+                '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
+    }], css=CSS, sort_field_index=0)
+
+REVISAR = "Tradução, exemplo e imagem escritos por IA: revisar."
+
+
+class NotaMultiDeck(genanki.Note):
+    """Nota cujos cartões vão para baralhos diferentes (ord -> deck_id)."""
+
+    def __init__(self, *a, decks_por_ord=None, **k):
+        super().__init__(*a, **k)
+        self.decks_por_ord = decks_por_ord or {}
+
+    def write_to_db(self, cursor, timestamp, deck_id, id_gen):
+        original = genanki.Card.write_to_db
+
+        def escrever(card, cur, ts, did, note_id, idg, due=0):
+            return original(card, cur, ts, self.decks_por_ord.get(card.ord, did), note_id, idg, due)
+
+        genanki.Card.write_to_db = escrever
+        try:
+            super().write_to_db(cursor, timestamp, deck_id, id_gen)
+        finally:
+            genanki.Card.write_to_db = original
+
+
+def img(arq):
+    return f'<img src="{arq}">' if arq else ""
+
+
+def main():
+    log = Log(__file__)
+    ent = {n: DERIVADOS / f"{n}.tsv" for n in ["palavras", "caracteres", "radicais", "foneticos", "midia"]}
+    cur = {n: CURADORIA / f"{n}_pt.tsv" for n in ["palavras", "caracteres", "radicais"]}
+    for a in list(ent.values()) + list(cur.values()):
+        log.entrada(a)
+    todas_p = ler_tsv(ent["palavras"])
+    todos_c = ler_tsv(ent["caracteres"])
+    car_de = {c["hanzi"]: c for c in todos_c}
+    n_rad = {r["radical"]: int(r["caracteres_hsk"]) for r in ler_tsv(ent["radicais"])}
+    r_info = {r["radical"]: r for r in ler_tsv(ent["radicais"])}
+    n_fon = {f["fonetico"]: int(f["caracteres_hsk"]) for f in ler_tsv(ent["foneticos"])}
+    cp = {r["hanzi"]: r for r in ler_tsv(cur["palavras"])}
+    cc = {r["hanzi"]: r for r in ler_tsv(cur["caracteres"])}
+    cr = {r["radical"]: r for r in ler_tsv(cur["radicais"])}
+    midia = {}
+    for m in ler_tsv(ent["midia"]):
+        midia.setdefault((m["tipo"], m["item"], m["campo"]), []).append(m)
+
+    palavras = [p for p in todas_p if p["nivel"] in NIVEIS]
+    caracteres = sorted([c for c in todos_c if c["nivel"] in NIVEIS],
+                        key=lambda c: (-int(c["palavras_n"]), int(c["tracos"]), int(c["freq"])))
+    radicais = sorted({c["radical"] for c in caracteres})
+
+    def audio(tipo, item):
+        partes = []
+        ms = midia.get((tipo, item, "audio"), [])
+        for m in ms:
+            rot = f' <small>({m["rotulo"]})</small>' if m["rotulo"] and tipo == "caractere" else ""
+            pre = f'{m["leitura"]} ' if tipo == "caractere" and len(ms) > 1 else ""
+            partes.append(f'{pre}[sound:{m["arquivo"]}]{rot}')
+        return " · ".join(partes)
+
+    def imagem(tipo, item):
+        ms = midia.get((tipo, item, "imagem"), [])
+        return img(ms[0]["arquivo"]) if ms else ""
+
+    def fon_txt(f):
+        if not f:
+            return ""
+        py = car_de.get(f, {}).get("pinyin", "")
+        return f"{f} {py}".strip()
+
+    def rad_txt(r):
+        nome = cr.get(r, {}).get("nome", "")
+        pt = cr.get(r, {}).get("pt", "")
+        return " ".join(x for x in [r, nome, f"({pt})" if pt else ""] if x)
+
+    def deck_rad(r):
+        return f"{D_CAR_R}::{r} {cr[r]['nome']}" if n_rad.get(r, 0) >= MINIMO_SUBBARALHO else f"{D_CAR_R}::{OUTROS}"
+
+    def deck_fon(f):
+        if not f:
+            return f"{D_CAR_F}::{SEM_FON}"
+        if n_fon.get(f, 0) >= MINIMO_SUBBARALHO:
+            return f"{D_CAR_F}::{fon_txt(f)}"
+        return f"{D_CAR_F}::{OUTROS}"
+
+    # ---------- Ordem ----------
+    ordem = []  # (tipo, chave)
+    vistos_r, vistos_c, vistas_p = set(), set(), set()
+    for c in caracteres:
+        if c["radical"] not in vistos_r:
+            vistos_r.add(c["radical"])
+            ordem.append(("radical", c["radical"]))
+        vistos_c.add(c["hanzi"])
+        ordem.append(("caractere", c["hanzi"]))
+        for p in palavras:
+            if p["hanzi"] not in vistas_p and all(x in vistos_c for x in p["hanzi"] if x in car_de):
+                vistas_p.add(p["hanzi"])
+                ordem.append(("palavra", p["hanzi"]))
+    due = {k: i + 1 for i, k in enumerate(ordem)}
+
+    # ---------- Notas ----------
+    linhas_r, linhas_c, linhas_p = [], [], []
+    for r in radicais:
+        ex = [c["hanzi"] for c in caracteres if c["radical"] == r][:8]
+        nivel_min = min(int(c["nivel"]) for c in caracteres if c["radical"] == r)
+        tags = [f"hsk::{nivel_min}"] + ([f"traco::{r_info[r]['tracos']}"] if r_info[r]["tracos"] else [])
+        linhas_r.append({"Radical": r, "Nome": cr[r]["nome"], "Pinyin": r_info[r]["pinyin"],
+                         "Traducao": cr[r]["pt"], "Imagem": imagem("radical", r), "Audio": audio("radical", r),
+                         "Caracteres": n_rad.get(r, 0), "Exemplos": "、".join(ex),
+                         "Ingles": html.escape(r_info[r]["definicao"]), "Revisar": REVISAR,
+                         "deck": D_RAD, "tags": " ".join(tags), "due": due[("radical", r)]})
+
+    for c in caracteres:
+        h = c["hanzi"]
+        tags = [f"hsk::{c['nivel']}", f"tipo::{c['tipo']}", f"componentes::{c['componentes']}",
+                f"traco::{c['tracos']}", f"freq::{c['faixa']}", f"radical::{c['radical']}"]
+        if c["fonetico"]:
+            tags.append(f"fono::{c['fonetico']}")
+        palavras_c = "、".join(c["palavras"].split("、")[:6])
+        linhas_c.append({"Hanzi": h, "Pinyin": c["pinyin"], "Traducao": cc[h]["pt"], "Imagem": imagem("caractere", h),
+                         "Audio": audio("caractere", h), "Tipo": TIPOS_PT[c["tipo"]], "Radical": rad_txt(c["radical"]),
+                         "Semantico": c["semantico"] if c["semantico"] and c["semantico"] != c["radical"] else "",
+                         "Fonetico": fon_txt(c["fonetico"]), "Decomposicao": " + ".join(x for x in c["decomposicao"] if x not in IDC) if c["decomposicao"] != "？" else h, "Tracos": c["tracos"],
+                         "Palavras": palavras_c, "Pista": html.escape(c["pista"]), "Ingles": html.escape(c["definicao"]),
+                         "Frequencia": c["freq"], "Revisar": REVISAR,
+                         "deck": deck_rad(c["radical"]), "deck_fonetico": deck_fon(c["fonetico"]),
+                         "tags": " ".join(tags), "due": due[("caractere", h)]})
+
+    for p in palavras:
+        h = p["hanzi"]
+        k = cp[h]
+        cs = [x for x in h if x in car_de]
+        tags = [f"hsk::{p['nivel']}", f"traco::{p['tracos']}", f"freq::{p['faixa']}"]
+        tags += [f"classe::{x}" for x in k["classes"].split(",") if x]
+        if len(set(cs)) == 1:
+            tags.append(f"hanzi::{cs[0]}")
+        else:
+            tags += [f"hanzi::{a}::{b}" for a in dict.fromkeys(cs) for b in dict.fromkeys(cs) if a != b]
+        tags += [f"radical::{car_de[x]['radical']}" for x in dict.fromkeys(cs)]
+        tags += [f"fono::{car_de[x]['fonetico']}" for x in dict.fromkeys(cs) if car_de[x]["fonetico"]]
+        tags = list(dict.fromkeys(tags))
+        detalhe = "<br>".join(f"<b>{x}</b> {car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
+                              for x in dict.fromkeys(cs))
+        linhas_p.append({"Hanzi": h, "Pinyin": p["pinyin"], "Tons": p["tons"], "Traducao": k["pt"],
+                         "Imagem": imagem("palavra", h), "Audio": audio("palavra", h),
+                         "Classe": SINGULAR[k["classe"]],
+                         "Exemplo": k["exemplo"], "ExemploPinyin": k["exemplo_pinyin"], "ExemploTraducao": k["exemplo_pt"],
+                         "Caracteres": detalhe, "Tradicional": p["tradicional"] if p["tradicional"] != h else "",
+                         "Ingles": html.escape(p["ingles"]), "NivelHSK3": p["hsk3"], "Frequencia": p["freq"],
+                         "Revisar": REVISAR, "deck": f"{D_PAL}::{CLASSES[k['classe']]}", "tags": " ".join(tags),
+                         "due": due[("palavra", h)]})
+
+    # ---------- CSVs ----------
+    for nome, modelo, linhas, extra in [("radicais", M_RADICAL, linhas_r, []),
+                                         ("caracteres", M_CARACTERE, linhas_c, ["deck_fonetico"]),
+                                         ("palavras", M_PALAVRA, linhas_p, [])]:
+        campos = [f["name"] for f in modelo.fields]
+        cab = campos + ["deck"] + extra + ["tags", "due"]
+        cam = CSV / f"{nome}.tsv"
+        escrever_tsv(cam, cab, linhas,
+                     f"Gerado por flashcards/scripts/03_pacote.py. Não editar à mão: mudar a curadoria ou o script.\n"
+                     f"Uma linha por nota do tipo '{modelo.name}'. Campos do Anki, sub-baralho, etiquetas e posição de entrada (due).\n"
+                     + ("Caracteres: cartão 义 vai para 'deck', cartão 音 para 'deck_fonetico'.\n" if extra else ""))
+        log.saida(cam)
+
+    # ---------- Pacote ----------
+    decks = {}
+
+    # id de baralho estável entre execuções, derivado do nome
+    def deck_estavel(nome):
+        if nome not in decks:
+            g = genanki.guid_for("deck", nome)
+            decks[nome] = genanki.Deck(int.from_bytes(g.encode()[:6], "big") % (1 << 40) + 1_000_000_000, nome)
+        return decks[nome]
+
+    arquivos = set()
+    for l in linhas_r:
+        n = genanki.Note(M_RADICAL, [str(l[f["name"]]) for f in M_RADICAL.fields], tags=l["tags"].split(),
+                         guid=genanki.guid_for("radical", l["Radical"]), due=l["due"])
+        deck_estavel(l["deck"]).add_note(n)
+    for l in linhas_c:
+        dr, df = deck_estavel(l["deck"]), deck_estavel(l["deck_fonetico"])
+        n = NotaMultiDeck(M_CARACTERE, [str(l[f["name"]]) for f in M_CARACTERE.fields], tags=l["tags"].split(),
+                          guid=genanki.guid_for("caractere", l["Hanzi"]), due=l["due"],
+                          decks_por_ord={0: dr.deck_id, 1: df.deck_id})
+        dr.add_note(n)
+    for l in linhas_p:
+        n = genanki.Note(M_PALAVRA, [str(l[f["name"]]) for f in M_PALAVRA.fields], tags=l["tags"].split(),
+                         guid=genanki.guid_for("palavra", l["Hanzi"]), due=l["due"])
+        deck_estavel(l["deck"]).add_note(n)
+    for ms in midia.values():
+        for m in ms:
+            if m["arquivo"]:
+                arquivos.add(str(MIDIA / m["arquivo"]))
+    faltando = [a for a in arquivos if not (MIDIA / a.rsplit("/", 1)[-1]).exists()]
+    if faltando:
+        raise SystemExit(f"ERRO: mídia faltando: {faltando[:5]}")
+
+    APKG.mkdir(parents=True, exist_ok=True)
+    saida = APKG / "学中文_HSK1.apkg"
+    genanki.Package(list(decks.values()), media_files=sorted(arquivos)).write_to_file(saida)
+    log.linha(f"Notas: {len(linhas_r)} radicais, {len(linhas_c)} caracteres ({2 * len(linhas_c)} cartões), "
+              f"{len(linhas_p)} palavras; total de cartões {len(linhas_r) + 2 * len(linhas_c) + len(linhas_p)}")
+    log.linha(f"Sub-baralhos: {len(decks)}; arquivos de mídia: {len(arquivos)}")
+    for nome in sorted(decks):
+        log.linha(f"  {nome}: {len(decks[nome].notes)} notas")
+    log.saida(saida)
+    log.fechar()
+
+
+if __name__ == "__main__":
+    main()

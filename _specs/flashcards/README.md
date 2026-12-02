@@ -2,14 +2,14 @@
 
 Baralhos para **estudar chinês** (HSK 1-6), não sobre a apresentação. Usam os dados de `_dados/brutos/` e de `analises/planilhas/` para decidir conteúdo, detalhamento e ordem.
 
-Situação: plano aprovado em estrutura; geração pendente das decisões no fim deste arquivo.
+Situação (2 de dezembro de 2026): primeira leva gerada, HSK 1 (radicais, caracteres e palavras). Gramática, padrões, componentes fonéticos e grades entram nas próximas levas.
 
 ## Baralhos
 
 ```
 学中文
 ├── 1 偏旁 · Componentes      radicais de sentido; radicais que se confundem; componentes fonéticos; grades fonético × semântico
-├── 2 汉字 · Caracteres       2.633
+├── 2 汉字 · Caracteres       2.632
 │   ├── 部首 · Por radical         um sub-baralho por radical com cinco ou mais caracteres; os demais em "outros"
 │   └── 声旁 · Por fonético        um sub-baralho por fonético com cinco ou mais caracteres; os demais em "outros"; pictogramas e ideogramas em "sem fonético"
 ├── 3 词汇 · Palavras         5.000, um sub-baralho por classe gramatical (numeral, pronome, medida, partícula, verbo, substantivo…)
@@ -33,19 +33,21 @@ Etiquetas hierárquicas do Anki (`::`). As faixas de frequência levam zeros à 
 | Número de componentes | `componentes::2` | sim | não |
 | Traços | `traco::2` | sim | sim (soma dos caracteres) |
 | Frequência | `freq::0001-0010` (faixas de 10 posições) | ranking de aparições do caractere nas palavras do HSK 1-6 | ranking da média das frequências dos seus caracteres (soma dividida pelo número de caracteres) |
-| Componente fonético | `fono::青` | só no sub-baralho por radical | sim, de todos os caracteres |
-| Radical | `radical::氵` | só no sub-baralho por fonético | sim, de todos os caracteres |
+| Componente fonético | `fono::青` | sim (os dois cartões, porque etiqueta é da nota) | sim, de todos os caracteres |
+| Radical | `radical::氵` | sim | sim, de todos os caracteres |
 | Caracteres | `hanzi::人::口` e `hanzi::口::人` (para 人口) | não | sim |
 | Classe gramatical | `classe::verbo`, `classe::substantivo` (todas as classes da palavra) | não | sim |
 
 ## Tipos de nota
 
+Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouvir (frente em áudio) e de produzir (frente em português) ficam para outro baralho, no futuro.
+
 | Nota | Campos (fonte) | Cartões |
 |---|---|---|
-| Palavra | hanzi, tradicional, pinyin, combinação de tons, sentido PT e EN, nível 2.0 e 3.0, frequência, classe gramatical, caracteres com link, família ou afixo, frase de exemplo (`complete_hsk_vocabulary`, `hsk20_nivel*`, `afixos.xlsx`, `silabas_e_familias.xlsx`) | Reconhecer; Ouvir; Produzir (HSK 1-4) |
-| Caractere | leituras, tipo etimológico, radical de sentido + sentido PT, radical de som, disposição, decomposição, nº de componentes, traços, palavras que forma, pista etimológica (`hsk_dados_consolidados.xlsx`, `radicais_consistencia.xlsx`, `conexoes_hsk1a6.xlsx`, Make Me a Hanzi) | Reconhecer; Decompor |
-| Radical | forma, nome (三点水), sentido PT, % de consistência, nº de caracteres, exemplos por nível (`radicais_consistencia.xlsx`, `radicais_por_nivel.xlsx`) | Radical → sentido; sentido → radical |
-| Grade | fonético × semântico → caractere (`grade_fonetica.xlsx`, `colunas_radicais.xlsx`) | Cloze por casa |
+| Palavra | hanzi, pinyin, tons, tradução PT, imagem, áudio, classe, exemplo (hanzi, pinyin, PT), caracteres, tradicional, inglês, nível HSK 3.0, frequência (`hsk20_nivel*`, `complete_hsk_vocabulary`, curadoria) | Reconhecer |
+| Caractere | hanzi, leituras, tradução PT, imagem, áudio por leitura, tipo, radical (部首), componente semântico, fonético, decomposição, traços, palavras, pista etimológica (EN), inglês, frequência (Make Me a Hanzi, listas HSK, curadoria) | 义 Sentido (eixo do radical); 音 Som (eixo do fonético) |
+| Radical | forma, nome (三点水), pinyin, tradução PT, imagem, áudio do nome, nº de caracteres no HSK 1-6, exemplos (Make Me a Hanzi, curadoria) | Reconhecer |
+| Grade | fonético × semântico → caractere (`grade_fonetica.xlsx`, `colunas_radicais.xlsx`) | Cloze por casa (levas futuras) |
 
 ## Ordem dos cartões novos
 
@@ -58,36 +60,29 @@ Etiquetas hierárquicas do Anki (`::`). As faixas de frequência levam zeros à 
 
 **Frente:** hanzi (na gramática, a frase em cloze).
 
-**Verso:** imagem de sentido, pinyin, tradução, áudio do item (toca ao virar) e exemplos em hanzi, pinyin e tradução, sem áudio. O diagrama de composição fica abaixo, separado da imagem de sentido.
+**Verso:** imagem de sentido, pinyin, tradução, áudio do item (toca ao virar) e exemplos em hanzi, pinyin e tradução, sem áudio.
 
-**Modo "só imagem":** a tradução fica num bloco com a classe `traducao`, marcado `tem-imagem` quando o campo `imagem_sentido` está preenchido. O Styling do tipo de nota traz uma regra comentada; descomentá-la esconde a tradução em todos os cartões que têm imagem de sentido e mostra no lugar um `{{hint:traducao}}` (toque para revelar). Cartões sem imagem de sentido continuam com a tradução visível. Funciona igual no Anki para computador, AnkiMobile e AnkiDroid, porque depende só de CSS.
+**Modo "só imagem":** a tradução fica num bloco com a classe `traducao`, marcado `tem-imagem` quando o campo `Imagem` está preenchido. O Styling do tipo de nota traz uma regra comentada; descomentá-la esconde a tradução em todos os cartões que têm imagem de sentido e mostra no lugar um `{{hint:Traducao}}` (toque para revelar). Cartões sem imagem de sentido continuam com a tradução visível. Funciona igual no Anki para computador, AnkiMobile e AnkiDroid, porque depende só de CSS.
 
-Campos de imagem separados, porque cumprem papéis diferentes:
+**Imagem de sentido** (campo `Imagem`): foto do Wikimedia Commons quando o OpenMoji não tem ícone bom para a coisa concreta; OpenMoji para objetos, ações e conceitos representáveis; vazio para palavras abstratas (因为, 已经), em vez de imagem fraca. Gramática não tem imagem. O diagrama de composição e as formas antigas dos radicais ficaram fora por decisão do estudante (2 de dezembro de 2026).
 
-- **`imagem_sentido`:** foto do Wikimedia Commons para palavras concretas; OpenMoji para ações e conceitos representáveis; vazio para palavras abstratas (因为, 已经), em vez de imagem fraca. Radicais e pictogramas usam a forma antiga (osso oracular, bronze, selo) do Wikimedia Commons, conferindo a licença de cada arquivo.
-- **`composicao`:** caractere desenhado com os traços do Make Me a Hanzi, radical de sentido e componente fonético em cores diferentes (tokens roxo/cinza); ordem dos traços em SVG. Presente em todo cartão de caractere e palavra.
-
-**Áudio:** TTS neural zh-CN, vozes feminina e masculina alternadas, só do item. Caracteres com mais de uma leitura (发, 行, 长) recebem um áudio por leitura, gerado a partir de uma palavra que desambigua; o script lista para revisão onde o TTS diverge do pinyin.
+**Áudio:** TTS neural zh-CN, vozes feminina e masculina alternadas, só do item. Motor: `edge-tts` (zh-CN-XiaoxiaoNeural e zh-CN-YunxiNeural). Caracteres com mais de uma leitura (觉 jué/jiào) recebem um áudio por leitura: para leitura com tom, o som de outro caractere do HSK com essa única leitura (觉 jiào soa como 较); sem ele, uma palavra que desambigua (好 hǎo em 好吃). O log lista cada caso para revisão.
 
 **Arquivos:** imagens em WebP com no máximo 400 px de largura, para manter o pacote leve na sincronização. Créditos em `flashcards/creditos.md`; licenças em [`../_comum/imagens-e-licencas.md`](../_comum/imagens-e-licencas.md). O log mede a cobertura de `imagem_sentido` por baralho e por classe gramatical.
 
 ## Formato e pipeline
 
-- `flashcards/scripts/NN_*.py` com log em `flashcards/logs/` (regras de [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastreaveis.md)).
-- **Fonte da verdade:** um CSV por tipo de nota em `flashcards/csv/`, com cabeçalho nativo do Anki (`#separator:Tab`, `#html:true`, `#notetype`, `#deck column`, `#tags column`); mídia como `[sound:…]` e `<img src>`, nomes de arquivo em ASCII.
-- **Pacote:** `.apkg` gerado dos mesmos CSVs com `genanki`, em dois pacotes (Núcleo: componentes, HSK 1-3; e HSK 4-6). `flashcards/midia/` e `flashcards/apkg/` ficam fora do git.
+- `flashcards/scripts/NN_*.py` com log em `flashcards/logs/` (regras de [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastreaveis.md)), rodados com o Python de `~/.venvs/hsk` (`genanki`, `edge-tts`, `pillow`):
+  1. `01_dados.py`: caracteres, palavras, radicais e fonéticos do HSK 1-6 em `_dados/derivados/flashcards/`.
+  2. `02_midia.py`: imagens WebP e áudio em `flashcards/midia/`, `flashcards/creditos.md`.
+  3. `03_pacote.py`: CSVs em `flashcards/csv/` e o pacote em `flashcards/apkg/`.
+- **Curadoria** (escrita à mão ou por IA, marcada para revisão): `flashcards/curadoria/{palavras,caracteres,radicais}_pt.tsv`, com tradução, classe principal e classes, exemplo e imagem. Mudança de conteúdo entra aqui, nunca no CSV.
+- **Fonte da verdade do baralho:** um TSV por tipo de nota em `flashcards/csv/`, uma linha por nota, com campos, sub-baralho, etiquetas e posição de entrada. O caractere tem duas colunas de sub-baralho (`deck` para o cartão 义, `deck_fonetico` para o 音), o que a importação de CSV do Anki não aceita; por isso a importação é sempre pelo `.apkg`.
+- **Pacote:** `.apkg` gerado com `genanki`, um por leva (`学中文_HSK1.apkg`). IDs de nota e de baralho são estáveis: reimportar uma leva atualiza as notas sem perder o histórico de revisão. `flashcards/midia/` e `flashcards/apkg/` ficam fora do git.
+- **Ordem no Anki:** a posição de entrada segue a seção "Ordem dos cartões novos"; para valer entre sub-baralhos, a predefinição do baralho deve usar "Ordem de coleta: posição crescente".
 
-## Decisões pendentes
+## Decisões
 
-### Estrutura
+Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1.
 
-6. Caracteres nos dois sub-baralhos: uma nota com dois cartões de tarefas diferentes (proposta: no eixo do radical a tarefa é o sentido; no do fonético, a pronúncia) ou duas notas.
-
-Decididas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta (antiga 5); "outros" para radicais e fonéticos com menos de cinco caracteres (7); sub-baralho "sem fonético" (8); faixas de frequência de 10 em 10 (9); frequência da palavra pela média dos caracteres (10); prefixo `hanzi::` (11).
-
-### Conteúdo e geração
-
-1. Sentido em português: tradução automática marcada "revisar" (proposta) ou só inglês.
-2. Áudio: `edge-tts` (online, melhor) ou `say` do macOS (offline).
-3. Cartões por palavra: o estudante definiu frente em hanzi para todos os cartões, o que deixa só o Reconhecer. Falta decidir se Ouvir (frente em áudio) e Produzir (frente em português) continuam como cartões extras.
-4. Primeira geração: tudo ou só o pacote Núcleo.
+Nenhuma decisão pendente.

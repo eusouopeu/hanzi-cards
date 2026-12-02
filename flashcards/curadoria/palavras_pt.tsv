@@ -1,0 +1,154 @@
+# Curadoria das palavras (HSK 2.0 nível 1). Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
+# classe = classe principal (sub-baralho); classes = todas as classes reais, para etiquetas.
+# imagem = emoji do OpenMoji, "commons:<arquivo>" para foto do Wikimedia Commons, ou vazio (palavra abstrata).
+hanzi	classe	classes	pt	exemplo	exemplo_pinyin	exemplo_pt	imagem
+爱	verbo	verbo,substantivo	amar; amor	我爱我的妈妈。	Wǒ ài wǒ de māma.	Eu amo a minha mãe.	❤️
+八	numeral	numeral	oito	我有八个朋友。	Wǒ yǒu bā gè péngyou.	Eu tenho oito amigos.	8️⃣
+爸爸	substantivo	substantivo	pai, papai	我爸爸是医生。	Wǒ bàba shì yīshēng.	Meu pai é médico.	👨
+杯子	substantivo	substantivo	copo, xícara	这个杯子很大。	Zhège bēizi hěn dà.	Este copo é grande.	🥛
+北京	substantivo	substantivo	Pequim	我住在北京。	Wǒ zhù zài Běijīng.	Eu moro em Pequim.	commons:File:天安门夜景.jpg
+本	medida	medida,substantivo	classificador de livros e cadernos	我有三本书。	Wǒ yǒu sān běn shū.	Eu tenho três livros.
+不客气	expressao	expressao	de nada	不客气，再见！	Bú kèqi, zàijiàn!	De nada, tchau!
+不	adverbio	adverbio	não	我不喝茶。	Wǒ bù hē chá.	Eu não bebo chá.	🚫
+菜	substantivo	substantivo	prato (comida); verdura	这个菜很好吃。	Zhège cài hěn hǎochī.	Este prato é gostoso.	🥬
+茶	substantivo	substantivo	chá	你想喝茶吗？	Nǐ xiǎng hē chá ma?	Você quer beber chá?	🍵
+吃	verbo	verbo	comer	我们去吃米饭。	Wǒmen qù chī mǐfàn.	Vamos comer arroz.
+出租车	substantivo	substantivo	táxi	我坐出租车去医院。	Wǒ zuò chūzūchē qù yīyuàn.	Eu vou ao hospital de táxi.	🚕
+打电话	verbo	verbo	telefonar, ligar	我给妈妈打电话。	Wǒ gěi māma dǎ diànhuà.	Eu ligo para a minha mãe.	📞
+大	adjetivo	adjetivo	grande; velho (idade)	你的家很大。	Nǐ de jiā hěn dà.	A sua casa é grande.
+的	particula	particula	partícula de posse e de atributo (de)	这是我的书。	Zhè shì wǒ de shū.	Este é o meu livro.
+点	medida	medida,substantivo,verbo	hora (no relógio); ponto	现在三点。	Xiànzài sān diǎn.	Agora são três horas.
+电脑	substantivo	substantivo	computador	我的电脑很小。	Wǒ de diànnǎo hěn xiǎo.	Meu computador é pequeno.	💻
+电视	substantivo	substantivo	televisão	爸爸在看电视。	Bàba zài kàn diànshì.	Papai está vendo televisão.	📺
+电影	substantivo	substantivo	filme	我们去看电影吧。	Wǒmen qù kàn diànyǐng ba.	Vamos ver um filme.	🎬
+东西	substantivo	substantivo	coisa, objeto	你想买什么东西？	Nǐ xiǎng mǎi shénme dōngxi?	Que coisa você quer comprar?
+都	adverbio	adverbio	todos, ambos	我们都是学生。	Wǒmen dōu shì xuésheng.	Nós todos somos estudantes.
+读	verbo	verbo	ler (em voz alta); estudar	我在读书。	Wǒ zài dú shū.	Estou lendo um livro.	📖
+对不起	expressao	expressao,verbo	desculpe	对不起，我不认识他。	Duìbuqǐ, wǒ bú rènshi tā.	Desculpe, eu não o conheço.	🙇
+多	adjetivo	adjetivo,adverbio	muito, muitos; quão	商店里人很多。	Shāngdiàn li rén hěn duō.	Tem muita gente na loja.
+多少	pronome	pronome	quanto, quantos	这个多少钱？	Zhège duōshao qián?	Quanto custa isto?
+儿子	substantivo	substantivo	filho	他儿子三岁。	Tā érzi sān suì.	O filho dele tem três anos.	👦
+二	numeral	numeral	dois	二月很冷。	Èryuè hěn lěng.	Fevereiro é frio.	2️⃣
+饭馆	substantivo	substantivo	restaurante	这个饭馆的菜很好吃。	Zhège fànguǎn de cài hěn hǎochī.	A comida deste restaurante é gostosa.	🍴
+飞机	substantivo	substantivo	avião	我坐飞机去北京。	Wǒ zuò fēijī qù Běijīng.	Eu vou a Pequim de avião.	✈️
+分钟	medida	medida,substantivo	minuto	请等五分钟。	Qǐng děng wǔ fēnzhōng.	Por favor, espere cinco minutos.
+高兴	adjetivo	adjetivo	feliz, contente	认识你很高兴。	Rènshi nǐ hěn gāoxìng.	Prazer em conhecer você.	😄
+个	medida	medida	classificador geral	我有一个儿子。	Wǒ yǒu yí gè érzi.	Eu tenho um filho.
+工作	verbo	verbo,substantivo	trabalhar; trabalho	我爸爸在医院工作。	Wǒ bàba zài yīyuàn gōngzuò.	Meu pai trabalha no hospital.	💼
+狗	substantivo	substantivo	cachorro	我喜欢狗。	Wǒ xǐhuan gǒu.	Eu gosto de cachorros.	🐕
+汉语	substantivo	substantivo	língua chinesa	我在学习汉语。	Wǒ zài xuéxí Hànyǔ.	Estou estudando chinês.
+好	adjetivo	adjetivo,adverbio	bom, bem	你好！	Nǐ hǎo!	Olá!	👍
+喝	verbo	verbo	beber	你想喝什么？	Nǐ xiǎng hē shénme?	O que você quer beber?	🥤
+和	conjuncao	conjuncao,preposicao	e; com	我和妈妈去商店。	Wǒ hé māma qù shāngdiàn.	Eu e minha mãe vamos à loja.
+很	adverbio	adverbio	muito	今天很热。	Jīntiān hěn rè.	Hoje está muito quente.
+后面	localizador	localizador	atrás; depois	学校后面有一个饭馆。	Xuéxiào hòumian yǒu yí gè fànguǎn.	Atrás da escola tem um restaurante.
+回	verbo	verbo,medida	voltar	我明天回家。	Wǒ míngtiān huí jiā.	Amanhã eu volto para casa.
+会	verbo	verbo	saber (fazer, por aprendizado); poder	我会说汉语。	Wǒ huì shuō Hànyǔ.	Eu sei falar chinês.
+火车站	substantivo	substantivo	estação de trem	火车站在哪儿？	Huǒchēzhàn zài nǎr?	Onde fica a estação de trem?	🚉
+几	numeral	numeral,pronome	quantos (até dez); alguns	你有几个朋友？	Nǐ yǒu jǐ gè péngyou?	Quantos amigos você tem?
+家	substantivo	substantivo,medida	casa, família; classificador de lojas	我家有四个人。	Wǒ jiā yǒu sì gè rén.	Na minha família são quatro pessoas.	🏠
+叫	verbo	verbo	chamar(-se)	你叫什么名字？	Nǐ jiào shénme míngzi?	Como você se chama?
+今天	tempo	tempo	hoje	今天是星期一。	Jīntiān shì xīngqīyī.	Hoje é segunda-feira.
+九	numeral	numeral	nove	我九点睡觉。	Wǒ jiǔ diǎn shuìjiào.	Eu durmo às nove horas.	9️⃣
+开	verbo	verbo	abrir; ligar; dirigir	请开电视。	Qǐng kāi diànshì.	Por favor, ligue a televisão.
+看	verbo	verbo	olhar, ver, assistir; ler	我喜欢看书。	Wǒ xǐhuan kàn shū.	Eu gosto de ler livros.	👀
+看见	verbo	verbo	ver, avistar	你看见我的猫了吗？	Nǐ kànjiàn wǒ de māo le ma?	Você viu o meu gato?
+块	medida	medida	yuan (fala); pedaço	这个苹果三块钱。	Zhège píngguǒ sān kuài qián.	Esta maçã custa três yuans.
+来	verbo	verbo	vir	你什么时候来？	Nǐ shénme shíhou lái?	Quando você vem?
+老师	substantivo	substantivo	professor, professora	她是我的汉语老师。	Tā shì wǒ de Hànyǔ lǎoshī.	Ela é minha professora de chinês.	🧑‍🏫
+了	particula	particula	partícula de ação concluída ou de mudança	我吃饭了。	Wǒ chī fàn le.	Eu já comi.
+冷	adjetivo	adjetivo	frio	今天很冷。	Jīntiān hěn lěng.	Hoje está frio.	🥶
+里	localizador	localizador	dentro	杯子里有水。	Bēizi li yǒu shuǐ.	Tem água dentro do copo.
+零	numeral	numeral	zero	零下五度。	Líng xià wǔ dù.	Cinco graus abaixo de zero.	0️⃣
+六	numeral	numeral	seis	我六点回家。	Wǒ liù diǎn huí jiā.	Eu volto para casa às seis horas.	6️⃣
+妈妈	substantivo	substantivo	mãe, mamãe	妈妈在家。	Māma zài jiā.	Mamãe está em casa.	👩
+吗	particula	particula	partícula de pergunta (sim ou não)	你是老师吗？	Nǐ shì lǎoshī ma?	Você é professor?
+买	verbo	verbo	comprar	我想买一个杯子。	Wǒ xiǎng mǎi yí gè bēizi.	Eu quero comprar um copo.	🛒
+猫	substantivo	substantivo	gato	我的猫很漂亮。	Wǒ de māo hěn piàoliang.	Meu gato é bonito.	🐈
+没	adverbio	adverbio,verbo	não (passado); não ter	我没去学校。	Wǒ méi qù xuéxiào.	Eu não fui à escola.
+没关系	expressao	expressao	não tem problema, tudo bem	没关系，我不冷。	Méi guānxi, wǒ bù lěng.	Tudo bem, eu não estou com frio.
+米饭	substantivo	substantivo	arroz (cozido)	我喜欢吃米饭。	Wǒ xǐhuan chī mǐfàn.	Eu gosto de comer arroz.	🍚
+明天	tempo	tempo	amanhã	明天我去北京。	Míngtiān wǒ qù Běijīng.	Amanhã eu vou a Pequim.
+名字	substantivo	substantivo	nome	你的名字是什么？	Nǐ de míngzi shì shénme?	Qual é o seu nome?	📛
+哪	pronome	pronome	qual	你是哪国人？	Nǐ shì nǎ guó rén?	De que país você é?
+那	pronome	pronome,conjuncao	aquele, aquilo; então	那是我的书。	Nà shì wǒ de shū.	Aquele é o meu livro.
+呢	particula	particula	partícula de pergunta de volta (e você?)	我很好，你呢？	Wǒ hěn hǎo, nǐ ne?	Estou bem, e você?
+能	verbo	verbo	poder, conseguir	你能来吗？	Nǐ néng lái ma?	Você pode vir?
+你	pronome	pronome	você	你好吗？	Nǐ hǎo ma?	Como você está?
+年	medida	medida,tempo	ano	我在北京住了三年。	Wǒ zài Běijīng zhù le sān nián.	Morei três anos em Pequim.
+女儿	substantivo	substantivo	filha	我女儿六岁。	Wǒ nǚ'ér liù suì.	Minha filha tem seis anos.	👧
+朋友	substantivo	substantivo	amigo, amiga	他是我的好朋友。	Tā shì wǒ de hǎo péngyou.	Ele é meu bom amigo.	🧑‍🤝‍🧑
+漂亮	adjetivo	adjetivo	bonito, bonita	你的衣服很漂亮。	Nǐ de yīfu hěn piàoliang.	Sua roupa é bonita.
+苹果	substantivo	substantivo	maçã	我想吃苹果。	Wǒ xiǎng chī píngguǒ.	Eu quero comer maçã.	🍎
+七	numeral	numeral	sete	一个星期有七天。	Yí gè xīngqī yǒu qī tiān.	Uma semana tem sete dias.	7️⃣
+钱	substantivo	substantivo	dinheiro	我没有钱。	Wǒ méiyǒu qián.	Eu não tenho dinheiro.	💰
+前面	localizador	localizador	frente; adiante	医院在前面。	Yīyuàn zài qiánmiàn.	O hospital fica ali na frente.
+请	verbo	verbo	por favor; convidar	请坐！	Qǐng zuò!	Sente-se, por favor!
+去	verbo	verbo	ir	你去哪儿？	Nǐ qù nǎr?	Aonde você vai?
+热	adjetivo	adjetivo	quente	今天天气很热。	Jīntiān tiānqì hěn rè.	Hoje o tempo está quente.	🥵
+人	substantivo	substantivo	pessoa	他是中国人。	Tā shì Zhōngguó rén.	Ele é chinês.	🧍
+认识	verbo	verbo	conhecer (alguém)	我认识她。	Wǒ rènshi tā.	Eu a conheço.	🤝
+日	tempo	tempo,medida	dia (do mês); sol	今天是五月八日。	Jīntiān shì wǔyuè bā rì.	Hoje é dia 8 de maio.	☀️
+三	numeral	numeral	três	我有三个苹果。	Wǒ yǒu sān gè píngguǒ.	Eu tenho três maçãs.	3️⃣
+商店	substantivo	substantivo	loja	商店在学校后面。	Shāngdiàn zài xuéxiào hòumian.	A loja fica atrás da escola.	🏪
+上	localizador	localizador,verbo	em cima; subir; anterior	书在桌子上。	Shū zài zhuōzi shang.	O livro está em cima da mesa.	⬆️
+上午	tempo	tempo	manhã	我上午工作。	Wǒ shàngwǔ gōngzuò.	Eu trabalho de manhã.
+少	adjetivo	adjetivo	pouco, poucos	商店里人很少。	Shāngdiàn li rén hěn shǎo.	Tem pouca gente na loja.
+谁	pronome	pronome	quem	他是谁？	Tā shì shéi?	Quem é ele?
+什么	pronome	pronome	que, o que	你想吃什么？	Nǐ xiǎng chī shénme?	O que você quer comer?
+十	numeral	numeral	dez	我的女儿十岁。	Wǒ de nǚ'ér shí suì.	Minha filha tem dez anos.	🔟
+时候	substantivo	substantivo	momento, hora (quando)	你什么时候回家？	Nǐ shénme shíhou huí jiā?	Quando você volta para casa?
+是	verbo	verbo	ser	我是学生。	Wǒ shì xuésheng.	Eu sou estudante.
+书	substantivo	substantivo	livro	这是我的汉语书。	Zhè shì wǒ de Hànyǔ shū.	Este é o meu livro de chinês.	📕
+水	substantivo	substantivo	água	我想喝水。	Wǒ xiǎng hē shuǐ.	Eu quero beber água.	💧
+水果	substantivo	substantivo	fruta	我喜欢吃水果。	Wǒ xǐhuan chī shuǐguǒ.	Eu gosto de comer frutas.	🍇
+睡觉	verbo	verbo	dormir	我十点睡觉。	Wǒ shí diǎn shuìjiào.	Eu durmo às dez horas.	😴
+说话	verbo	verbo	falar, conversar	请不要说话。	Qǐng bú yào shuōhuà.	Por favor, não converse.	🗣️
+四	numeral	numeral	quatro	我家有四个人。	Wǒ jiā yǒu sì gè rén.	Na minha família são quatro pessoas.	4️⃣
+岁	medida	medida	anos (de idade)	你几岁？	Nǐ jǐ suì?	Quantos anos você tem?	🎂
+他	pronome	pronome	ele	他是我的同学。	Tā shì wǒ de tóngxué.	Ele é meu colega de classe.
+她	pronome	pronome	ela	她是我的妈妈。	Tā shì wǒ de māma.	Ela é a minha mãe.
+太	adverbio	adverbio	demais, muito	太热了！	Tài rè le!	Está quente demais!
+天气	substantivo	substantivo	tempo (clima)	明天天气怎么样？	Míngtiān tiānqì zěnmeyàng?	Como vai estar o tempo amanhã?	⛅
+听	verbo	verbo	ouvir, escutar	我喜欢听汉语。	Wǒ xǐhuan tīng Hànyǔ.	Eu gosto de ouvir chinês.	👂
+同学	substantivo	substantivo	colega de classe	我们是同学。	Wǒmen shì tóngxué.	Nós somos colegas de classe.
+喂	interjeicao	interjeicao	alô (ao telefone)	喂，你好！	Wéi, nǐ hǎo!	Alô, olá!
+我	pronome	pronome	eu	我是中国人。	Wǒ shì Zhōngguó rén.	Eu sou chinês.
+我们	pronome	pronome	nós	我们去学校。	Wǒmen qù xuéxiào.	Nós vamos à escola.
+五	numeral	numeral	cinco	我五点回家。	Wǒ wǔ diǎn huí jiā.	Eu volto para casa às cinco horas.	5️⃣
+喜欢	verbo	verbo	gostar	我喜欢猫。	Wǒ xǐhuan māo.	Eu gosto de gatos.
+下	localizador	localizador,verbo,medida	embaixo; descer; próximo	猫在桌子下面。	Māo zài zhuōzi xiàmiàn.	O gato está embaixo da mesa.	⬇️
+下午	tempo	tempo	tarde (período do dia)	我下午去商店。	Wǒ xiàwǔ qù shāngdiàn.	Eu vou à loja à tarde.
+下雨	verbo	verbo	chover	今天下雨了。	Jīntiān xià yǔ le.	Hoje choveu.	🌧️
+先生	substantivo	substantivo	senhor; marido	王先生在家吗？	Wáng xiānsheng zài jiā ma?	O senhor Wang está em casa?
+现在	tempo	tempo	agora	现在几点？	Xiànzài jǐ diǎn?	Que horas são agora?
+想	verbo	verbo	querer; pensar; sentir falta	我想去中国。	Wǒ xiǎng qù Zhōngguó.	Eu quero ir à China.	💭
+小	adjetivo	adjetivo	pequeno	这个杯子很小。	Zhège bēizi hěn xiǎo.	Este copo é pequeno.
+小姐	substantivo	substantivo	senhorita, moça	李小姐是老师。	Lǐ xiǎojie shì lǎoshī.	A senhorita Li é professora.
+些	medida	medida	alguns, um pouco	我想买一些水果。	Wǒ xiǎng mǎi yìxiē shuǐguǒ.	Eu quero comprar algumas frutas.
+写	verbo	verbo	escrever	我会写汉字。	Wǒ huì xiě Hànzì.	Eu sei escrever caracteres chineses.	✍️
+谢谢	verbo	verbo,expressao	obrigado; agradecer	谢谢你！	Xièxie nǐ!	Obrigado!	🙏
+星期	substantivo	substantivo	semana	一个星期有七天。	Yí gè xīngqī yǒu qī tiān.	Uma semana tem sete dias.
+学生	substantivo	substantivo	estudante, aluno	我是学生。	Wǒ shì xuésheng.	Eu sou estudante.	🧑‍🎓
+学习	verbo	verbo	estudar, aprender	我在学习汉语。	Wǒ zài xuéxí Hànyǔ.	Estou estudando chinês.	📚
+学校	substantivo	substantivo	escola	我的学校很大。	Wǒ de xuéxiào hěn dà.	Minha escola é grande.	🏫
+一	numeral	numeral	um	我有一个女儿。	Wǒ yǒu yí gè nǚ'ér.	Eu tenho uma filha.	1️⃣
+衣服	substantivo	substantivo	roupa	我想买衣服。	Wǒ xiǎng mǎi yīfu.	Eu quero comprar roupa.	👕
+医生	substantivo	substantivo	médico, médica	她是医生。	Tā shì yīshēng.	Ela é médica.	🧑‍⚕️
+医院	substantivo	substantivo	hospital	医院在哪儿？	Yīyuàn zài nǎr?	Onde fica o hospital?	🏥
+椅子	substantivo	substantivo	cadeira	请坐在椅子上。	Qǐng zuò zài yǐzi shang.	Por favor, sente-se na cadeira.	🪑
+有	verbo	verbo	ter; haver	我家有猫。	Wǒ jiā yǒu māo.	Na minha casa tem gato.
+月	substantivo	substantivo,tempo	mês; lua	一年有十二个月。	Yì nián yǒu shí'èr gè yuè.	Um ano tem doze meses.	🌙
+在	preposicao	preposicao,verbo,adverbio	em; estar (em); estar (fazendo)	我在家。	Wǒ zài jiā.	Eu estou em casa.
+再见	expressao	expressao,verbo	tchau, até logo	老师，再见！	Lǎoshī, zàijiàn!	Tchau, professor!	👋
+怎么	pronome	pronome	como	这个字怎么读？	Zhège zì zěnme dú?	Como se lê este caractere?
+怎么样	pronome	pronome	como está; que tal	你的工作怎么样？	Nǐ de gōngzuò zěnmeyàng?	Como vai o seu trabalho?
+这	pronome	pronome	este, isto	这是什么？	Zhè shì shénme?	O que é isto?
+中国	substantivo	substantivo	China	我想去中国。	Wǒ xiǎng qù Zhōngguó.	Eu quero ir à China.	🇨🇳
+中午	tempo	tempo	meio-dia	我们中午吃米饭。	Wǒmen zhōngwǔ chī mǐfàn.	Ao meio-dia nós comemos arroz.
+住	verbo	verbo	morar	你住在哪儿？	Nǐ zhù zài nǎr?	Onde você mora?
+桌子	substantivo	substantivo	mesa	桌子上有一本书。	Zhuōzi shang yǒu yì běn shū.	Tem um livro em cima da mesa.	commons:File:Kitchen-display-orcm-tn1.jpg
+字	substantivo	substantivo	caractere (escrito)	这个字我不认识。	Zhège zì wǒ bú rènshi.	Eu não conheço este caractere.
+昨天	tempo	tempo	ontem	昨天我很忙。	Zuótiān wǒ hěn máng.	Ontem eu estava ocupado.
+坐	verbo	verbo	sentar; ir de (veículo)	我们坐出租车去吧。	Wǒmen zuò chūzūchē qù ba.	Vamos de táxi.
+做	verbo	verbo	fazer	你在做什么？	Nǐ zài zuò shénme?	O que você está fazendo?
