@@ -43,6 +43,6 @@ As perguntas para a turma ficam no fim do painel da conclusão. O deck PT foi de
 **Fluxo de edição:** o Pedro muda o texto em `Roteiro · PT`. Na rodada seguinte:
 
 1. Ler as falas do painel PT e comparar com o português do roteiro .docx (fala a fala, pela ordem).
-2. Para cada fala mudada, reescrever o hanzi e o pinyin no painel `Roteiro · 中文` da mesma linha, com vocabulário até o HSK 3 (ver `_scripts/12_roteiro_niveis.py`). Fala nova ou apagada no PT vira `Fala n` nova ou apagada no CN.
+2. Para cada fala mudada, reescrever o hanzi e o pinyin no painel `Roteiro · 中文` da mesma linha, com vocabulário até o HSK 3 (ver `analises/scripts/12_roteiro_niveis.py`). Fala nova ou apagada no PT vira `Fala n` nova ou apagada no CN.
 3. Levar hanzi, pinyin e português para o roteiro .docx (cada fala é um parágrafo de três runs separados por quebra de linha) e rodar o extrator do site `hsk4-oral`.
 4. Se a fala mudou algo que o slide mostra, ajustar o slide CN e o PT.

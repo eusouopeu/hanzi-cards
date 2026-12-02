@@ -1,4 +1,4 @@
-"""Monta _dados/planilhas/hsk_dados_consolidados.xlsx com fórmulas vivas.
+"""Monta analises/planilhas/hsk_dados_consolidados.xlsx com fórmulas vivas.
 
 Separação das camadas, marcada por cor na planilha:
 - azul: dado copiado da fonte bruta (lista HSK, Make Me a Hanzi, 通用规范汉字表);
@@ -12,10 +12,10 @@ vocabulário da apresentação) são fórmulas sobre as abas de dados. A aba
 Verificação compara cada resultado com o número publicado em
 "Pesquisa - dados e exemplos.md".
 
-Se a planilha já existir, a versão anterior vai para _dados/planilhas/arquivo/
+Se a planilha já existir, a versão anterior vai para analises/planilhas/arquivo/
 com data e hora no nome; nada é sobrescrito.
 
-Uso: <python do venv> _scripts/03_montar_planilha.py
+Uso: <python do venv> analises/scripts/03_montar_planilha.py
 """
 import csv
 import json
@@ -189,9 +189,9 @@ def main():
     ws.column_dimensions["A"].width = 120
     textos = [
         ("Dados consolidados da apresentação HSK · 学中文，难不难？", F_TIT),
-        (f"Gerado por _scripts/03_montar_planilha.py em {datetime.now():%d/%m/%Y %H:%M}. Log: _logs/{log.caminho.name}", None),
+        (f"Gerado por analises/scripts/03_montar_planilha.py em {datetime.now():%d/%m/%Y %H:%M}. Log: analises/logs/{log.caminho.name}", None),
         ("Não edite esta planilha à mão para mudar dados: corrija a fonte ou o script e gere de novo. "
-         "A versão anterior é guardada em _dados/planilhas/arquivo/ a cada nova geração.", None),
+         "A versão anterior é guardada em analises/planilhas/arquivo/ a cada nova geração.", None),
         ("", None),
         ("Cores", F_TIT),
         ("Azul: dado copiado da fonte bruta, sem alteração.", Font(name=FONTE, size=10, color=AZUL)),
@@ -208,7 +208,7 @@ def main():
         ("Tons da palavra: pinyin da lista HSK separado por espaço ou apóstrofo; só é preenchido quando o número de sílabas "
          "bate com o número de caracteres.", None),
         ("Nº de componentes: peças na decomposição do Make Me a Hanzi (folhas da árvore; caractere sem decomposição = 1).", None),
-        ("Vocabulário: falas em hanzi das notas do .pptx, segmentadas com jieba 0.42.1 (ver _scripts/02_vocabulario_apresentacao.py). "
+        ("Vocabulário: falas em hanzi das notas do .pptx, segmentadas com jieba 0.42.1 (ver analises/scripts/02_vocabulario_apresentacao.py). "
          "'Composição ≤3' = palavra fora da lista que se escreve só com palavras HSK ≤3 e números/classificadores. "
          "'Só caracteres ≤3' = todos os caracteres aparecem em palavras HSK ≤3. "
          "'Erro de segmentação' é julgamento manual (8 tokens que juntam duas palavras, como 说学).", None),
@@ -219,7 +219,7 @@ def main():
         m = man[i]
         textos.append((f"{m['arquivo']} · {m['url']} · baixado em {m['baixado_em']} · sha256 {m['sha256']}", None))
     textos.append(("", None))
-    textos.append(("Como gerar de novo: ver _scripts/README.md.", None))
+    textos.append(("Como gerar de novo: ver analises/scripts/README.md.", None))
     for r, (t, f) in enumerate(textos, 1):
         c = ws.cell(r, 1, t)
         c.font = f or Font(name=FONTE, size=10)

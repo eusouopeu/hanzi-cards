@@ -6,7 +6,7 @@ caracteres dos níveis 1 a 3 (ex.: 发现, HSK 3, ou 声音, que já se lê com 
 音) fica de fora, porque os caracteres já são conhecidos.
 
 Entradas: o roteiro .docx (linha em hanzi de cada fala) e as listas do HSK 2.0.
-Saída: _dados/planilhas/roteiro_niveis.xlsx (LEIA-ME, Resumo, Ocorrencias,
+Saída: analises/planilhas/roteiro_niveis.xlsx (LEIA-ME, Resumo, Ocorrencias,
 Caracteres), com o Resumo em COUNTIFS e o nível do caractere por INDEX/MATCH.
 
 Regras:
@@ -21,7 +21,7 @@ Regras:
 - Ocorrência: cada caractere de nível 4 ou mais dentro de cada palavra de
   cada fala. A mesma palavra em duas falas conta duas vezes.
 
-Uso: <python do venv> _scripts/12_roteiro_niveis.py
+Uso: <python do venv> analises/scripts/12_roteiro_niveis.py
 """
 import json
 import re
@@ -37,7 +37,7 @@ import docx  # noqa: E402
 from openpyxl import Workbook  # noqa: E402
 from openpyxl.styles import Font, PatternFill  # noqa: E402
 
-ROTEIRO = RAIZ / "Roteiro da apresentação - 学中文，难不难.docx"
+ROTEIRO = RAIZ / "arquivo" / "apresentacao-261201" / "Roteiro da apresentação - 学中文，难不难.docx"
 SAIDA = PLANILHAS / "roteiro_niveis.xlsx"
 FONTE = "Arial"
 AZUL, ROXO = "0000FF", "7030A0"
@@ -109,7 +109,7 @@ def main():
     ws.column_dimensions["A"].width = 120
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Roxo: derivado pelo script. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/12_roteiro_niveis.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/12_roteiro_niveis.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

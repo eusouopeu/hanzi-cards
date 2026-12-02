@@ -8,7 +8,7 @@ Regras para não corromper nem perder dados:
   (ex.: dictionary_2026-11-30.txt) e tire a entrada do manifesto; assim as
   duas versões ficam guardadas.
 
-Uso: python3 _scripts/01_baixar_fontes.py
+Uso: python3 analises/scripts/01_baixar_fontes.py
 """
 import json
 import os

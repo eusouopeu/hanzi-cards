@@ -1,18 +1,34 @@
-# Apresentação HSK-4 · 学中文，难不难？
+# 学中文 · Estudos de China e mandarim
 
-Apresentação oral em mandarim, montada no Figma (arquivo `vj0WAAbgmT6e5casgv2q32`, página `slides`).
+Hub de geração de conteúdo de estudo de mandarim e da China: flashcards, análises de dados, planilhas e infográficos. O objetivo é **estudar chinês**; os produtos não são sobre um trabalho específico.
 
-Antes de mexer nos slides, ler as instruções em `_docs/`:
+Repositório: `github.com/eusouopeu/estudos-china-mandarim` (público). Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`.
 
-- [`_docs/sincronizacao-decks.md`](_docs/sincronizacao-decks.md): o deck PT (9:181) sempre espelha o deck CN (4:7).
-- [`_docs/idioma-dos-slides.md`](_docs/idioma-dos-slides.md): slides finais só em mandarim; significado por imagem, figura ou emoji.
-- [`_docs/design-tokens.md`](_docs/design-tokens.md): variáveis de cor e tamanho da coleção `HSK tokens`.
-- [`_docs/anotacoes-no-figma.md`](_docs/anotacoes-no-figma.md): **ler antes de aplicar qualquer anotação.** Anotação é um exemplo de padrão: aplicar a todos os elementos equivalentes nos dois decks, propagar efeitos colaterais, diff CN × PT e screenshot de tudo o que mudou antes de entregar.
+## Antes de qualquer pedido, ler a spec do produto
 
-Outros arquivos: `Pesquisa - dados e exemplos.md` (dados e fontes) e `Créditos das imagens.md` (licenças das fotos).
+| Pedido | Ler |
+|---|---|
+| Qualquer coisa (regras que valem para todos) | [`_specs/_comum/`](_specs/_comum/) |
+| Flashcards, baralhos Anki, CSV, apkg | [`_specs/flashcards/`](_specs/flashcards/) |
+| Contagens, planilhas, gráficos, infográficos | [`_specs/analises/`](_specs/analises/) |
+| Apresentação de 1º de dezembro de 2026 (encerrada) | [`_specs/apresentacao-261201/`](_specs/apresentacao-261201/) |
 
-Dados: toda contagem nova vira script em `_scripts/` (log em `_logs/`, fontes somente leitura em `_dados/brutos/` com SHA-256, resultado em `_dados/planilhas/` com fórmulas vivas). Ver [`_scripts/README.md`](_scripts/README.md).
+Pedido de um tipo novo de produto: criar `_specs/<produto>/README.md` e uma linha nesta tabela antes de gerar.
 
-Site de prática das falas: `~/Codigos/web/hsk4-oral` (público, GitHub Pages https://eusouopeu.github.io/hsk4-oral/). Mudou o roteiro .docx, rodar `python3 scripts/extrair_frases.py "<roteiro>.docx"` lá e dar push.
+## Pastas
 
-Repositório: `github.com/eusouopeu/hsk-4` (público; página em https://eusouopeu.github.io/hsk-4/, gerada por `_scripts/gerar_pagina.py`, rodar de novo quando o roteiro mudar), para trabalhar em mais de um computador. Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`, para a versão mais nova nunca ficar presa num computador só. O Figma já vive na nuvem; o repositório guarda roteiro, dados, scripts e docs.
+| Pasta | Conteúdo |
+|---|---|
+| `_specs/` | Só instruções de como gerar cada produto. Nunca saídas. |
+| `_dados/brutos/` | Fontes baixadas, somente leitura, com `MANIFESTO.json` (URL, data, SHA-256). Compartilhadas por todos os produtos. |
+| `_dados/derivados/` | Intermediários regeráveis. |
+| `analises/` | `scripts/` (numerados, com `comum.py`), `logs/`, `planilhas/` (xlsx com fórmulas vivas), `infograficos/`. |
+| `flashcards/` | `scripts/`, `logs/`, `csv/` (fonte da verdade dos baralhos); `midia/` e `apkg/` ficam fora do git. |
+| `arquivo/` | Projetos encerrados, guardados como estavam. Não recebem mudança sem pedido. |
+
+## Regras do hub
+
+- Dados rastreáveis: ver [`_specs/_comum/dados-rastreaveis.md`](_specs/_comum/dados-rastreaveis.md).
+- Nível de referência do estudante: ver [`_specs/_comum/nivel-do-estudante.md`](_specs/_comum/nivel-do-estudante.md).
+- Imagens só com licença livre e crédito: ver [`_specs/_comum/imagens-e-licencas.md`](_specs/_comum/imagens-e-licencas.md).
+- Cores e tipografia: [`_specs/_comum/design-tokens.md`](_specs/_comum/design-tokens.md).

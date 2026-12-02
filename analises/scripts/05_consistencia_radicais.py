@@ -1,7 +1,7 @@
 """Mede quanto cada radical conserva o sentido original nos caracteres do HSK 1–6.
 
 Entradas: listas do HSK 2.0 (níveis 1 a 6) e o dicionário Make Me a Hanzi.
-Saída: _dados/planilhas/radicais_consistencia.xlsx (abas LEIA-ME, Resumo,
+Saída: analises/planilhas/radicais_consistencia.xlsx (abas LEIA-ME, Resumo,
 Caracteres, Campos), com o Resumo em fórmulas COUNTIFS sobre as outras abas.
 
 Regras:
@@ -33,7 +33,7 @@ Regras:
   sentido ligado ao radical por metáfora (清 "claro" ← água limpa) e não
   casar, ou casar por acaso. Os exemplos na aba Caracteres permitem conferir.
 
-Uso: <python do venv> _scripts/05_consistencia_radicais.py
+Uso: <python do venv> analises/scripts/05_consistencia_radicais.py
 """
 import json
 import re
@@ -441,7 +441,7 @@ def main():
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Roxo: derivado pelo script pelas regras acima. Preto: fórmula. "
                   "Verde: valor trazido de outra aba.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/05_consistencia_radicais.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/05_consistencia_radicais.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

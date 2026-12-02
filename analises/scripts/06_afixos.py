@@ -2,7 +2,7 @@
 
 Entradas: listas do HSK 2.0 (níveis 1 a 6), a lista drkameleon (HSK 3.0,
 níveis "new-1" a "new-7"; new-7 = bloco 7–9) e o Make Me a Hanzi.
-Saída: _dados/planilhas/afixos.xlsx (abas LEIA-ME, Resumo, Palavras), com o
+Saída: analises/planilhas/afixos.xlsx (abas LEIA-ME, Resumo, Palavras), com o
 Resumo em fórmulas COUNTIFS sobre a aba Palavras.
 
 Regras:
@@ -32,7 +32,7 @@ Regras:
 - Palavra não classificada nos dicionários faz o script parar, para que nada
   entre sem julgamento.
 
-Uso: <python do venv> _scripts/06_afixos.py
+Uso: <python do venv> analises/scripts/06_afixos.py
 """
 import json
 import shutil

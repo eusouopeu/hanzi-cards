@@ -8,7 +8,7 @@ Requisitos: LibreOffice em /Applications e o recalc.py da skill xlsx do
 Claude (caminho em RECALC abaixo; pode ser trocado pela variável de ambiente
 HSK_RECALC).
 
-Uso: <python do venv> _scripts/04_recalcular_e_conferir.py
+Uso: <python do venv> analises/scripts/04_recalcular_e_conferir.py
 """
 import json
 import os

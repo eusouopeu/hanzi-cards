@@ -7,7 +7,7 @@ caracteres devem ser, de preferência, do HSK 4 ou abaixo.
 
 Entradas: Make Me a Hanzi, 通用规范汉字表 nível 1 (3.500 comuns) e listas
 do HSK 2.0.
-Saída: _dados/planilhas/colunas_radicais.xlsx (LEIA-ME, Colunas,
+Saída: analises/planilhas/colunas_radicais.xlsx (LEIA-ME, Colunas,
 Candidatas, Caracteres), com as contagens em fórmulas COUNTIFS.
 
 Regras:
@@ -24,7 +24,7 @@ Regras:
 - Escolha final: 3 colunas sem radical nem fonético repetido, com a maior
   soma de caracteres do HSK 1-4; empate: menor soma dos níveis.
 
-Uso: <python do venv> _scripts/10_colunas_radicais.py
+Uso: <python do venv> analises/scripts/10_colunas_radicais.py
 """
 import importlib.util
 import json
@@ -143,7 +143,7 @@ def main():
     ws.column_dimensions["A"].width = 120
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Roxo: derivado pelo script. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/10_colunas_radicais.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/10_colunas_radicais.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

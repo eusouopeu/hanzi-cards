@@ -1,5 +1,7 @@
 # Variáveis de cor e tamanho
 
+Paleta do hub. Nasceu na apresentação de dezembro de 2026 e vale também para infográficos e flashcards (só as cores e a fonte; tamanhos e estrutura de frame são do Figma). A regra "só fotos, nunca emoji" abaixo é dos slides; nos flashcards vale [`imagens-e-licencas.md`](imagens-e-licencas.md).
+
 As variáveis estão no Figma, na coleção **`HSK tokens`** (modo `Padrão`), e já estão vinculadas aos elementos dos dois decks e dos componentes. Elemento novo usa só valores desta lista, vinculados à variável; valor fora da lista precisa de motivo.
 
 Fonte única: **Noto Sans SC** (Regular, Medium, Bold; Black só na capa).
@@ -31,7 +33,7 @@ As variáveis antigas `color/bg/*`, `color/brand/*` e `color/accent/{red,gold,bl
 
 - **Base** (ex.: 鼠): card `purple-50` com borda `purple-400`, foto com borda `purple-700`, hanzi em `purple-700`.
 - **Ramo**: `+ parte = resultado`. A parte é foto com borda cinza e rótulo (hanzi + pinyin), sem card. O resultado é card branco com borda cinza e foto com borda `purple-700`; o caractere da base aparece em `purple-700` dentro da palavra.
-- **Só fotos, nunca emoji.** Fotos quadradas do Wikimedia Commons, com crédito em `Créditos das imagens.md`.
+- **Só fotos, nunca emoji.** Fotos quadradas do Wikimedia Commons, com crédito em `arquivo/apresentacao-261201/Créditos das imagens.md`.
 
 ## Tamanhos
 

@@ -1,6 +1,6 @@
 """Funções comuns aos scripts de análise: caminhos, log e checksums.
 
-Cada script abre um log em _logs/ com data, hora, versões, entradas (com
+Cada script abre um log em analises/logs/ com data, hora, versões, entradas (com
 SHA-256) e saídas, para que qualquer número possa ser rastreado até a fonte.
 """
 import hashlib
@@ -10,11 +10,11 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-SCRIPTS = RAIZ / "_scripts"
-LOGS = RAIZ / "_logs"
+RAIZ = Path(__file__).resolve().parents[2]  # raiz do hub
+SCRIPTS = RAIZ / "analises" / "scripts"
+LOGS = RAIZ / "analises" / "logs"
 BRUTOS = RAIZ / "_dados" / "brutos"
-PLANILHAS = RAIZ / "_dados" / "planilhas"
+PLANILHAS = RAIZ / "analises" / "planilhas"
 MANIFESTO = BRUTOS / "MANIFESTO.json"
 
 
@@ -55,14 +55,14 @@ def conferir_brutos(ids: list[str]) -> dict:
 
 
 class Log:
-    """Escreve na tela e em _logs/AAAA-MM-DD_HHMMSS_<script>.log ao mesmo tempo."""
+    """Escreve na tela e em analises/logs/AAAA-MM-DD_HHMMSS_<script>.log ao mesmo tempo."""
 
     def __init__(self, script: str):
         LOGS.mkdir(exist_ok=True)
         agora = datetime.now()
         self.caminho = LOGS / f"{agora:%Y-%m-%d_%H%M%S}_{Path(script).stem}.log"
         self.f = open(self.caminho, "w", encoding="utf-8")
-        self.linha(f"Script: _scripts/{Path(script).name}")
+        self.linha(f"Script: {Path(script).resolve().relative_to(RAIZ)}")
         self.linha(f"SHA-256 do script: {sha256(Path(script))}")
         self.linha(f"Início: {agora:%Y-%m-%d %H:%M:%S}")
         self.linha(f"Python {platform.python_version()} · {platform.platform()}")

@@ -1,7 +1,7 @@
 """Sílabas por palavra em cada nível do HSK 2.0 e famílias de palavras de 工 e 学 (slides 1.2 e 3.1).
 
 Entradas: listas do HSK 2.0 (níveis 1 a 6).
-Saída: _dados/planilhas/silabas_e_familias.xlsx (abas LEIA-ME, Resumo,
+Saída: analises/planilhas/silabas_e_familias.xlsx (abas LEIA-ME, Resumo,
 Palavras), com o Resumo em fórmulas COUNTIFS sobre a aba Palavras.
 
 Regras:
@@ -16,7 +16,7 @@ Regras:
 - Palavras dos slides: cada palavra que aparece nos slides 3.1 recebe o
   nível do HSK em que entra, ou "fora do HSK".
 
-Uso: <python do venv> _scripts/09_silabas_e_familias.py
+Uso: <python do venv> analises/scripts/09_silabas_e_familias.py
 """
 import json
 import shutil
@@ -84,7 +84,7 @@ def main():
     ws.column_dimensions["A"].width = 120
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/09_silabas_e_familias.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/09_silabas_e_familias.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

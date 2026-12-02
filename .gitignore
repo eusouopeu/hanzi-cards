@@ -5,3 +5,6 @@ __pycache__/
 .~lock.*
 .claude/settings.local.json
 Icon?
+flashcards/midia/
+flashcards/apkg/
+*.apkg

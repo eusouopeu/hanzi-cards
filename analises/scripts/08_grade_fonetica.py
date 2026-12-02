@@ -3,7 +3,7 @@ quatro componentes semânticos e formam 16 caracteres diferentes.
 
 Entradas: Make Me a Hanzi (etimologia), listas do HSK 2.0 (níveis 1 a 6) e o
 nível 1 do 通用规范汉字表 (3.500 caracteres comuns).
-Saída: _dados/planilhas/grade_fonetica.xlsx (abas LEIA-ME, Grades, Caracteres).
+Saída: analises/planilhas/grade_fonetica.xlsx (abas LEIA-ME, Grades, Caracteres).
 
 Regras:
 - Só entram caracteres 形声 (etymology.type = "pictophonetic") com campo
@@ -43,7 +43,7 @@ Regras:
 - Ordem das grades: mais caracteres do HSK 1-6, depois mais caracteres dos
   3.500, depois menor soma de níveis (fora do HSK conta como nível 7).
 
-Uso: <python do venv> _scripts/08_grade_fonetica.py
+Uso: <python do venv> analises/scripts/08_grade_fonetica.py
 """
 import importlib.util
 import json
@@ -290,7 +290,7 @@ def main():
     ws.column_dimensions["A"].width = 120
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Roxo: derivado pelo script. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/08_grade_fonetica.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/08_grade_fonetica.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

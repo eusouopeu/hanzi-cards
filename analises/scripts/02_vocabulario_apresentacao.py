@@ -11,7 +11,7 @@ Regras (as mesmas da análise de 30 de novembro de 2026):
   vocabulário usado para falar: ficam de fora e vão para outro CSV.
 - Só entram tokens formados por hanzi (nomes como Pedro e HSK ficam de fora).
 
-Uso: <python do venv> _scripts/02_vocabulario_apresentacao.py
+Uso: <python do venv> analises/scripts/02_vocabulario_apresentacao.py
 """
 import csv
 import json
@@ -26,7 +26,7 @@ from comum import RAIZ, Log, conferir_brutos  # noqa: E402
 
 import jieba  # noqa: E402
 
-PPTX = RAIZ / "Apresentação HSK - 学中文，难不难.pptx"
+PPTX = RAIZ / "arquivo" / "apresentacao-261201" / "Apresentação HSK - 学中文，难不难.pptx"
 DERIVADOS = RAIZ / "_dados" / "derivados"
 TERMOS_DO_TEMA = ["形声字", "象形字", "指事字", "会意字", "简化字", "长颈鹿", "猫头鹰", "乐高", "粤语",
                   "普通话", "声调", "音节", "偏旁", "线索", "规律", "旋律", "空格", "语序", "动词"]

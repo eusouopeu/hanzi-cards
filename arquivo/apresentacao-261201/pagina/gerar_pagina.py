@@ -1,10 +1,10 @@
-"""Gera index.html (página do GitHub Pages do repositório hsk-4) a partir do roteiro .docx.
+"""Gera index.html (página do GitHub Pages, arquivada em arquivo/apresentacao-261201/pagina/) a partir do roteiro .docx.
 
 Cada seção "2.N SLIDE M (x.y) – TÍTULO" vira um bloco com as falas (hanzi,
 pinyin e português). As perguntas para a turma entram no fim. Rodar de novo
 sempre que o roteiro mudar e fazer commit/push junto.
 
-Uso: <python do venv> _scripts/gerar_pagina.py
+Uso: <python do venv> arquivo/apresentacao-261201/pagina/gerar_pagina.py
 """
 import html
 import re
@@ -12,11 +12,11 @@ from pathlib import Path
 
 import docx
 
-RAIZ = Path(__file__).resolve().parent.parent
-ROTEIRO = RAIZ / "Roteiro da apresentação - 学中文，难不难.docx"
-SAIDA = RAIZ / "index.html"
+AQUI = Path(__file__).resolve().parent
+ROTEIRO = AQUI.parent / "Roteiro da apresentação - 学中文，难不难.docx"
+SAIDA = AQUI / "index.html"
 SITE = "https://eusouopeu.github.io/hsk4-oral/"
-REPO = "https://github.com/eusouopeu/hsk-4"
+REPO = "https://github.com/eusouopeu/estudos-china-mandarim"
 
 
 def titulo_bonito(t):
@@ -103,7 +103,7 @@ footer a {{ color:var(--caneta); }}
 <p class="sub">Apresentação oral de mandarim · {nslides} slides · {total} falas</p>
 <nav class="acoes">
 <a class="primario" href="{SITE}">Praticar as frases</a>
-<a href="{e(ROTEIRO.name)}" download>Baixar o roteiro (.docx)</a>
+<a href="../{e(ROTEIRO.name)}" download>Baixar o roteiro (.docx)</a>
 <a href="{REPO}">Dados e scripts</a>
 </nav>
 <div class="filtros" role="group" aria-label="Mostrar">
@@ -111,7 +111,7 @@ footer a {{ color:var(--caneta); }}
 <button type="button" data-classe="sem-pt" aria-pressed="true">Português</button>
 </div>
 {chr(10).join(blocos)}
-<footer>Gerado do roteiro por <code>_scripts/gerar_pagina.py</code>. Contagens e fontes em <a href="{REPO}">{REPO.replace('https://', '')}</a>.</footer>
+<footer>Gerado do roteiro por <code>arquivo/apresentacao-261201/pagina/gerar_pagina.py</code>. Contagens e fontes em <a href="{REPO}">{REPO.replace('https://', '')}</a>.</footer>
 </main>
 <script>
 document.querySelectorAll('.filtros button').forEach((b) => b.onclick = () => {{

@@ -2,7 +2,7 @@
 
 Entradas: listas do HSK 2.0 (níveis 1 até o nível máximo pedido) e o
 graphics.txt do Make Me a Hanzi (traços de cada caractere).
-Saída: _dados/planilhas/conexoes_hsk1aN.xlsx (abas LEIA-ME, Matriz,
+Saída: analises/planilhas/conexoes_hsk1aN.xlsx (abas LEIA-ME, Matriz,
 Ocorrencias, Tracos), com a Matriz em fórmulas COUNTIFS, INDEX/MATCH e
 AVERAGEIFS sobre as outras abas.
 
@@ -21,7 +21,7 @@ Regras:
   que o caractere aparece (as conexões contadas na linha).
 - Ranking: total de conexões no HSK 1-N; empate pelo código Unicode.
 
-Uso: <python do venv> _scripts/11_conexoes_hsk.py [N]   (N = 3 a 6; padrão 6)
+Uso: <python do venv> analises/scripts/11_conexoes_hsk.py [N]   (N = 3 a 6; padrão 6)
 """
 import json
 import shutil
@@ -103,7 +103,7 @@ def main():
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", f"Esta planilha: {faixa}.",
               "Azul: copiado da fonte. Roxo: derivado pelo script. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/11_conexoes_hsk.py {nmax}"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/11_conexoes_hsk.py {nmax}"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 

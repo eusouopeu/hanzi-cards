@@ -1,7 +1,7 @@
 """Dez radicais de significado mais comuns entre os caracteres NOVOS de cada nível do HSK 2.0 (slide 1.5).
 
 Entradas: listas do HSK 2.0 (níveis 1 a 6) e o dicionário Make Me a Hanzi.
-Saída: _dados/planilhas/radicais_por_nivel.xlsx (abas LEIA-ME, Resumo,
+Saída: analises/planilhas/radicais_por_nivel.xlsx (abas LEIA-ME, Resumo,
 Caracteres), com o Resumo em fórmulas COUNTIFS sobre a aba Caracteres.
 
 Regras:
@@ -24,7 +24,7 @@ Regras:
 - Empate na contagem: ordem pelo código Unicode da família, para a tabela
   sair igual a cada execução.
 
-Uso: <python do venv> _scripts/07_radicais_por_nivel.py
+Uso: <python do venv> analises/scripts/07_radicais_por_nivel.py
 """
 import importlib.util
 import json
@@ -105,7 +105,7 @@ def main():
     ws.column_dimensions["A"].width = 120
     texto = [l.strip() for l in (__doc__ or "").splitlines()]
     texto += ["", "Azul: copiado da fonte. Roxo: derivado pelo script pelas regras acima. Preto: fórmula.",
-              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por _scripts/07_radicais_por_nivel.py"]
+              f"Gerado em {datetime.now():%Y-%m-%d %H:%M} por analises/scripts/07_radicais_por_nivel.py"]
     for i, t in enumerate(texto, 1):
         ws.cell(i, 1, t).font = Font(name=FONTE, size=10)
 
