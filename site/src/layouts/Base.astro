@@ -4,6 +4,7 @@ import '@fontsource/noto-sans-sc/700.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Icone from '../components/Icone.astro';
+import Busca from '../components/Busca.astro';
 
 interface Props {
   title: string;
@@ -36,6 +37,9 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     <header class="topo">
       <div class="container topo-linha">
         <a class="marca" href={`${base}/`}>HanziCards</a>
+        <button type="button" class="botao-icone buscar-topo" data-abrir-busca aria-label="Buscar (/)" title="Buscar (/ ou ⌘K)">
+          <Icone nome="buscar" />
+        </button>
         <nav class="nav-topo" aria-label="Principal">
           {nav.map((item) => (
             <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined}>{item.rotulo}</a>
@@ -59,13 +63,19 @@ const path = Astro.url.pathname.replace(/\/$/, '');
         </p>
       </div>
     </footer>
-    <nav class="nav-baixo" aria-label="Principal">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined} aria-label={item.rotulo} title={item.rotulo}>
-          <Icone nome={item.icone} />
-        </a>
-      ))}
-    </nav>
+    <div class="barra-baixo">
+      <nav class="nav-baixo" aria-label="Principal">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined} aria-label={item.rotulo} title={item.rotulo}>
+            <Icone nome={item.icone} />
+          </a>
+        ))}
+      </nav>
+      <button type="button" class="buscar-baixo" data-abrir-busca aria-label="Buscar" title="Buscar">
+        <Icone nome="buscar" />
+      </button>
+    </div>
+    <Busca />
     <script>
       const raiz = document.documentElement;
       const escuroSistema = matchMedia('(prefers-color-scheme: dark)');
@@ -82,7 +92,8 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 <style>
   .topo-linha { display: flex; align-items: center; gap: 24px; min-height: 72px; }
   .marca { font-weight: 700; font-size: 1.5rem; text-decoration: none; color: var(--accent); letter-spacing: -0.01em; }
-  .nav-topo { display: flex; gap: 4px; margin-left: auto; }
+  .buscar-topo { margin-left: auto; }
+  .nav-topo { display: flex; gap: 4px; }
   .nav-topo a { text-decoration: none; color: var(--text-sub); padding: 6px 14px; border-radius: 999px; font-size: 0.9375rem; }
   .nav-topo a:hover { color: var(--text); }
   .nav-topo a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
@@ -101,20 +112,27 @@ const path = Astro.url.pathname.replace(/\/$/, '');
   .rodape .marca { font-size: 1rem; }
   .rodape p { margin: 0; font-size: 0.875rem; }
 
-  /* Barra inferior flutuante: só no celular, no lugar do menu de cima. */
-  .nav-baixo { display: none; }
+  /* Barra inferior flutuante: só no celular, no lugar do menu de cima, com a busca num botão redondo ao lado. */
+  .barra-baixo { display: none; }
   @media (max-width: 720px) {
     .topo-linha { min-height: 60px; }
-    .nav-topo { display: none; }
+    .nav-topo, .buscar-topo { display: none; }
     .tema { margin-left: auto; }
     main { padding-top: 20px; padding-bottom: 48px; }
     .rodape-linha { padding-bottom: 112px; }
-    .nav-baixo {
-      display: flex; gap: 4px; padding: 6px; position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
-      transform: translateX(-50%); background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--sombra);
+    .barra-baixo {
+      display: flex; align-items: center; gap: 12px; position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
     }
+    .nav-baixo, .buscar-baixo { background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); }
+    .nav-baixo { display: flex; gap: 4px; padding: 6px; border-radius: 999px; }
     .nav-baixo a { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 44px; border-radius: 999px; color: var(--text-sub); }
     .nav-baixo a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
     .nav-baixo a[aria-current='page'] :global(.icone) { stroke-width: 2; }
+    .buscar-baixo {
+      display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; flex-shrink: 0;
+      border-radius: 999px; color: var(--text); cursor: pointer; padding: 0;
+    }
+    .buscar-baixo:hover { color: var(--accent); }
   }
 </style>
