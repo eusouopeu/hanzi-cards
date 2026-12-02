@@ -74,3 +74,28 @@ export function destinoDoLink(a: HTMLAnchorElement): Destino {
   const d = a.dataset;
   return { slug: d.slug!, nota: d.nota!, texto: a.textContent ?? '', pinyin: d.pinyin ?? '', traducao: d.traducao ?? '', nivel: d.nivel ? Number(d.nivel) : null };
 }
+
+/**
+ * Hanzi soltos das tabelas de análise (<span class="hz">): cada termo separado por espaço vira link
+ * para o cartão. Termo de uma letra prefere o caractere; com data-pref="r", o componente.
+ */
+export function ligarHanzi(raiz: ParentNode, mapa: Ligacoes) {
+  for (const el of raiz.querySelectorAll<HTMLElement>('.hz:not([data-ligado])')) {
+    el.dataset.ligado = '';
+    const radical = el.dataset.pref === 'r';
+    const termos = (el.textContent ?? '').split(' ');
+    const frag = document.createDocumentFragment();
+    termos.forEach((termo, i) => {
+      if (i) frag.append(' ');
+      const op = mapa[termo];
+      const alvo = op && escolher(op, radical, [...termo].length === 1);
+      if (!alvo) { frag.append(termo); return; }
+      const a = document.createElement('a');
+      a.href = hrefNota(alvo[0], alvo[1]);
+      a.textContent = termo;
+      a.title = [alvo[2], alvo[3]].filter(Boolean).join(' · ');
+      frag.append(a);
+    });
+    el.replaceChildren(frag);
+  }
+}

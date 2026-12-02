@@ -63,3 +63,8 @@ p { margin: 0 0 12px; }
 
 /* Atributo hidden vence qualquer display de classe. */
 [hidden] { display: none !important; }
+
+/* Celular: âncoras e foco não param embaixo da barra flutuante. */
+@media (max-width: 720px) {
+  html { scroll-padding-bottom: 96px; scroll-padding-top: 12px; }
+}

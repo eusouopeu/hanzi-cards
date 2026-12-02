@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Grafico from '../../components/analises/Grafico.astro';
 import Tabela from '../../components/analises/Tabela.astro';
 import { indiceAnalises, lerAnalise, LIMITE_INLINE, num, urlDownload } from '../../lib/analises';
-import { catalogo } from '../../lib/catalogo';
+import SeletorNivel from '../../components/SeletorNivel.astro';
+import { catalogo, abasPrincipais, conclusao } from '../../lib/catalogo';
+import { lerColunas, colunaNivel } from '../../lib/tabela';
 import '../../styles/analises.css';
 
 export function getStaticPaths() {
@@ -21,6 +23,15 @@ const item = lista[i];
 const anterior = i > 0 ? lista[i - 1] : null;
 const seguinte = i >= 0 && i < lista.length - 1 ? lista[i + 1] : null;
 const descricao = item?.descricao ?? analise.resumo;
+const principais = new Set(abasPrincipais(analise));
+const destaque = analise.abas.filter((a) => principais.has(a.nome));
+const completos = analise.abas.filter((a) => !principais.has(a.nome));
+const frase = conclusao(analise);
+// O filtro por nível só aparece se alguma aba tem coluna de nível HSK.
+const temNivel = analise.abas.some((a) => {
+  const [cab, ...corpo] = a.linhas;
+  return cab ? colunaNivel(lerColunas(cab, corpo)) >= 0 : false;
+});
 ---
 <Base title={analise.titulo} description={descricao}>
   <p class="trilha"><a href={`${base}/`}>Análises</a>{item && <> › {item.grupo}</>}</p>
@@ -40,14 +51,36 @@ const descricao = item?.descricao ?? analise.resumo;
     {analise.abas.map((a) => <a href={`#${ancora(a.nome)}`}>{a.nome} <small>{num(a.linhas.length - 1)}</small></a>)}
   </nav>
 
-  {analise.abas.map((a) => (
+  {temNivel && (
+    <div class="filtro-nivel">
+      <SeletorNivel />
+      <p class="sub">As tabelas com coluna de nível mostram só os níveis marcados. Linhas fora do HSK continuam.</p>
+    </div>
+  )}
+
+  {destaque.map((a, k) => (
     <section class="aba" id={ancora(a.nome)}>
-      <h2>{a.nome} <small class="sub">{num(a.linhas.length - 1)} linhas</small></h2>
+      <h2>{a.nome} <small class="sub" data-conta>{num(a.linhas.length - 1)} linhas</small></h2>
+      {k === 0 && frase && <p class="conclusao">{frase}</p>}
       {a.linhas.length <= LIMITE_INLINE
-        ? <Tabela aba={a} />
+        ? <Tabela aba={a} analise={analise} />
         : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub">Carregando a tabela…</p></div>}
     </section>
   ))}
+
+  {completos.length > 0 && (
+    <details class="completos">
+      <summary>Dados completos <span class="sub">{completos.length === 1 ? '1 aba' : `${completos.length} abas`} · {completos.map((a) => a.nome).join(', ')}</span></summary>
+      {completos.map((a) => (
+        <section class="aba" id={ancora(a.nome)}>
+          <h3>{a.nome} <small class="sub" data-conta>{num(a.linhas.length - 1)} linhas</small></h3>
+          {a.linhas.length <= LIMITE_INLINE
+            ? <Tabela aba={a} analise={analise} />
+            : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub">Carregando a tabela…</p></div>}
+        </section>
+      ))}
+    </details>
+  )}
 
   <p class="baixar-planilha"><a class="botao" href={urlDownload(o.planilha)} download>Baixar planilha .xlsx</a></p>
 
@@ -62,99 +95,13 @@ const descricao = item?.descricao ?? analise.resumo;
 </Base>
 
 <script>
-  import { formatar, type Celula } from '../../lib/analises-formato';
-
-  // Dica das marcas dos gráficos: segue o ponteiro e aparece também no foco pelo teclado.
-  const dica = document.getElementById('dica')!;
-  const mostrar = (el: HTMLElement, x: number, y: number) => {
-    dica.textContent = el.dataset.dica ?? '';
-    dica.classList.add('on');
-    const w = dica.offsetWidth, h = dica.offsetHeight;
-    dica.style.left = `${Math.min(Math.max(8, x - w / 2), innerWidth - w - 8)}px`;
-    dica.style.top = `${y - h - 12 < 8 ? y + 16 : y - h - 12}px`;
-  };
-  const esconder = () => dica.classList.remove('on');
-  document.addEventListener('pointerover', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
-    if (el) mostrar(el, e.clientX, e.clientY); else esconder();
-  });
-  document.addEventListener('pointermove', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
-    if (el) mostrar(el, e.clientX, e.clientY);
-  });
-  document.addEventListener('focusin', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
-    if (!el) return esconder();
-    const r = el.getBoundingClientRect();
-    mostrar(el, r.left + r.width / 2, r.top);
-  });
-  document.addEventListener('focusout', esconder);
-  addEventListener('scroll', esconder, { passive: true });
+  import '../../scripts/dica';
+  import '../../scripts/tabelas';
 
   // Seletor da grade fonética.
   const sel = document.getElementById('grade-sel') as HTMLSelectElement | null;
   sel?.addEventListener('change', () => {
     document.querySelectorAll<HTMLElement>('[data-grade]').forEach((g) => { g.hidden = g.dataset.grade !== sel.value; });
-  });
-
-  // Abas grandes: busca o JSON da análise e mostra 50 linhas por página, com busca.
-  const POR_PAGINA = 50;
-  const cache = new Map<string, Promise<{ abas: { nome: string; linhas: Celula[][] }[] }>>();
-  const sem = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-
-  document.querySelectorAll<HTMLElement>('.remota').forEach(async (caixa) => {
-    const url = caixa.dataset.url!;
-    if (!cache.has(url)) cache.set(url, fetch(url).then((r) => r.json()));
-    const dado = await cache.get(url)!;
-    const linhas = dado.abas.find((a) => a.nome === caixa.dataset.aba)!.linhas;
-    const [cab, ...corpo] = linhas;
-    const textos = corpo.map((l) => sem(l.map((c) => (c === null ? '' : String(c))).join(' ')));
-    let filtradas = corpo.map((_, i) => i);
-    let pagina = 0;
-
-    caixa.innerHTML = `
-      <div class="ferramentas">
-        <input type="search" placeholder="Buscar na tabela" aria-label="Buscar na tabela">
-        <span class="sub conta"></span>
-        <span class="pag"><button type="button" data-p="-1">Anterior</button><button type="button" data-p="1">Próxima</button></span>
-      </div>
-      <div class="rolagem"><table class="tab"><thead><tr></tr></thead><tbody></tbody></table></div>`;
-    const tr = caixa.querySelector('thead tr')!;
-    cab.forEach((c) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = formatar(c); tr.append(th); });
-    const tbody = caixa.querySelector('tbody')!;
-    const conta = caixa.querySelector('.conta')!;
-    const [ant, prox] = caixa.querySelectorAll<HTMLButtonElement>('.pag button');
-
-    const desenhar = () => {
-      const total = filtradas.length;
-      const paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
-      pagina = Math.min(pagina, paginas - 1);
-      const ini = pagina * POR_PAGINA;
-      tbody.replaceChildren(...filtradas.slice(ini, ini + POR_PAGINA).map((i) => {
-        const linha = document.createElement('tr');
-        corpo[i].forEach((c) => {
-          const td = document.createElement('td');
-          if (typeof c === 'number') td.className = 'n';
-          td.textContent = formatar(c);
-          linha.append(td);
-        });
-        return linha;
-      }));
-      conta.textContent = total
-        ? `${(ini + 1).toLocaleString('pt-BR')}–${Math.min(ini + POR_PAGINA, total).toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} linhas`
-        : 'Nenhuma linha';
-      ant.disabled = pagina === 0;
-      prox.disabled = pagina >= paginas - 1;
-    };
-    caixa.querySelector('input')!.addEventListener('input', (e) => {
-      const q = sem((e.target as HTMLInputElement).value.trim());
-      filtradas = corpo.map((_, i) => i).filter((i) => !q || textos[i].includes(q));
-      pagina = 0;
-      desenhar();
-    });
-    caixa.querySelectorAll<HTMLButtonElement>('.pag button').forEach((b) =>
-      b.addEventListener('click', () => { pagina += Number(b.dataset.p); desenhar(); }));
-    desenhar();
   });
 </script>
 
@@ -165,15 +112,30 @@ const descricao = item?.descricao ?? analise.resumo;
   .abas-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
   .abas-nav a { font-size: 0.8125rem; text-decoration: none; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); }
   .abas-nav small { color: var(--text-sub); }
-  .aba h2 small { font-weight: 400; font-size: 0.875rem; }
+  .aba { scroll-margin-top: 16px; }
+  .aba h2 small, .aba h3 small { font-weight: 400; font-size: 0.875rem; }
   .aba .tab { max-height: none; }
+  .filtro-nivel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin: 24px 0 0; }
+  .filtro-nivel :global(.seletor) { flex: 0 1 380px; }
+  .filtro-nivel p { margin: 0; font-size: 0.8125rem; flex: 1 1 240px; max-width: 48ch; }
+  .completos { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .completos > summary { cursor: pointer; font-weight: 700; font-size: 1.125rem; }
+  .completos > summary .sub { font-weight: 400; font-size: 0.875rem; }
+  .completos .aba h3 { margin-top: 24px; }
   :global(.remota .rolagem) { max-height: 70vh; }
   :global(.ferramentas) { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+  :global(.ferramentas.rodape-tab) { margin: 8px 0 0; justify-content: space-between; }
   :global(.ferramentas input) { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); flex: 1 1 220px; }
   :global(.ferramentas .conta) { font-size: 0.8125rem; }
   :global(.ferramentas .pag) { display: flex; gap: 4px; }
   :global(.ferramentas button) { font: inherit; font-size: 0.8125rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
   :global(.ferramentas button:disabled) { color: var(--text-sub); cursor: default; opacity: 0.6; }
+  :global(.ferramentas .mais) { width: 100%; padding: 10px; font-weight: 700; }
+  :global(.ferramentas [hidden]) { display: none; }
+  @media (max-width: 600px) {
+    :global(.remota .rolagem) { max-height: none; }
+    :global(.ferramentas input) { flex-basis: 100%; }
+  }
   .baixar-planilha { margin: 40px 0 0; }
   .paginacao { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
   .paginacao a { text-decoration: none; }

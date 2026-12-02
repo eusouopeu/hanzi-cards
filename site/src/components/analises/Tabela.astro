@@ -1,11 +1,17 @@
 ---
 // Aba pequena inteira no HTML. Linhas-título ("1 Tipos de hanzi") abrem uma tabela nova; a linha seguinte é o cabeçalho.
-import { ehTitulo, ehVazia, formatar, type Aba, type Celula } from '../../lib/analises';
+// Duas abas têm forma própria: o Resumo dos radicais por nível (selos em vez de 22 colunas) e as grades fonéticas
+// (grade de verdade em vez de "Casa 1" a "Casa 16").
+import { aba as abaDe, ehTitulo, ehVazia, num, pct, type Aba, type Analise, type Celula } from '../../lib/analises';
+import { cabecalhoHtml, colunaNivel, lerColunas, linhaHtml, viraCartao } from '../../lib/tabela';
+import { colunasCalor } from '../../lib/catalogo';
 
-interface Props { aba: Aba }
-const { aba } = Astro.props;
+interface Props { aba: Aba; analise: Analise }
+const { aba, analise } = Astro.props;
+const t = (c: Celula) => (c === null ? '' : String(c));
+const n = (c: Celula) => (typeof c === 'number' ? c : 0);
 
-interface Bloco { titulo?: string; cab: Celula[]; linhas: { cels: Celula[]; fmts: (string | null)[] }[] }
+interface Bloco { titulo?: string; cab: Celula[]; linhas: Celula[][]; fmts: (string | null)[][] }
 const blocos: Bloco[] = [];
 let atual: Bloco | null = null;
 let tituloPendente: string | undefined;
@@ -13,39 +19,135 @@ aba.linhas.forEach((l, i) => {
   if (ehVazia(l)) { atual = null; return; }
   if (ehTitulo(l)) { tituloPendente = String(l[0]); atual = null; return; }
   if (!atual) {
-    atual = { titulo: tituloPendente, cab: l, linhas: [] };
+    atual = { titulo: tituloPendente, cab: l, linhas: [], fmts: [] };
     tituloPendente = undefined;
     blocos.push(atual);
     return;
   }
-  atual.linhas.push({ cels: l, fmts: aba.formatos?.[i] ?? [] });
+  atual.linhas.push(l);
+  atual.fmts.push(aba.formatos?.[i] ?? []);
 });
 // Corta colunas vazias à direita em cada bloco.
 const largura = (b: Bloco) => Math.max(
-  ...[b.cab, ...b.linhas.map((x) => x.cels)].map((l) => l.reduce<number>((m, c, j) => (c !== null && c !== '' ? j + 1 : m), 0)),
+  ...[b.cab, ...b.linhas].map((l) => l.reduce<number>((m, c, j) => (c !== null && c !== '' ? j + 1 : m), 0)),
 );
-const numerica = (c: Celula) => typeof c === 'number';
----
-{blocos.map((b) => {
+const tabelas = blocos.map((b) => {
   const w = largura(b);
-  return (
-    <div class="bloco">
-      {b.titulo && <h4>{b.titulo}</h4>}
-      <div class="rolagem">
-        <table class="tab">
-          <thead><tr>{b.cab.slice(0, w).map((c) => <th scope="col">{formatar(c)}</th>)}</tr></thead>
-          <tbody>
-            {b.linhas.map((r) => (
-              <tr>{r.cels.slice(0, w).map((c, j) => <td class={numerica(c) ? 'n' : undefined}>{formatar(c, r.fmts[j])}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+  const cab = b.cab.slice(0, w);
+  const linhas = b.linhas.map((l) => l.slice(0, w));
+  const cols = lerColunas(cab, linhas, b.fmts, colunasCalor(analise.slug, aba.nome));
+  const cn = colunaNivel(cols);
+  return {
+    titulo: b.titulo,
+    cartao: viraCartao(cols),
+    zebra: linhas.length > 20,
+    nivel: cn,
+    cab: cabecalhoHtml(cols),
+    corpo: linhas.map((l, i) => linhaHtml(l, cols, b.fmts[i], cn)).join(''),
+  };
+});
+
+// Radicais por nível: uma linha por nível, com os dez radicais como selos.
+const radicais = analise.slug === 'radicais-por-nivel' && aba.nome === 'Resumo'
+  ? aba.linhas.slice(1).filter((l) => !ehVazia(l)).map((l) => ({
+      nivel: t(l[0]), novos: n(l[1]), cobre: n(l[22]),
+      itens: Array.from({ length: 10 }, (_, k) => ({ rad: t(l[2 + 2 * k]), v: n(l[3 + 2 * k]) })).filter((x) => x.rad),
+    }))
+  : null;
+
+// Grades fonéticas: fonéticos nas linhas, semânticos nas colunas; casa clara = fora do HSK 1-6.
+const ehGrade = analise.slug === 'grade-fonetica' && /^(Grades|Grades com lacunas|HSK 1-4 e som)$/.test(aba.nome);
+const nivelDe = new Map<string, number>(
+  ehGrade ? abaDe(analise, 'Caracteres').linhas.slice(1).map((l) => [t(l[0]), n(l[3])] as [string, number]) : [],
+);
+const grades = ehGrade
+  ? aba.linhas.slice(1).filter((l) => !ehVazia(l)).map((l) => {
+      const fon = t(l[1]).split(' ');
+      const sem = t(l[2]).split(' ');
+      const cab = aba.linhas[0];
+      // Conta "No HSK ... (de N)" é a primeira coluna depois das casas.
+      const iConta = cab.findIndex((c) => /^No HSK/.test(t(c)));
+      return {
+        no: t(l[0]), fon, sem,
+        casas: fon.map((_, i) => sem.map((_, j) => t(l[3 + i * sem.length + j]))),
+        conta: n(l[iConta]), de: fon.length * sem.length, rotuloConta: t(cab[iConta]).replace(/\s*\(de \d+\)/, ''),
+      };
+    })
+  : null;
+---
+{radicais ? (
+  <div class="rolagem">
+    <table class="tab radicais cartoes">
+      <thead><tr><th scope="col">Nível</th><th scope="col" class="n">Caracteres novos</th><th scope="col">Dez radicais mais comuns (% dos novos)</th><th scope="col" class="n">Os dez cobrem</th></tr></thead>
+      <tbody>
+        {radicais.map((r) => (
+          <tr class={/1[-–]6/.test(r.nivel) ? 'total' : undefined}>
+            <td data-rotulo="Nível"><b>{r.nivel}</b></td>
+            <td class="n" data-rotulo="Caracteres novos">{num(r.novos)}</td>
+            <td class="lista-chips" data-rotulo="Dez radicais mais comuns"><ul class="chips">{r.itens.map((x) => <li class="selo"><span class="hz" lang="zh-Hans" data-pref="r">{x.rad}</span> {pct(x.v)}</li>)}</ul></td>
+            <td class="n barra" data-rotulo="Os dez cobrem" style={`--p:${r.cobre}`}>{pct(r.cobre)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+) : grades ? (
+  <ul class="grades">
+    {grades.map((g) => (
+      <li class="card mini">
+        <p class="mini-topo"><b>Nº {g.no}</b> <span class="sub">{num(g.conta)} de {g.de} {g.rotuloConta.replace(/^No /, 'no ')}</span></p>
+        <div class="mini-grade" style={`--c:${g.sem.length}`} role="table" aria-label={`Grade ${g.no}: fonéticos ${g.fon.join(' ')}, semânticos ${g.sem.join(' ')}`}>
+          <span role="columnheader" />
+          {g.sem.map((s) => <span class="mcab" role="columnheader" lang="zh-Hans">{s}</span>)}
+          {g.fon.map((f, i) => (
+            <>
+              <span class="mcab" role="rowheader" lang="zh-Hans">{f}</span>
+              {g.casas[i].map((ch) => {
+                const nv = nivelDe.get(ch) ?? 0;
+                if (!ch || ch === '—') return <span class="mcasa vaga" role="cell" aria-label="casa vazia" />;
+                return (
+                  <span class:list={['mcasa', { hsk: nv > 0 }]} role="cell" title={nv ? `HSK ${nv}` : 'fora do HSK 1-6'}>
+                    <span class="hz" lang="zh-Hans">{ch}</span>{nv > 0 && <small>{nv}</small>}
+                  </span>
+                );
+              })}
+            </>
+          ))}
+        </div>
+      </li>
+    ))}
+  </ul>
+) : tabelas.map((b) => (
+  <div class="bloco">
+    {b.titulo && <h4>{b.titulo.replace(/^\d+[a-z]?\s/, '')}</h4>}
+    <div class="rolagem">
+      <table class:list={['tab', { cartoes: b.cartao, zebra: b.zebra }]} data-ordenavel data-col-nivel={b.nivel >= 0 ? b.nivel : undefined}>
+        <thead><tr set:html={b.cab} /></thead>
+        <tbody set:html={b.corpo} />
+      </table>
     </div>
-  );
-})}
+  </div>
+))}
 
 <style>
-  .bloco + .bloco { margin-top: 20px; }
+  .bloco + .bloco { margin-top: 24px; }
   h4 { margin: 0 0 8px; font-size: 0.9375rem; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; white-space: normal; }
+  .chips .selo { color: var(--text); font-variant-numeric: tabular-nums; }
+  .chips .hz { font-size: 1rem; font-weight: 700; }
+  .radicais td { vertical-align: middle; }
+  @media (max-width: 600px) {
+    .radicais .lista-chips { grid-column: 1 / -1; order: 3; }
+  }
+
+  .grades { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .mini { padding: 12px; }
+  .mini-topo { margin: 0 0 8px; font-size: 0.8125rem; display: flex; justify-content: space-between; gap: 8px; }
+  .mini-grade { display: grid; grid-template-columns: 24px repeat(var(--c), 1fr); gap: 3px; }
+  .mcab { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 0.9375rem; }
+  .mcasa { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); color: var(--text-sub); }
+  .mcasa .hz { font-size: 1.25rem; }
+  .mcasa.hsk { background: var(--accent-soft); border-color: var(--accent-line); color: var(--text); }
+  .mcasa.vaga { border-style: dashed; }
+  .mcasa small { position: absolute; right: 3px; bottom: 1px; font-size: 0.5625rem; color: var(--accent); }
 </style>
