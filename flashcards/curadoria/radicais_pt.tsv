@@ -1,4 +1,4 @@
-# Curadoria dos radicais (部首) dos caracteres do HSK 2.0 níveis 1 a 4. Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
+# Curadoria dos radicais (部首) dos caracteres do HSK 2.0 níveis 1 a 5. Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
 # nome = nome usual em chinês (lido no áudio); pt = sentido; imagem = emoji do OpenMoji ou vazio.
 # origem = caractere de que o radical deriva, com pinyin (a forma variante aponta para o caractere pleno; 阝 tem duas origens: à esquerda 阜, à direita 邑).
 radical	nome	pt	imagem	origem
@@ -202,3 +202,29 @@ radical	nome	pt	imagem	origem
 鼓	鼓字	tambor	🥁	鼓 gǔ
 齐	齐字	uniforme		齐 qí
 齿	齿字旁	dente	🦷	齿 chǐ
+⺊	卜字头	adivinhação		卜 bǔ
+乛	横折	traço dobrado		乙 yǐ
+匚	三框	caixa aberta		匚 fāng
+巳	巳字	serpente (sexto ramo terrestre)	🐍	巳 sì
+廴	建之旁	passo largo		廴 yǐn
+彐	山字底	focinho de porco; mão		彐 jì
+犬	犬字	cão	🐕	犬 quǎn
+玄	玄字	escuro, misterioso		玄 xuán
+玉	玉字	jade		玉 yù
+癶	登字头	pés abertos		癶 bō
+矛	矛字	lança		矛 máo
+竹	竹字	bambu	🎋	竹 zhú
+罒	四字头	rede	🕸️	网 wǎng
+肀	肃字头	pincel na mão		聿 yù
+臣	臣字	ministro, súdito		臣 chén
+臼	臼字	pilão		臼 jiù
+艮	艮字	resistente; parar		艮 gèn
+虍	虎字头	tigre	🐅	虍 hū
+豆	豆字	feijão; vaso ritual	🫘	豆 dòu
+骨	骨字	osso	🦴	骨 gǔ
+髟	髟字头	cabelo comprido		髟 biāo
+鬲	鬲字	caldeirão de três pés		鬲 lì
+鬼	鬼字	fantasma	👻	鬼 guǐ
+麦	麦字	trigo	🌾	麦 mài
+鼠	鼠字	rato	🐭	鼠 shǔ
+龙	龙字	dragão	🐉	龙 lóng
