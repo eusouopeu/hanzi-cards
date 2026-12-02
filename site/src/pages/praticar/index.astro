@@ -44,6 +44,9 @@ for (const b of baralhos) for (const [n, q] of Object.entries(b.niveis)) cartoes
           <div class="botoes">
             <a class="botao primario" href={`${base}/praticar/${b.slug}/estudar/`}>Estudar</a>
             <a class="botao" href={`${base}/praticar/${b.slug}/`}>Folhear</a>
+            <a class="botao-icone ouvir" href={`${base}/praticar/${b.slug}/ouvir/`} aria-label={`Ouvir ${pt} (shadowing no carro)`} title="Ouvir: shadowing no carro">
+              <Icone nome="carro" />
+            </a>
           </div>
         </li>
       );
@@ -152,14 +155,16 @@ for (const b of baralhos) for (const [n, q] of Object.entries(b.niveis)) cartoes
 
   .baralhos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .baralho { padding: 16px; display: flex; flex-direction: column; gap: 2px; }
-  .amostra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-  .peca { display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; border: 1px solid var(--line); border-radius: 12px; }
-  .peca-hz { font-size: 1.75rem; line-height: 1.2; }
+  .amostra { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; container-type: inline-size; }
+  .peca { min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; border: 1px solid var(--line); border-radius: 12px; }
+  .peca-hz { font-size: clamp(1.25rem, 9cqi, 1.75rem); line-height: 1.2; white-space: nowrap; }
   .peca-py { font-size: 0.6875rem; color: var(--text-sub); }
   .baralho h3 { font-size: 1.5rem; margin: 0; }
   .conta { font-size: 0.875rem; margin: 0 0 8px; }
   .dia { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8125rem; color: var(--accent); margin: 0 0 12px; }
-  .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  .botoes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 6px; margin-top: auto; }
+  .botoes .botao { min-width: 0; padding-inline: 8px; }
+  .ouvir { width: 44px; height: auto; min-height: 44px; border-radius: 12px; }
 
   .progresso { margin-top: 32px; padding: 24px; }
   .progresso h2 { margin: 0 0 8px; }

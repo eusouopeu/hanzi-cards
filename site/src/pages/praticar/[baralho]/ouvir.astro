@@ -1,0 +1,302 @@
+---
+// Ouvir: shadowing sem tocar na tela, pensado para o trajeto de carro. Para cada cartão dos níveis marcados,
+// na ordem planejada do baralho: a tradução em português (voz do navegador) e três vezes o áudio em mandarim,
+// cada uma seguida de uma pausa para repetir em voz alta. Não mexe no agendamento do Estudar.
+import Base from '../../../layouts/Base.astro';
+import Modos from '../../../components/Modos.astro';
+import SeletorNivel from '../../../components/SeletorNivel.astro';
+import Icone from '../../../components/Icone.astro';
+import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../../lib/baralhos';
+import '../../../styles/pratica.css';
+
+export function getStaticPaths() {
+  return indiceBaralhos().map((b) => ({ params: { baralho: b.slug }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: ResumoBaralho };
+const { pt } = partesNome(b.nome);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`Ouvir ${pt}`} description={`Shadowing do baralho ${b.nome}: português, depois três vezes o mandarim, com pausa para repetir.`}>
+  <p class="trilha"><a href={`${base}/praticar/`}>Praticar</a> › {pt}</p>
+  <div class="cabeca-pratica">
+    <h1>{pt}</h1>
+    <Modos slug={b.slug} atual="ouvir" />
+  </div>
+  <p class="lead">Português, depois três vezes o mandarim: repita em voz alta em cada pausa.</p>
+
+  <section class="radio" id="radio" data-slug={b.slug} aria-label="Reprodução">
+    <div class="painel">
+      <p class="fase" id="fase" aria-live="polite">Pronto para começar</p>
+      <ol class="passos" aria-hidden="true">
+        <li data-passo="pt">PT</li><li data-passo="1">1</li><li data-passo="2">2</li><li data-passo="3">3</li>
+      </ol>
+      <p class="hz" id="hz" lang="zh-Hans">–</p>
+      <p class="py" id="py"></p>
+      <p class="tr" id="tr"></p>
+    </div>
+
+    <div class="controles">
+      <button type="button" class="ctl" id="ant" aria-label="Cartão anterior"><Icone nome="anterior" /></button>
+      <button type="button" class="ctl play" id="play" aria-label="Tocar">
+        <span class="i-tocar"><Icone nome="tocar" /></span><span class="i-pausar"><Icone nome="pausar" /></span>
+      </button>
+      <button type="button" class="ctl" id="prox" aria-label="Próximo cartão"><Icone nome="proximo" /></button>
+    </div>
+
+    <div class="progresso">
+      <div class="trilho"><span class="barra" id="barra"></span></div>
+      <p class="sub" id="pos">–</p>
+    </div>
+  </section>
+
+  <details class="ajustes card">
+    <summary>Ajustes</summary>
+    <div class="ajustes-corpo">
+      <SeletorNivel />
+      <fieldset class="escolhas">
+        <legend>Pausa para repetir</legend>
+        <label><input type="radio" name="pausa" value="1" /> Curta</label>
+        <label><input type="radio" name="pausa" value="1.5" checked /> Média</label>
+        <label><input type="radio" name="pausa" value="2.2" /> Longa</label>
+      </fieldset>
+      <button type="button" class="botao texto" id="reiniciar">Voltar ao primeiro cartão</button>
+      <p class="sub aviso">No carro: deixe o celular no suporte e use os botões do volante, do fone ou da tela de bloqueio (tocar, pausar, próximo e anterior).</p>
+      <p class="sub aviso" id="aviso">A pausa dura o tempo do áudio vezes o fator escolhido, mais um segundo. A tela fica acesa enquanto toca; com a tela bloqueada, alguns celulares interrompem a voz em português.</p>
+    </div>
+  </details>
+</Base>
+
+<script>
+  import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
+  import type { Baralho } from '../../../lib/baralhos';
+
+  const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const raiz = document.getElementById('radio')!;
+  const slug = raiz.dataset.slug!;
+  const CHAVE_POS = `xzw:ouvir:${slug}`;
+  const CHAVE_PAUSA = 'xzw:ouvir:pausa';
+  const $ = (id: string) => document.getElementById(id)!;
+  const limpar = (s = '') => s.replace(/<[^>]+>|\[sound:[^\]]+\]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  interface Item { nota: string; hz: string; py: string; tr: string; som: string | null; nivel: number | null }
+  let todos: Item[] = [];
+  let fila: Item[] = [];
+  let i = 0;
+  let tocando = false;
+  let geracao = 0; // cada play/pular cancela a sequência anterior
+  const audio = new Audio();
+  audio.preload = 'auto';
+  let trava: WakeLockSentinel | null = null;
+
+  const pausa = () => Number((document.querySelector<HTMLInputElement>('input[name=pausa]:checked'))?.value ?? 1.5);
+
+  function montarFila(manter?: string) {
+    const s = lerNiveis();
+    fila = todos.filter((x) => x.nivel === null || s.has(x.nivel));
+    const alvo = manter ?? localStorage.getItem(CHAVE_POS);
+    const k = fila.findIndex((x) => x.nota === alvo);
+    i = k >= 0 ? k : 0;
+    mostrar();
+  }
+
+  function mostrar(passo?: string, texto?: string) {
+    const it = fila[i];
+    $('hz').textContent = it?.hz ?? '–';
+    $('py').textContent = it?.py ?? '';
+    $('tr').textContent = it?.tr ?? '';
+    $('pos').textContent = fila.length ? `${(i + 1).toLocaleString('pt-BR')} de ${fila.length.toLocaleString('pt-BR')} cartões` : 'Nenhum cartão nos níveis marcados';
+    $('barra').style.width = fila.length ? `${((i + 1) / fila.length) * 100}%` : '0';
+    document.querySelectorAll<HTMLElement>('[data-passo]').forEach((li) => li.classList.toggle('on', li.dataset.passo === passo));
+    if (texto) $('fase').textContent = texto;
+    raiz.classList.toggle('ativo', tocando);
+    $('play').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar');
+    if ('mediaSession' in navigator && it) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: `${it.hz} · ${it.py}`, artist: it.tr, album: `HanziCards · ${document.title.split(' · ')[0]}` });
+      navigator.mediaSession.playbackState = tocando ? 'playing' : 'paused';
+    }
+  }
+
+  const esperar = (ms: number, g: number) => new Promise<boolean>((ok) => setTimeout(() => ok(g === geracao), ms));
+
+  function falar(texto: string, g: number): Promise<boolean> {
+    return new Promise((ok) => {
+      if (!('speechSynthesis' in window) || !texto) return ok(g === geracao);
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang = 'pt-BR';
+      const voz = speechSynthesis.getVoices().find((v) => v.lang === 'pt-BR') ?? speechSynthesis.getVoices().find((v) => v.lang.startsWith('pt'));
+      if (voz) u.voice = voz;
+      u.rate = 1;
+      let fim = false;
+      const acabar = () => { if (!fim) { fim = true; ok(g === geracao); } };
+      u.onend = acabar;
+      u.onerror = acabar;
+      setTimeout(acabar, 4000 + texto.length * 120); // a voz pode falhar sem avisar
+      speechSynthesis.speak(u);
+    });
+  }
+
+  /** Toca o mandarim e devolve a duração em segundos (0 se não tocou). */
+  function tocarZh(src: string, g: number): Promise<number> {
+    return new Promise((ok) => {
+      if (g !== geracao) return ok(0);
+      let fim = false;
+      const acabar = (d: number) => { if (!fim) { fim = true; audio.onended = audio.onerror = null; ok(d); } };
+      audio.onended = () => acabar(audio.duration || 1.5);
+      audio.onerror = () => acabar(0);
+      if (!audio.src.endsWith(src)) audio.src = src;
+      audio.currentTime = 0;
+      audio.play().catch(() => acabar(0));
+      setTimeout(() => acabar(audio.duration || 0), 15000);
+    });
+  }
+
+  async function sequencia() {
+    const g = ++geracao;
+    while (tocando && g === geracao && fila.length) {
+      const it = fila[i];
+      try { localStorage.setItem(CHAVE_POS, it.nota); } catch { /* sem armazenamento */ }
+      mostrar('pt', 'Português');
+      if (!(await falar(it.tr, g))) return;
+      if (!(await esperar(600, g))) return;
+      for (let r = 1; r <= 3; r++) {
+        mostrar(String(r), `Mandarim · ${r} de 3`);
+        const d = it.som ? await tocarZh(it.som, g) : 0;
+        if (g !== geracao) return;
+        mostrar(String(r), 'Repita');
+        if (!(await esperar(Math.max(d, 1.2) * pausa() * 1000 + 1000, g))) return;
+      }
+      if (i >= fila.length - 1) { tocando = false; mostrar(undefined, 'Fim dos cartões dos níveis marcados'); soltarTela(); return; }
+      i++;
+      if (!(await esperar(500, g))) return;
+    }
+  }
+
+  async function prenderTela() {
+    try { if ('wakeLock' in navigator) trava = await navigator.wakeLock.request('screen'); } catch { /* sem permissão: segue */ }
+  }
+  function soltarTela() { trava?.release().catch(() => {}); trava = null; }
+
+  function parar() {
+    geracao++;
+    audio.pause();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+  function tocar() {
+    if (!fila.length) return;
+    tocando = true;
+    prenderTela();
+    sequencia();
+  }
+  function pausar() {
+    tocando = false;
+    parar();
+    soltarTela();
+    mostrar(undefined, 'Pausado');
+  }
+  function pular(d: number) {
+    if (!fila.length) return;
+    parar();
+    i = Math.min(fila.length - 1, Math.max(0, i + d));
+    try { localStorage.setItem(CHAVE_POS, fila[i].nota); } catch { /* sem armazenamento */ }
+    if (tocando) sequencia(); else mostrar(undefined, 'Pausado');
+  }
+
+  $('play').addEventListener('click', () => (tocando ? pausar() : tocar()));
+  $('ant').addEventListener('click', () => pular(-1));
+  $('prox').addEventListener('click', () => pular(1));
+  $('reiniciar').addEventListener('click', () => { parar(); i = 0; if (fila[0]) localStorage.setItem(CHAVE_POS, fila[0].nota); if (tocando) sequencia(); else mostrar(undefined, 'Pronto para começar'); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).closest('input, select, textarea')) return;
+    if (e.key === ' ') { e.preventDefault(); tocando ? pausar() : tocar(); }
+    if (e.key === 'ArrowRight') pular(1);
+    if (e.key === 'ArrowLeft') pular(-1);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tocando) prenderTela(); });
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.setActionHandler('play', tocar);
+    navigator.mediaSession.setActionHandler('pause', pausar);
+    navigator.mediaSession.setActionHandler('nexttrack', () => pular(1));
+    navigator.mediaSession.setActionHandler('previoustrack', () => pular(-1));
+  }
+
+  // Pausa escolhida fica no navegador.
+  try {
+    const salva = localStorage.getItem(CHAVE_PAUSA);
+    const r = salva && document.querySelector<HTMLInputElement>(`input[name=pausa][value="${salva}"]`);
+    if (r) r.checked = true;
+  } catch { /* padrão */ }
+  document.querySelectorAll<HTMLInputElement>('input[name=pausa]').forEach((r) =>
+    r.addEventListener('change', () => { try { localStorage.setItem(CHAVE_PAUSA, r.value); } catch { /* sem armazenamento */ } }));
+
+  aoMudarNiveis(() => { const atual = fila[i]?.nota; parar(); montarFila(atual); if (tocando) sequencia(); });
+  // Algumas vozes só aparecem depois deste evento.
+  if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+  fetch(`${BASE}/dados/baralhos/${slug}.json`).then((r) => r.json()).then((b: Baralho) => {
+    const vistas = new Set<string>();
+    for (const c of [...b.cartoes].sort((x, y) => x.due - y.due)) {
+      if (vistas.has(c.nota)) continue;
+      vistas.add(c.nota);
+      const n = b.notas[c.nota];
+      const k = n.campos;
+      const som = (k.Audio ?? '').match(/\[sound:([^\]]+)\]/)?.[1];
+      todos.push({
+        nota: c.nota,
+        hz: limpar(k.Hanzi || k.Radical || (k.Texto ?? '').replace(/\{\{c\d+::(.*?)(?:::[^}]*)?\}\}/g, '$1')),
+        py: limpar(k.Pinyin || k.Nome),
+        tr: limpar(k.Traducao),
+        som: som ? `${BASE}/midia/${som}` : null,
+        nivel: n.nivel,
+      });
+    }
+    montarFila();
+    $('fase').textContent = 'Pronto para começar';
+  }).catch(() => { $('fase').textContent = 'Não foi possível carregar o baralho. Recarregue a página.'; });
+</script>
+
+<style>
+  .lead { margin: 12px 0 0; max-width: 62ch; }
+  .radio { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 560px; }
+  .painel { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; text-align: center; }
+  .fase { margin: 0; font-weight: 700; color: var(--accent); font-size: 1rem; min-height: 1.5em; }
+  .passos { list-style: none; display: flex; justify-content: center; gap: 8px; padding: 0; margin: 12px 0 8px; }
+  .passos li { min-width: 40px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1.5px solid var(--accent-line); color: var(--text-sub); font-size: 0.8125rem; font-weight: 700; }
+  .passos li.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .hz { margin: 8px 0 0; font-size: clamp(3rem, 14vw, 5rem); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+  .py { margin: 4px 0 0; color: var(--purple-500); font-weight: 700; font-size: 1.375rem; }
+  .tr { margin: 4px 0 0; font-size: 1.125rem; color: var(--text-sub); }
+
+  .controles { display: flex; align-items: center; gap: 20px; }
+  .ctl { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .ctl:hover { border-color: var(--accent); color: var(--accent); }
+  .ctl :global(.icone) { width: 32px; height: 32px; }
+  .ctl.play { width: 104px; height: 104px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .ctl.play :global(.icone) { width: 44px; height: 44px; fill: currentColor; }
+  .i-pausar, .ativo .i-tocar { display: none; }
+  .ativo .i-pausar, .i-tocar { display: inline-flex; }
+  .ctl.play .i-pausar :global(.icone) { fill: none; stroke-width: 2.5; }
+
+  .progresso { width: 100%; }
+  .trilho { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .barra { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+  .progresso p { margin: 6px 0 0; text-align: center; font-size: 0.875rem; }
+
+  .ajustes { margin-top: 32px; max-width: 560px; padding: 16px 20px; }
+  .ajustes summary { cursor: pointer; font-weight: 700; }
+  .ajustes-corpo { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; align-items: flex-start; }
+  .ajustes-corpo :global(.seletor) { width: 100%; }
+  .escolhas { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .escolhas legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+  .escolhas label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  .aviso { margin: 0; font-size: 0.8125rem; }
+
+  @media (max-width: 600px) {
+    .radio { margin-top: 16px; gap: 20px; }
+    .painel { padding: 16px; }
+    .hz { font-size: clamp(2.75rem, 13vw, 4rem); }
+    .ctl.play { width: 92px; height: 92px; }
+    .ctl { width: 64px; height: 64px; }
+    .controles { gap: 16px; }
+  }
+</style>

@@ -53,6 +53,18 @@ function lerBaralho(slug: string): Baralho {
 
 const limpar = (s = '') => s.replace(/<[^>]+>|\[sound:[^\]]+\]/g, '').trim();
 
+/**
+ * O que a amostra do card em Praticar mostra de cada baralho: em Caracteres, só caracteres compostos
+ * (decomposição em partes conhecidas, sem pictograma nem ideograma simples); em Palavras, só palavras de
+ * dois caracteres; nos outros, qualquer nota de até dois caracteres.
+ */
+function serveDeAmostra(slug: string, hanzi: string, k: Record<string, string>): boolean {
+  const n = [...hanzi].length;
+  if (slug === 'caracteres') return n === 1 && /\+/.test(k.Decomposicao ?? '') && !/？/.test(k.Decomposicao ?? '') && !/pictograma|simples/.test(k.Tipo ?? '');
+  if (slug === 'palavras') return n === 2;
+  return n >= 1 && n <= 2;
+}
+
 /** Os primeiros cartões do baralho, na ordem planejada, para a amostra do card em Praticar. */
 export function amostra(slug: string, quantos = 3): { hanzi: string; pinyin: string }[] {
   const b = lerBaralho(slug);
@@ -63,7 +75,7 @@ export function amostra(slug: string, quantos = 3): { hanzi: string; pinyin: str
     vistas.add(c.nota);
     const k = b.notas[c.nota].campos;
     const hanzi = limpar(k.Hanzi || k.Radical || k.Chave || '');
-    if (!hanzi || hanzi.length > 2) continue;
+    if (!hanzi || !serveDeAmostra(slug, hanzi, k)) continue;
     out.push({ hanzi, pinyin: limpar(k.Pinyin || k.Nome).split(/[,，]/)[0] });
     if (out.length === quantos) break;
   }

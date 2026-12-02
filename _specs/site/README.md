@@ -93,6 +93,8 @@ Cores: rampa roxa ordenada validada (#D8B4FE, #A855F7, #6B21A8) e cinza para "4 
   - Ordem dos novos = posição de entrada do TSV, a mesma do Anki.
   - Progresso em `localStorage` (`xzw:srs:v1`): estado FSRS por cartão e lista de respostas (cartão, nota, momento), guardada para estatística e otimização futura dos parâmetros. Limpar os dados do site apaga o histórico, por isso `/praticar/` tem exportar, importar (substitui, com confirmação) e apagar. O histórico do site é separado do Anki.
   - `/praticar/` mostra, por baralho, quantos cartões vencem hoje, quantos novos entram e quantos já foram vistos.
+- **Ouvir (shadowing no carro):** `/praticar/<baralho>/ouvir/`, aberto pelo botão com ícone de carro no card do baralho e pela aba Ouvir (Folhear, Estudar, Ouvir, Glossário). Toca todos os cartões dos níveis marcados, na ordem planejada, sem mexer no agendamento: a tradução em português pela voz do navegador (pt-BR) e três vezes o primeiro áudio em mandarim do cartão, cada vez seguida de uma pausa para repetir (duração do áudio vezes curta 1, média 1,5 ou longa 2,2, mais um segundo). Controles grandes (anterior, tocar/pausar, próximo), espaço e setas no teclado, Media Session para volante, fone e tela de bloqueio, Wake Lock para a tela ficar acesa enquanto toca. Guarda no navegador a posição por baralho (`xzw:ouvir:<slug>`) e a pausa (`xzw:ouvir:pausa`). Limite conhecido: com a tela bloqueada, alguns celulares calam a voz em português.
+- **Amostra do card:** três hanzi na ordem planejada; em Caracteres, só caracteres compostos (decomposição em partes conhecidas, fora pictogramas e ideogramas simples); em Palavras, só palavras de dois caracteres. As peças ocupam a largura do card.
 
 ## Downloads
 

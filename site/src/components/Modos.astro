@@ -1,13 +1,14 @@
 ---
-// Abas da prática: folhear e estudar um baralho, e o glossário (de todos os baralhos).
-// Sem "slug" (no glossário), Folhear e Estudar levam ao último baralho aberto neste navegador.
-interface Props { slug?: string; atual: 'folhear' | 'estudar' | 'glossario' }
+// Abas da prática: folhear, estudar e ouvir um baralho, e o glossário (de todos os baralhos).
+// Sem "slug" (no glossário), Folhear, Estudar e Ouvir levam ao último baralho aberto neste navegador.
+interface Props { slug?: string; atual: 'folhear' | 'estudar' | 'ouvir' | 'glossario' }
 const { slug, atual } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const s = slug ?? 'caracteres';
 const abas = [
   { id: 'folhear', rotulo: 'Folhear', href: `${base}/praticar/${s}/` },
   { id: 'estudar', rotulo: 'Estudar', href: `${base}/praticar/${s}/estudar/` },
+  { id: 'ouvir', rotulo: 'Ouvir', href: `${base}/praticar/${s}/ouvir/` },
   { id: 'glossario', rotulo: 'Glossário', href: `${base}/praticar/glossario/` },
 ];
 ---
@@ -27,6 +28,7 @@ const abas = [
       if (ultimo && /^[a-z-]+$/.test(ultimo)) {
         nav.querySelector<HTMLAnchorElement>('[data-aba=folhear]')!.href = `${base}/praticar/${ultimo}/`;
         nav.querySelector<HTMLAnchorElement>('[data-aba=estudar]')!.href = `${base}/praticar/${ultimo}/estudar/`;
+        nav.querySelector<HTMLAnchorElement>('[data-aba=ouvir]')!.href = `${base}/praticar/${ultimo}/ouvir/`;
       }
     }
   } catch { /* sem armazenamento: ficam os links padrão */ }
@@ -34,7 +36,7 @@ const abas = [
 
 <style>
   .modos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
-  .modos a { padding: 6px 16px; border-radius: 999px; text-decoration: none; color: var(--text-sub); font-size: 0.9375rem; }
+  .modos a { padding: 6px 14px; white-space: nowrap; border-radius: 999px; text-decoration: none; color: var(--text-sub); font-size: 0.9375rem; }
   .modos a:hover { color: var(--text); }
   .modos a[aria-current='page'] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 </style>
