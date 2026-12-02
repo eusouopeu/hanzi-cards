@@ -319,10 +319,13 @@ def main():
         tags += [f"radical::{car_de[x]['radical']}" for x in dict.fromkeys(cs)]
         tags += [f"fono::{car_de[x]['fonetico']}" for x in dict.fromkeys(cs) if car_de[x]["fonetico"]]
         tags = list(dict.fromkeys(tags))
-        # Palavra de um caractere: o hanzi já está na frente, então só pinyin e tradução.
-        detalhe = "<br>".join(("" if len(h) == 1 else f"<b>{x}</b> ")
-                              + f"{car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
-                              for x in dict.fromkeys(cs))
+        # Palavra de um caractere: o hanzi já está na frente, então só pinyin e tradução,
+        # com o pinyin da própria palavra (homógrafo como 只 zhǐ não pega a leitura principal).
+        if len(h) == 1:
+            detalhe = f"{p['pinyin']} · {cc.get(h, {}).get('pt', '')}"
+        else:
+            detalhe = "<br>".join(f"<b>{x}</b> {car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
+                                  for x in dict.fromkeys(cs))
         linhas_p.append({"Hanzi": h, "Pinyin": p["pinyin"], "Tons": p["tons"], "Traducao": k["pt"],
                          "Imagem": imagem("palavra", ch), "Audio": audio("palavra", ch),
                          "Classe": SINGULAR[k["classe"]],

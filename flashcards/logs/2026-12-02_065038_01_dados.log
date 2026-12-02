@@ -1,0 +1,33 @@
+Script: flashcards/scripts/01_dados.py
+SHA-256 do script: 90ab8b58f6b97e6732420258c1417acae94caaf8a635853f9d3e86265f52ee49
+Início: 2026-12-02 06:50:38
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/makemeahanzi_graphics.txt  sha256=a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee
+ENTRADA  _dados/brutos/complete_hsk_vocabulary.json  sha256=c869a0ce353279c9333d9b42c31fc3549785e8b40673dab57ee42bc99cd14131
+Palavras HSK 1-6: 5000
+  pinyin corrigido: 打篮球 dá lán qiú -> dǎ lán qiú
+Homógrafos: ['得 děi', '还 huán', '长 zhǎng', '只 zhǐ', '等 děng', '对 duì', '过 guò']
+Caracteres HSK 1-6: 2632; sem traços no Make Me a Hanzi: []
+  tipo fonosemantico: 1609
+  tipo ideograma::composto: 680
+  tipo ideograma::simples: 47
+  tipo pictograma: 120
+  tipo sem-dados: 176
+Palavras sem classe na fonte: 45
+Radicais: 239 (107 com 5 ou mais caracteres)
+Fonéticos: 714 (62 com 5 ou mais caracteres)
+SAÍDA    _dados/derivados/flashcards/caracteres.tsv  sha256=6b636d423a5ae907d0e7c9a06f16b41a71feb06969800e2a811c5a7ba10ae84e
+SAÍDA    _dados/derivados/flashcards/palavras.tsv  sha256=335378db468c56437fb238c342c31b39aa3c8d0db77f99150f97ba8bff5f0b86
+SAÍDA    _dados/derivados/flashcards/radicais.tsv  sha256=dd8761f5a880ee4ffaf31ac03eb1dfedc8bba65da97036d9a7c2d67724ec1920
+SAÍDA    _dados/derivados/flashcards/foneticos.tsv  sha256=c3c9fb4025dc9872f2085100e7bd7e9a36a03f93bdfea66553c17da22c1d9afd
+
+Fim: 2026-12-02 06:50:39

@@ -1,0 +1,162 @@
+Script: flashcards/scripts/02_midia.py
+SHA-256 do script: 23ed83c3fb7574b1e12fd043de0ab929fb48db2455acf6d856d2cc33da5a21a6
+Início: 2026-12-02 06:50:39
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/derivados/flashcards/palavras.tsv  sha256=335378db468c56437fb238c342c31b39aa3c8d0db77f99150f97ba8bff5f0b86
+ENTRADA  _dados/derivados/flashcards/caracteres.tsv  sha256=6b636d423a5ae907d0e7c9a06f16b41a71feb06969800e2a811c5a7ba10ae84e
+ENTRADA  flashcards/curadoria/palavras_pt.tsv  sha256=a60ed9daa686fbc8bf1a0995838a8dc8efe47b0777b6188cc3e32340aa363725
+ENTRADA  flashcards/curadoria/caracteres_pt.tsv  sha256=293adb22f816e2201ba1a70354dee246e19f5e796c9bf0e764dcdd48c0d24d5f
+ENTRADA  flashcards/curadoria/radicais_pt.tsv  sha256=6999ac95b17bbe1e1fffe69cfdde362c3960187fb357b8e23fa2fdd03e9d3490
+FONTE    https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/data/openmoji.json  ->  flashcards/midia/_fontes/openmoji.json  sha256=1817f5121bdae14613b4931ad814bb9626ab72b3f52e3e5302c4475107da3ff8
+FONTE    https://github.com/hfg-gmuend/openmoji/releases/latest/download/openmoji-618x618-color.zip  ->  flashcards/midia/_fontes/openmoji-618x618-color.zip  sha256=569628cc330a2c4ae2c38bbb2def190e08bb5fe4a76e657ea4bcc46bd2015d44
+COMMONS  File:天安门夜景.jpg  Public domain  Charlie fong冯成
+COMMONS  File:Kitchen-display-orcm-tn1.jpg  CC BY 3.0  Brian Stansberry (photographer)
+Áudios: 1547 (edge-tts 7.4.2; vozes ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural'])
+Leituras múltiplas, para revisão:
+  子 zi: em 杯子
+  子 zǐ: som de 紫
+  发 fā: em 发烧
+  发 fà: em 理发
+  分 fēn: som de 纷
+  分 fèn: som de 份
+  大 dà: em 大家
+  大 dài: som de 代
+  得 de: em 觉得
+  得 děi: em 我得走了
+  得 dé: som de 德
+  行 xíng: som de 形
+  行 háng: som de 航
+  地 de: caractere sozinho
+  地 dì: som de 弟
+  重 zhòng: som de 众
+  重 chóng: som de 崇
+  当 dāng: em 当然
+  当 dàng: som de 档
+  正 zhèng: som de 证
+  正 zhēng: som de 争
+  要 yào: som de 药
+  要 yāo: som de 邀
+  会 huì: som de 汇
+  会 kuài: som de 快
+  相 xiāng: som de 乡
+  相 xiàng: som de 向
+  干 gàn: em 能干
+  干 gān: som de 甘
+  为 wèi: som de 位
+  为 wéi: som de 维
+  长 cháng: som de 常
+  长 zhǎng: som de 涨
+  别 bié: em 别人
+  别 biè: em 别扭
+  和 hé: som de 合
+  和 hè: som de 贺
+  结 jié: som de 节
+  结 jiē: som de 接
+  头 tou: em 骨头
+  头 tóu: som de 投
+  好 hǎo: em 好吃
+  好 hào: som de 号
+  空 kōng: em 空调
+  空 kòng: som de 控
+  应 yìng: som de 硬
+  应 yīng: som de 英
+  调 tiáo: som de 条
+  调 diào: som de 吊
+  难 nán: som de 南
+  难 nàn: em 灾难
+  乐 lè: em 快乐
+  乐 yuè: som de 月
+  同 tóng: som de 铜
+  同 tòng: som de 痛
+  间 jiān: som de 坚
+  间 jiàn: som de 见
+  着 zhe: caractere sozinho
+  着 zhuó: som de 浊
+  着 zháo: em 着急
+  了 le: caractere sozinho
+  了 liǎo: em 了解
+  便 biàn: som de 变
+  便 pián: em 便宜
+  教 jiāo: som de 交
+  教 jiào: som de 较
+  数 shǔ: som de 属
+  数 shù: som de 术
+  兴 xīng: som de 星
+  兴 xìng: som de 性
+  差 chà: som de 岔
+  差 chā: som de 叉
+  差 chāi: som de 拆
+  觉 jué: som de 决
+  觉 jiào: som de 较
+  系 xì: som de 细
+  系 jì: som de 记
+  夫 fu: em 丈夫
+  夫 fū: som de 肤
+  少 shǎo: em 减少
+  少 shào: som de 绍
+  还 hái: som de 孩
+  还 huán: som de 环
+  答 dá: som de 达
+  答 dā: som de 搭
+  更 gèng: em 更加
+  更 gēng: som de 耕
+  没 méi: som de 媒
+  没 mò: som de 默
+  角 jiǎo: som de 狡
+  角 jué: som de 决
+  的 de: caractere sozinho
+  的 dì: som de 弟
+  的 dí: som de 敌
+  只 zhī: som de 支
+  只 zhǐ: som de 指
+  给 gěi: caractere sozinho
+  给 jǐ: som de 己
+  都 dōu: som de 兜
+  都 dū: som de 督
+  几 jǐ: som de 己
+  几 jī: som de 机
+  吧 ba: caractere sozinho
+  吧 bā: som de 巴
+  累 lèi: som de 类
+  累 lěi: em 积累
+  漂 piào: som de 票
+  漂 piāo: som de 飘
+  句 jù: som de 据
+  句 gōu: som de 勾
+  李 li: em 行李箱
+  李 lǐ: som de 理
+  呢 ne: caractere sozinho
+  呢 né: caractere sozinho
+  谁 shéi: caractere sozinho
+  谁 shuí: caractere sozinho
+  绩 jì: som de 记
+  绩 jī: som de 机
+  萄 tao: em 葡萄
+  萄 táo: som de 逃
+  楚 chu: em 清楚
+  楚 chǔ: som de 储
+  睛 jing: em 眼睛
+  睛 jīng: som de 经
+Imagem de sentido, palavra: 300 de 599 (50%)
+Imagem de sentido, caractere: 239 de 618 (39%)
+Imagem de sentido, radical: 94 de 161 (58%)
+  substantivo: 155 de 200
+  verbo: 73 de 150
+  adjetivo: 35 de 72
+  adverbio: 3 de 38
+  medida: 4 de 26
+  pronome: 1 de 21
+  numeral: 15 de 19
+  tempo: 7 de 19
+  localizador: 5 de 17
+  preposicao: 0 de 13
+  conjuncao: 0 de 10
+  particula: 0 de 9
+  expressao: 2 de 4
+  interjeicao: 0 de 1
+SAÍDA    _dados/derivados/flashcards/midia.tsv  sha256=be3fbcb1ea34f97a40e767c10da71353a17a5cc9ecc8b6c34008e4fe980b7758
+SAÍDA    flashcards/creditos.md  sha256=d36521449619eeaa114c0b15e3caa3562dd2ed2965fa078b9253423fc2c298af
+
+Fim: 2026-12-02 06:53:16

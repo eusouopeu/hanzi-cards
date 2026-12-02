@@ -1,133 +1,164 @@
 # Gerado por flashcards/scripts/03_pacote.py. Não editar à mão: mudar a curadoria ou o script.
 # Uma linha por nota do tipo '学中文 Radical'. Campos do Anki, sub-baralho, etiquetas e posição de entrada (due).
 Radical	Nome	Pinyin	Traducao	Imagem	Audio	Caracteres	Exemplos	Ingles	Revisar	deck	tags	due
-⺮	竹字头	zhú	bambu	<img src="om_1F38B.webp">	[sound:r_2eae.mp3]	27	笑、答、第、篮	bamboo; flute	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	556
-⺼	肉月旁		carne, corpo	<img src="om_1F969.webp">	[sound:r_2ebc.mp3]	52	能、脑	meat, flesh; organic compound	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	73
+⺀	两点		dois pontos		[sound:r_2e80.mp3]	1	冬	ice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::2	1264
+⺌	小字头		pequeno		[sound:r_2e8c.mp3]	4	当		Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::3	849
+⺮	竹字头	zhú	bambu	<img src="om_1F38B.webp">	[sound:r_2eae.mp3]	27	笑、答、第、篮、算、简、笔、箱	bamboo; flute	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	556
+⺼	肉月旁		carne, corpo	<img src="om_1F969.webp">	[sound:r_2ebc.mp3]	52	能、脑、育、胖、脚、脸、腿	meat, flesh; organic compound	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	73
 一	横	yī	um; traço horizontal	<img src="om_0031-FE0F-20E3.webp">	[sound:r_4e00.mp3]	26	不、一、上、下、东、三、七、两	one; a, an; alone	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	1
 丨	竖	shù	traço vertical		[sound:r_4e28.mp3]	6	中、书、个	number one; line	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	114
-丶	点	diǎn	ponto		[sound:r_4e36.mp3]	5	为	dot	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::1	454
-丷	倒八	ha	oito invertido		[sound:r_4e37.mp3]	5	关	kwukyel	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	87
-丿	撇	piě	traço inclinado		[sound:r_4e3f.mp3]	12	么、乐	slash	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	195
+丶	点	diǎn	ponto		[sound:r_4e36.mp3]	5	为、主、举	dot	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::1	454
+丷	倒八	ha	oito invertido		[sound:r_4e37.mp3]	5	关、单	kwukyel	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	87
+丿	撇	piě	traço inclinado		[sound:r_4e3f.mp3]	12	么、乐、乎、久	slash	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	195
 乙	乙字	yǐ	segundo (ordinal antigo); curva		[sound:r_4e59.mp3]	3	九	second; 2nd heavenly stem	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	348
 乚	竖弯钩	gōu	gancho curvo		[sound:r_4e5a.mp3]	3	也	secret, hidden, mysterious; small, minute; to conceal	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::1	660
 亅	竖钩	jué	gancho		[sound:r_4e85.mp3]	4	了、事	hook	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::1	130
-二	二字	èr	dois	<img src="om_0032-FE0F-20E3.webp">	[sound:r_4e8c.mp3]	8	二、五、些	two; twice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	300
+二	二字	èr	dois	<img src="om_0032-FE0F-20E3.webp">	[sound:r_4e8c.mp3]	8	二、五、些、于、云	two; twice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	300
 亠	文字头	tóu	tampa		[sound:r_4ea0.mp3]	8	亮、京	lid, cover; head	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	251
-人	人字头	rén	pessoa	<img src="om_1F9CD.webp">	[sound:r_4eba.mp3]	12	人、会、今、以、从、介	man, person; people	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	8
+人	人字头	rén	pessoa	<img src="om_1F9CD.webp">	[sound:r_4eba.mp3]	12	人、会、今、以、从、介、伞	man, person; people	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	8
 亻	单人旁	rén	pessoa	<img src="om_1F9CD.webp">	[sound:r_4ebb.mp3]	102	作、候、住、做、什、他、们、你	man, person; people	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	40
 儿	儿字底	ér	filho, pernas	<img src="om_1F466.webp">	[sound:r_513f.mp3]	15	儿、先、元	son, child	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	49
-八	八字头	bā	oito; dividir	<img src="om_0038-FE0F-20E3.webp">	[sound:r_516b.mp3]	9	兴、八、六、公、共	eight; all around, all sides	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	145
-冂	同字框	jiōng	fronteira		[sound:r_5182.mp3]	3	再	wide	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	207
+八	八字头	bā	oito; dividir	<img src="om_0038-FE0F-20E3.webp">	[sound:r_516b.mp3]	9	兴、八、六、公、共、其、典	eight; all around, all sides	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	145
+冂	同字框	jiōng	fronteira		[sound:r_5182.mp3]	3	再、冒	wide	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	207
 冖	秃宝盖	mì	cobertura		[sound:r_5196.mp3]	4	写	cover	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	266
-冫	两点水	bīng	gelo, frio	<img src="om_1F9CA.webp">	[sound:r_51ab.mp3]	15	习、冷、准	ice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	158
+冫	两点水	bīng	gelo, frio	<img src="om_1F9CA.webp">	[sound:r_51ab.mp3]	15	习、冷、准、决、冰、净	ice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	158
 几	几字	jǐ	mesinha		[sound:r_51e0.mp3]	3	几	small table; how many; a few, some	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	303
 凵	凶字框	qiǎn	recipiente		[sound:r_51f5.mp3]	5	出	container; receptacle	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	34
 刀	刀字	dāo	faca	<img src="om_1F52A.webp">	[sound:r_5200.mp3]	7	分	knife; old coin; measure	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	15
-刂	立刀旁	dāo	faca	<img src="om_1F52A.webp">	[sound:r_5202.mp3]	28	前、别、到	knife	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	108
-力	力字旁	lì	força	<img src="om_1F4AA.webp">	[sound:r_529b.mp3]	19	动、助	strength, power; capability, influence	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::2	413
-匕	匕字	bǐ	colher	<img src="om_1F944.webp">	[sound:r_5315.mp3]	3	北	spoon, ladle; knife, dirk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	269
+刂	立刀旁	dāo	faca	<img src="om_1F52A.webp">	[sound:r_5202.mp3]	28	前、别、到、刻、刚、刷、刮	knife	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	108
+力	力字旁	lì	força	<img src="om_1F4AA.webp">	[sound:r_529b.mp3]	19	动、助、力、加、办、努	strength, power; capability, influence	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::2	413
+勹	包字头	bāo	envolver	<img src="om_1FAC2.webp">	[sound:r_52f9.mp3]	6	包	wrap	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::2	907
+匕	匕字	bǐ	colher	<img src="om_1F944.webp">	[sound:r_5315.mp3]	3	北、化	spoon, ladle; knife, dirk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	269
 匸	区字框	xì	caixa		[sound:r_5338.mp3]	3	医	box	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	313
-十	十字	shí	dez	<img src="om_1F51F.webp">	[sound:r_5341.mp3]	15	午、十、千、卖	ten, tenth; complete; perfect	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	239
-厶	私字儿	sī	privado		[sound:r_53b6.mp3]	3	去	private, secret	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	204
-又	又字	yòu	mão; de novo		[sound:r_53c8.mp3]	16	友	and, also, again, in addition	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	264
+十	十字	shí	dez	<img src="om_1F51F.webp">	[sound:r_5341.mp3]	15	午、十、千、卖、干、半、南	ten, tenth; complete; perfect	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	239
+厂	厂字旁	chǎng	penhasco; abrigo		[sound:r_5382.mp3]	14	历、厨	cliff; factory, workshop; building	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::2	956
+厶	私字儿	sī	privado		[sound:r_53b6.mp3]	3	去、参	private, secret	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	204
+又	又字	yòu	mão; de novo		[sound:r_53c8.mp3]	16	友、发、难、变、双、又、叔	and, also, again, in addition	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	264
 口	口字旁	kǒu	boca, voz	<img src="om_1F444.webp">	[sound:r_53e3.mp3]	137	和、名、后、同、商、吃、听、喜	mouth; entrance, gate, opening	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	52
-囗	国字框	wéi	cercado		[sound:r_56d7.mp3]	12	国、回、四、因	enclosure; border	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	153
-土	提土旁	tǔ	terra		[sound:r_571f.mp3]	49	在、坐、块、场	soil, earth; items made of earth	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	165
+囗	国字框	wéi	cercado		[sound:r_56d7.mp3]	12	国、回、四、因、图、园	enclosure; border	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	153
+土	提土旁	tǔ	terra		[sound:r_571f.mp3]	49	在、坐、块、场、地、坏、境、城	soil, earth; items made of earth	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	165
+士	士字旁	shì	letrado, guerreiro		[sound:r_58eb.mp3]	5	声	scholar, gentleman; soldier	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::3	1043
 夂	折文	zhǐ	andar devagar		[sound:r_5902.mp3]	4	务、备	to go	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	471
+夊	夊字底	suī	andar devagar		[sound:r_590a.mp3]	2	复、夏	to go slowly	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::3	919
 夕	夕字	xī	entardecer	<img src="om_1F306.webp">	[sound:r_5915.mp3]	5	多、外	evening, night, dusk; slanted	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	148
-大	大字	dà	grande		[sound:r_5927.mp3]	23	大、天、太、买、夫	big, great, vast, high, deep	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	19
+大	大字	dà	grande		[sound:r_5927.mp3]	23	大、天、太、买、夫、头、奇	big, great, vast, high, deep	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	19
 女	女字旁	nǚ	mulher	<img src="om_1F469.webp">	[sound:r_5973.mp3]	43	好、女、姐、她、妈、始、奶、姓	woman, girl; female	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	64
-子	子字旁	zi	criança	<img src="om_1F476.webp">	[sound:r_5b50.mp3]	11	子、学、字、孩	son, child; seed, egg; fruit; small thing	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	4
-宀	宝盖头	gài, mián	telhado, casa	<img src="om_1F3E0.webp">	[sound:r_5b80.mp3]	39	家、客、完、室、宜、它	roof; house	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	111
+子	子字旁	zi	criança	<img src="om_1F476.webp">	[sound:r_5b50.mp3]	11	子、学、字、孩、季	son, child; seed, egg; fruit; small thing	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	4
+宀	宝盖头	gài, mián	telhado, casa	<img src="om_1F3E0.webp">	[sound:r_5b80.mp3]	39	家、客、完、室、宜、它、实、定	roof; house	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	111
 寸	寸字	cùn	polegada; mão		[sound:r_5bf8.mp3]	8	对	inch; small, tiny	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	29
 小	小字	xiǎo	pequeno		[sound:r_5c0f.mp3]	5	小、少	small, tiny, insignificant	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	78
 尢	尤字旁	yóu	coxo		[sound:r_5c22.mp3]	4	就	weak, lame	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	586
-山	山字旁	shān	montanha	<img src="om_26F0.webp">	[sound:r_5c71.mp3]	19	岁	mountain, hill, peak	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	273
-工	工字	gōng	trabalho		[sound:r_5de5.mp3]	5	工、左	labor, work; laborer, worker	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	81
-己	己字	jǐ	si mesmo		[sound:r_5df1.mp3]	2	已	self, oneself; personal, private; 6th heavenly stem	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	627
-巾	巾字旁	jīn	pano		[sound:r_5dfe.mp3]	21	师、常、帮、希	cloth, curtain, handkerchief, towel	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	210
+尸	尸字头	shī	corpo, cadáver		[sound:r_5c38.mp3]	17	层	body, corpse	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::3	1089
+山	山字旁	shān	montanha	<img src="om_26F0.webp">	[sound:r_5c71.mp3]	19	岁、山	mountain, hill, peak	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	273
+工	工字	gōng	trabalho		[sound:r_5de5.mp3]	5	工、左、差	labor, work; laborer, worker	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	81
+己	己字	jǐ	si mesmo		[sound:r_5df1.mp3]	2	已、己	self, oneself; personal, private; 6th heavenly stem	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	627
+巾	巾字旁	jīn	pano		[sound:r_5dfe.mp3]	21	师、常、帮、希、带、市、帽	cloth, curtain, handkerchief, towel	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	210
 干	干字	gàn	seco; tronco		[sound:r_5e72.mp3]	3	年	arid, dry; to oppose; to offend; to invade	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	67
-广	广字旁	guǎng	abrigo, construção		[sound:r_5e7f.mp3]	23	店、床	broad, vast, wide; building, house	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	380
+广	广字旁	guǎng	abrigo, construção		[sound:r_5e7f.mp3]	23	店、床、平、应、康	broad, vast, wide; building, house	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	380
 廾	弄字底	gǒng	duas mãos		[sound:r_5efe.mp3]	5	开	two hands	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	24
 弓	弓字旁	gōng	arco (arma)	<img src="om_1F3F9.webp">	[sound:r_5f13.mp3]	9	张、弟	bow; curved, arched	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	568
-彡	三撇	shān	pelos, enfeite		[sound:r_5f61.mp3]	5	影	hair; sunlight	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	230
+彡	三撇	shān	pelos, enfeite		[sound:r_5f61.mp3]	5	影、须	hair; sunlight	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	230
 彳	双人旁	chì	caminho, andar	<img src="om_1F6B6.webp">	[sound:r_5f73.mp3]	19	很、得	to step with the left foot	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	394
-心	心字底	xīn	coração	<img src="om_2764.webp">	[sound:r_5fc3.mp3]	46	想、怎、意、思、息、您	heart; mind; soul	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	100
-忄	竖心旁	xīn	coração, sentimento	<img src="om_2764.webp">	[sound:r_5fc4.mp3]	46	情、快、忙、慢、懂	heart; mind; soul	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	448
-戈	戈字	gē	lança, arma		[sound:r_6208.mp3]	10	我	spear, lance, halberd	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	319
-户	户字头	hù	porta; família	<img src="om_1F6AA.webp">	[sound:r_6237.mp3]	7	所、房	door; family	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	532
-手	手字底	shǒu	mão	<img src="om_270B.webp">	[sound:r_624b.mp3]	11	手	hand	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	427
-扌	提手旁	shǒu	mão	<img src="om_270B.webp">	[sound:r_624c.mp3]	153	打、报、找	hand	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	22
-攵	反文旁	pū	bater; ação		[sound:r_6535.mp3]	17	教	to rap, to tap; script; to let go	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	521
+心	心字底	xīn	coração	<img src="om_2764.webp">	[sound:r_5fc3.mp3]	46	想、怎、意、思、息、您、心、感	heart; mind; soul	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	100
+忄	竖心旁	xīn	coração, sentimento	<img src="om_2764.webp">	[sound:r_5fc4.mp3]	46	情、快、忙、慢、懂、怪、怕、惯	heart; mind; soul	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	448
+戈	戈字	gē	lança, arma		[sound:r_6208.mp3]	10	我、成、戏、或	spear, lance, halberd	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	319
+户	户字头	hù	porta; família	<img src="om_1F6AA.webp">	[sound:r_6237.mp3]	7	所、房、居	door; family	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	532
+手	手字底	shǒu	mão	<img src="om_270B.webp">	[sound:r_624b.mp3]	11	手、拿	hand	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	427
+扌	提手旁	shǒu	mão	<img src="om_270B.webp">	[sound:r_624c.mp3]	153	打、报、找、提、接、护、据、才	hand	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	22
+攵	反文旁	pū	bater; ação		[sound:r_6535.mp3]	17	教、放、数、故、敢	to rap, to tap; script; to let go	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	521
+文	文字旁	wén	escrita, padrão		[sound:r_6587.mp3]	2	文	culture, literature, writing	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::4	870
 斤	斤字旁	jīn	machado; meio quilo	<img src="om_1FA93.webp">	[sound:r_65a4.mp3]	5	新、斤	a catty (about 500 grams); an axe; keen, shrewd	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	495
-方	方字旁	fāng	quadrado; direção		[sound:r_65b9.mp3]	7	旁、旅	square, rectangle; side; region; flag	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	752
+方	方字旁	fāng	quadrado; direção		[sound:r_65b9.mp3]	7	旁、旅、方	square, rectangle; side; region; flag	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	752
 日	日字旁	rì	sol, tempo	<img src="om_2600.webp">	[sound:r_65e5.mp3]	48	时、明、日、是、星、昨、早、晚	sun; day; daytime	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	17
-曰	曰字	yuē	dizer		[sound:r_66f0.mp3]	6	电、最	to speak; to say	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	120
+曰	曰字	yuē	dizer		[sound:r_66f0.mp3]	6	电、最、更	to speak; to say	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	120
 月	月字旁	yuè	lua	<img src="om_1F319.webp">	[sound:r_6708.mp3]	8	期、服、有、月、朋、望	moon; month	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	98
 木	木字旁	mù	árvore, madeira	<img src="om_1F333.webp">	[sound:r_6728.mp3]	97	机、来、本、果、样、杯、校、桌	tree; wood, lumber; wooden	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	31
 欠	欠字旁	qiàn	bocejo, boca aberta	<img src="om_1F971.webp">	[sound:r_6b20.mp3]	11	欢、次、歌	to lack, to owe; to breathe, to yawn	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	244
 止	止字旁	zhǐ	parar; pé	<img src="om_270B.webp">	[sound:r_6b62.mp3]	7	正、步	to stop, to halt; to detain; to desist	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	445
+殳	殳字旁	shū	arma, bater		[sound:r_6bb3.mp3]	5	段	tool, weapon	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::4	1166
 母	母字	mǔ	mãe	<img src="om_1F469.webp">	[sound:r_6bcd.mp3]	3	每	mother; female elders; female	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	725
 比	比字	bǐ	comparar		[sound:r_6bd4.mp3]	2	比	to compare, liken; comparison; than	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	508
 气	气字头	qì	ar	<img src="om_1F4A8.webp">	[sound:r_6c14.mp3]	4	气	air, gas; steam, vapor; anger	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	6
 水	水字	shuǐ	água	<img src="om_1F4A7.webp">	[sound:r_6c34.mp3]	3	水	water, liquid, lotion, juice	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	84
-氵	三点水	shuǐ	água	<img src="om_1F4A7.webp">	[sound:r_6c35.mp3]	135	没、漂、汉、游、洗、汽、泳	water	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	220
-火	火字旁	huǒ	fogo	<img src="om_1F525.webp">	[sound:r_706b.mp3]	31	火	fire, flame; to burn; anger, rage	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	161
-灬	四点底	huǒ	fogo	<img src="om_1F525.webp">	[sound:r_706c.mp3]	13	点、热	fire	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	70
+氵	三点水	shuǐ	água	<img src="om_1F4A7.webp">	[sound:r_6c35.mp3]	135	没、漂、汉、游、洗、汽、泳、法	water	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	220
+氺	水字底	shui	água	<img src="om_1F4A7.webp">	[sound:r_6c3a.mp3]	2	求		Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	938
+火	火字旁	huǒ	fogo	<img src="om_1F525.webp">	[sound:r_706b.mp3]	31	火、灯、炼、烧	fire, flame; to burn; anger, rage	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	161
+灬	四点底	huǒ	fogo	<img src="om_1F525.webp">	[sound:r_706c.mp3]	13	点、热、然、照、熊	fire	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	70
+爪	爪字	zhǎo	garra		[sound:r_722a.mp3]	1	爬	claws, nails, talons	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::4	1296
 爫	爪字头	zhǎo	garra		[sound:r_722b.mp3]	2	爱	claws, nails, talons	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	95
-父	父字头	fù	pai	<img src="om_1F468.webp">	[sound:r_7236.mp3]	3	爸	father, dad	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	385
-牛	牛字旁	niú	boi	<img src="om_1F402.webp">	[sound:r_725b.mp3]	7	牛	ox, cow, bull	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	631
+父	父字头	fù	pai	<img src="om_1F468.webp">	[sound:r_7236.mp3]	3	爸、爷	father, dad	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	385
+片	片字旁	piàn	lasca, fatia		[sound:r_7247.mp3]	3	片	slice, splinter; page, strip	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::4	976
+牛	牛字旁	niú	boi	<img src="om_1F402.webp">	[sound:r_725b.mp3]	7	牛、物、特	ox, cow, bull	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	631
 犭	反犬旁	quǎn	animal	<img src="om_1F415.webp">	[sound:r_72ad.mp3]	20	猫、狗	dog	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	341
-王	王字旁	wáng	jade		[sound:r_738b.mp3]	12	现、球、班、玩	king, ruler; royal; surname	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	47
+王	王字旁	wáng	jade		[sound:r_738b.mp3]	12	现、球、班、玩、理、环	king, ruler; royal; surname	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	47
 瓜	瓜字	guā	melão	<img src="om_1F348.webp">	[sound:r_74dc.mp3]	2	瓜	melon, gourd, squash, cucumber	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	667
+甘	甘字	gān	doce	<img src="om_1F36F.webp">	[sound:r_7518.mp3]	3	甜	sweet, tasty; willing	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	1324
 生	生字	shēng	nascer, vida	<img src="om_1F331.webp">	[sound:r_751f.mp3]	1	生	life, lifetime; birth; growth	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	11
-田	田字旁	tián	campo cultivado	<img src="om_1F33E.webp">	[sound:r_7530.mp3]	15	男	field, farm, arable land; cultivated	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	728
-疒	病字旁	nè	doença	<img src="om_1F912.webp">	[sound:r_7592.mp3]	22	病	sickness, disease	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	600
+用	用字	yòng	usar		[sound:r_7528.mp3]	3	用	to use, to employ, to apply; use	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	862
+田	田字旁	tián	campo cultivado	<img src="om_1F33E.webp">	[sound:r_7530.mp3]	15	男、界、画	field, farm, arable land; cultivated	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	728
+疒	病字旁	nè	doença	<img src="om_1F912.webp">	[sound:r_7592.mp3]	22	病、疼、瘦	sickness, disease	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	600
 白	白字旁	bái	branco		[sound:r_767d.mp3]	6	的、白、百	white; clear, pure, unblemished; bright	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	248
-目	目字旁	mù	olho	<img src="om_1F441.webp">	[sound:r_76ee.mp3]	30	看、睡、着、真、眼、睛	eye; to look, to see; division, topic	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	173
-矢	矢字旁	shǐ	flecha	<img src="om_1F3F9.webp">	[sound:r_77e2.mp3]	4	知	arrow, dart; to vow, to swear	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	545
-示	示字底	shì	altar; mostrar		[sound:r_793a.mp3]	3	票	altar; ceremony; to show, to demonstrate	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	560
+皿	皿字底	mǐn	vasilha	<img src="om_1F963.webp">	[sound:r_76bf.mp3]	11	盘	dish, vessel; shallow container	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	1122
+目	目字旁	mù	olho	<img src="om_1F441.webp">	[sound:r_76ee.mp3]	30	看、睡、着、真、眼、睛、相、目	eye; to look, to see; division, topic	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	173
+矢	矢字旁	shǐ	flecha	<img src="om_1F3F9.webp">	[sound:r_77e2.mp3]	4	知、短、矮	arrow, dart; to vow, to swear	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	545
+石	石字旁	shí	pedra	<img src="om_1FAA8.webp">	[sound:r_77f3.mp3]	25	碗	stone, rock, mineral	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	1358
+示	示字底	shì	altar; mostrar		[sound:r_793a.mp3]	3	票、示	altar; ceremony; to show, to demonstrate	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	560
+礻	示字旁	shì	altar, culto		[sound:r_793b.mp3]	8	礼、祝	spirit	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::4	990
 禸	禸字底	róu	pegada		[sound:r_79b8.mp3]	2	离	rump	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	583
-禾	禾木旁	hé	grão, cereal	<img src="om_1F33E.webp">	[sound:r_79be.mp3]	23	租	cereal, grain, rice; plant, stalk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	286
-穴	穴宝盖	xué	caverna, buraco	<img src="om_1F573.webp">	[sound:r_7a74.mp3]	11	穿	cave, den, hole	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	694
+禾	禾木旁	hé	grão, cereal	<img src="om_1F33E.webp">	[sound:r_79be.mp3]	23	租、种、秋	cereal, grain, rice; plant, stalk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	286
+穴	穴宝盖	xué	caverna, buraco	<img src="om_1F573.webp">	[sound:r_7a74.mp3]	11	穿、空、突	cave, den, hole	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	694
 立	立字旁	lì	ficar de pé		[sound:r_7acb.mp3]	10	站	to stand; to establish, to set up	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	255
-米	米字旁	mǐ	arroz, grão	<img src="om_1F33E.webp">	[sound:r_7c73.mp3]	13	米	rice, millet, grain	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	213
+米	米字旁	mǐ	arroz, grão	<img src="om_1F33E.webp">	[sound:r_7c73.mp3]	13	米、糕、糖	rice, millet, grain	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	213
 糸	绞丝底	mì	fio, seda	<img src="om_1F9F5.webp">	[sound:r_7cf8.mp3]	8	系、累	silk; thread	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	169
-纟	绞丝旁	sī	fio, seda	<img src="om_1F9F5.webp">	[sound:r_7e9f.mp3]	55	经、红、给、纸、绍	silk; thread	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	466
+纟	绞丝旁	sī	fio, seda	<img src="om_1F9F5.webp">	[sound:r_7e9f.mp3]	55	经、红、给、纸、绍、结、级、终	silk; thread	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	466
+网	网字	wǎng	rede	<img src="om_1F578.webp">	[sound:r_7f51.mp3]	1	网	net; network	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::6	1038
 羊	羊字旁	yáng	ovelha	<img src="om_1F411.webp">	[sound:r_7f8a.mp3]	5	羊	sheep, goat	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	720
 老	老字	lǎo	velho	<img src="om_1F9D3.webp">	[sound:r_8001.mp3]	1	老	old, aged; experienced	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	151
-耂	老字头	lǎo	velho	<img src="om_1F9D3.webp">	[sound:r_8002.mp3]	2	考	old, aged; experienced	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	524
+耂	老字头	lǎo	velho	<img src="om_1F9D3.webp">	[sound:r_8002.mp3]	2	考、者	old, aged; experienced	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	524
+而	而字	ér	barba; e, mas		[sound:r_800c.mp3]	3	而	and, and then, and yet; but	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::6	894
+耳	耳字旁	ěr	orelha	<img src="om_1F442.webp">	[sound:r_8033.mp3]	11	耳、聪	ear; to hear, to hear of; handle	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::6	1205
 肉	肉字	ròu	carne	<img src="om_1F969.webp">	[sound:r_8089.mp3]	2	肉	meat; flesh	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	672
 自	自字	zì	si mesmo; nariz	<img src="om_1F443.webp">	[sound:r_81ea.mp3]	2	自	self; private, personal; from	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	441
+舌	舌字旁	shé	língua (órgão)	<img src="om_1F445.webp">	[sound:r_820c.mp3]	6	舒	tongue; bell clapper	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::6	1186
 舛	舛字底	chuǎn	pés opostos		[sound:r_821b.mp3]	1	舞	mistaken; to be contrary; to deviate	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	658
-舟	舟字旁	zhōu	barco	<img src="om_1F6F6.webp">	[sound:r_821f.mp3]	9	船	boat, ship	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	619
+舟	舟字旁	zhōu	barco	<img src="om_1F6F6.webp">	[sound:r_821f.mp3]	9	船、般	boat, ship	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	619
 色	色字	sè	cor	<img src="om_1F3A8.webp">	[sound:r_8272.mp3]	2	色	color, tint, hue, shade; beauty, form; sex	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	504
-艹	草字头	cǎo	planta, erva	<img src="om_1F33F.webp">	[sound:r_8279.mp3]	55	菜、苹、茶、药	grass, weed, plant, herb	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	295
-虫	虫字旁	chóng	inseto	<img src="om_1F41B.webp">	[sound:r_866b.mp3]	13	蛋	insect, worm; mollusk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	651
-行	行字	xíng	andar; caminho		[sound:r_884c.mp3]	4	行	to go, to walk, to move; professional	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	436
+艹	草字头	cǎo	planta, erva	<img src="om_1F33F.webp">	[sound:r_8279.mp3]	55	菜、苹、茶、药、节、花、草、萄	grass, weed, plant, herb	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	295
+虫	虫字旁	chóng	inseto	<img src="om_1F41B.webp">	[sound:r_866b.mp3]	13	蛋、虽	insect, worm; mollusk	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	651
+行	行字	xíng	andar; caminho		[sound:r_884c.mp3]	4	行、街	to go, to walk, to move; professional	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	436
 衣	衣字	yī	roupa	<img src="om_1F455.webp">	[sound:r_8863.mp3]	11	衣、表	cloth; clothes, apparel; dress, coat	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	276
+衤	衣字旁	yī	roupa	<img src="om_1F455.webp">	[sound:r_8864.mp3]	11	被、裤、衫、衬、裙	cloth	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::5	1115
 西	西字	xī	oeste		[sound:r_897f.mp3]	1	西	west, western, westward	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::6	215
 覀	西字头	xī	cobrir		[sound:r_8980.mp3]	2	要	west, western, westward	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	451
 见	见字	jiàn	ver	<img src="om_1F440.webp">	[sound:r_89c1.mp3]	6	见、视、觉	to see, to observe, to meet, to appear	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	62
+角	角字旁	jiǎo	chifre	<img src="om_1F9AC.webp">	[sound:r_89d2.mp3]	3	解、角	angle, corner; horn, horn-shaped	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::7	852
 讠	言字旁	yán	fala	<img src="om_1F4AC.webp">	[sound:r_8ba0.mp3]	68	话、认、说、请、语、识、谢、读	words, speech; to speak, to say	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	93
-贝	贝字旁	bèi	concha; dinheiro	<img src="om_1F41A.webp">	[sound:r_8d1d.mp3]	36	贵	sea shell; money, currency	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	576
-走	走字旁	zǒu	andar	<img src="om_1F6B6.webp">	[sound:r_8d70.mp3]	10	起、走	to walk, to run, to flee	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::7	57
-足	足字旁	zú	pé	<img src="om_1F9B6.webp">	[sound:r_8db3.mp3]	25	路、跳、跑、踢	foot; to attain, to satisfy; enough	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::7	622
+贝	贝字旁	bèi	concha; dinheiro	<img src="om_1F41A.webp">	[sound:r_8d1d.mp3]	36	贵、赛	sea shell; money, currency	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	576
+走	走字旁	zǒu	andar	<img src="om_1F6B6.webp">	[sound:r_8d70.mp3]	10	起、走、超、越、趣	to walk, to run, to flee	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::7	57
+足	足字旁	zú	pé	<img src="om_1F9B6.webp">	[sound:r_8db3.mp3]	25	路、跳、跑、踢、跟	foot; to attain, to satisfy; enough	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::7	622
 身	身字旁	shēn	corpo		[sound:r_8eab.mp3]	4	身	body, torso; person; pregnancy	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::7	483
-车	车字旁	chē	veículo	<img src="om_1F697.webp">	[sound:r_8f66.mp3]	18	车	cart, vehicle; to move in a cart	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	118
+车	车字旁	chē	veículo	<img src="om_1F697.webp">	[sound:r_8f66.mp3]	18	车、轻、较、辆	cart, vehicle; to move in a cart	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::4	118
 辶	走之底	chuò	caminhar, movimento	<img src="om_1F6B6.webp">	[sound:r_8fb6.mp3]	57	这、道、进、近、边、运、还、远	to walk; walking	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	373
-里	里字	lǐ	aldeia; dentro		[sound:r_91cc.mp3]	4	里	unit of distance equal to 0.5km; village; lane	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::7	281
-钅	金字旁	jīn	metal	<img src="om_1FA99.webp">	[sound:r_9485.mp3]	35	钱、钟、错	gold, metal; money	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	224
+酉	酉字旁	yǒu	jarra de vinho	<img src="om_1F376.webp">	[sound:r_9149.mp3]	13	酒	wine; wine vessel; chemical	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::7	1118
+里	里字	lǐ	aldeia; dentro		[sound:r_91cc.mp3]	4	里、重	unit of distance equal to 0.5km; village; lane	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::7	281
+钅	金字旁	jīn	metal	<img src="om_1FA99.webp">	[sound:r_9485.mp3]	35	钱、钟、错、铁、镜、银、铅、锻	gold, metal; money	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::5	224
 长	长字	zhǎng	longo		[sound:r_957f.mp3]	1	长	long, lasting; to excel in	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::4	459
-门	门字框	mén	porta	<img src="om_1F6AA.webp">	[sound:r_95e8.mp3]	14	问、间、门	gate, door, entrance, opening	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	475
-阝	双耳旁	yì	colina (esquerda); cidade (direita)		[sound:r_961d.mp3]	42	院、都、那、阴	place, town, city	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	284
-雨	雨字头	yǔ	chuva	<img src="om_1F327.webp">	[sound:r_96e8.mp3]	14	零、雨、雪	rain	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::8	227
+门	门字框	mén	porta	<img src="om_1F6AA.webp">	[sound:r_95e8.mp3]	14	问、间、门、闻	gate, door, entrance, opening	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::3	475
+阝	双耳旁	yì	colina (esquerda); cidade (direita)		[sound:r_961d.mp3]	42	院、都、那、阴、除、阳、附、邻	place, town, city	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::2	284
+雨	雨字头	yǔ	chuva	<img src="om_1F327.webp">	[sound:r_96e8.mp3]	14	零、雨、雪、需	rain	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::8	227
+青	青字	qīng	verde-azulado		[sound:r_9752.mp3]	2	静	nature&#x27;s color; blue, green, black; young	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::8	1031
 非	非字	fēi	não; errado		[sound:r_975e.mp3]	3	非	not, negative, non-; to oppose	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::8	552
 面	面字	miàn	rosto		[sound:r_9762.mp3]	1	面	face; surface, side; plane, dimension	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::9	27
-页	页字旁	yè	cabeça; página	<img src="om_1F4C4.webp">	[sound:r_9875.mp3]	21	题、颜	page, sheet, leaf	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	535
+革	革字旁	gé	couro		[sound:r_9769.mp3]	4	鞋	leather, animal hide; to reform; to remove	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::9	1253
+音	音字	yīn	som	<img src="om_1F3B5.webp">	[sound:r_97f3.mp3]	1	音	sound, tone, pitch, pronunciation	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::9	1006
+页	页字旁	yè	cabeça; página	<img src="om_1F4C4.webp">	[sound:r_9875.mp3]	21	题、颜、顾	page, sheet, leaf	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::6	535
 飞	飞字	fēi	voar	<img src="om_1F54A.webp">	[sound:r_98de.mp3]	1	飞	to fly, to dart; high	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	197
-饣	食字旁	shí	comida	<img src="om_1F35A.webp">	[sound:r_9963.mp3]	17	馆、饭	food; to eat	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	193
+饣	食字旁	shí	comida	<img src="om_1F35A.webp">	[sound:r_9963.mp3]	17	馆、饭、饱、饿	food; to eat	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::3	193
+香	香字	xiāng	perfume		[sound:r_9999.mp3]	1	香	incense; fragrant, aromatic	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::9	1227
+马	马字旁	mǎ	cavalo	<img src="om_1F40E.webp">	[sound:r_9a6c.mp3]	13	马、骑	horse; surname	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::3	1144
 高	高字	gāo	alto		[sound:r_9ad8.mp3]	1	高	tall, lofty; high, elevated	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::1 traco::10	76
-鱼	鱼字旁	yú	peixe	<img src="om_1F41F.webp">	[sound:r_9c7c.mp3]	3	鱼	fish	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::8	745
-鸟	鸟字旁	niǎo	pássaro	<img src="om_1F426.webp">	[sound:r_9e1f.mp3]	4	鸡	bird	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	733
+鱼	鱼字旁	yú	peixe	<img src="om_1F41F.webp">	[sound:r_9c7c.mp3]	3	鱼、鲜	fish	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::8	745
+鸟	鸟字旁	niǎo	pássaro	<img src="om_1F426.webp">	[sound:r_9e1f.mp3]	4	鸡、鸟	bird	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::5	733
+黄	黄字	huáng	amarelo	<img src="om_1F7E8.webp">	[sound:r_9ec4.mp3]	1	黄	yellow; surname	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::11	1125
 黑	黑字	hēi	preto	<img src="om_2B1B.webp">	[sound:r_9ed1.mp3]	2	黑	black; dark; evil, sinister	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::2 traco::12	653
+鼻	鼻字	bí	nariz	<img src="om_1F443.webp">	[sound:r_9f3b.mp3]	1	鼻	nose; first	Tradução, exemplo e imagem escritos por IA: revisar.	学中文::1 偏旁 · Componentes::部首 · Radicais	hsk::3 traco::14	1248
