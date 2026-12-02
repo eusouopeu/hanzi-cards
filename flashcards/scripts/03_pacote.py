@@ -53,8 +53,6 @@ CSS = """
   text-align: center; color: #111827; background: #FFFFFF; font-size: 20px; padding: 12px; }
 .nightMode.card, .night_mode .card { color: #F3F4F6; background: #1F2937; }
 .hanzi { font-size: 96px; line-height: 1.15; margin: 12px 0 4px; }
-.tarefa { display: inline-block; font-size: 18px; color: #FFFFFF; background: #7E22CE;
-  border-radius: 999px; padding: 2px 12px; }
 .pinyin { font-size: 30px; color: #6B7280; margin-top: 8px; }
 .nightMode .pinyin { color: #D1D5DB; }
 .traducao { font-size: 26px; margin: 6px 0 10px; }
@@ -108,7 +106,7 @@ M_CARACTERE = genanki.Model(
                                    "Ingles", "Frequencia", "Revisar"]],
     templates=[
         {"name": "义 Sentido",
-         "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">义</div>',
+         "qfmt": '<div class="hanzi">{{Hanzi}}</div>',
          "afmt": AFMT_CAR + '<div class="bloco"><b>Radical:</b> {{Radical}}'
                  '{{#Semantico}}<br><b>Componente de sentido:</b> {{Semantico}}{{/Semantico}}<br><b>Tipo:</b> {{Tipo}}'
                  '<br><b>Composição:</b> {{Decomposicao}} · {{Tracos}} traços'
@@ -116,7 +114,7 @@ M_CARACTERE = genanki.Model(
                  '<div class="bloco"><b>Palavras:</b> {{Palavras}}<div class="meta">frequência em palavras nº {{Frequencia}}</div></div>'
                  '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
         {"name": "音 Som",
-         "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">音</div>',
+         "qfmt": '<div class="hanzi">{{Hanzi}}</div>',
          "afmt": AFMT_CAR + '<div class="bloco">{{#Fonetico}}<b>Componente fonético:</b> {{Fonetico}}{{/Fonetico}}'
                  '{{^Fonetico}}<b>Componente fonético:</b> nenhum ({{Tipo}}){{/Fonetico}}'
                  '<br><b>Radical:</b> {{Radical}}</div>'
@@ -208,10 +206,15 @@ def main():
         py = car_de.get(f, {}).get("pinyin", "")
         return f"{f} {py}".strip()
 
-    def rad_txt(r):
-        nome = cr.get(r, {}).get("nome", "")
-        pt = cr.get(r, {}).get("pt", "")
-        return " ".join(x for x in [r, nome, f"({pt})" if pt else ""] if x)
+    def rad_txt(r, dec=""):
+        """Radical e caractere de origem: "扌 → 手 (shǒu)"; radical que é o próprio caractere: "口 (kǒu)".
+        阝 à esquerda vem de 阜, à direita de 邑."""
+        origens = cr.get(r, {}).get("origem", "").split("|")
+        if not origens[0]:
+            return r
+        o = origens[1] if len(origens) > 1 and not dec.startswith(f"⿰{r}") else origens[0]
+        car, py = o.split(" ", 1)
+        return f"{r} ({py})" if car == r else f"{r} → {car} ({py})"
 
     def deck_rad(r):
         return f"{D_CAR_R}::{r} {cr[r]['nome']}" if n_rad.get(r, 0) >= MINIMO_SUBBARALHO else f"{D_CAR_R}::{OUTROS}"
@@ -258,7 +261,7 @@ def main():
             tags.append(f"fono::{c['fonetico']}")
         palavras_c = "、".join(c["palavras"].split("、")[:6])
         linhas_c.append({"Hanzi": h, "Pinyin": c["pinyin"], "Traducao": cc[h]["pt"], "Imagem": imagem("caractere", h),
-                         "Audio": audio("caractere", h), "Tipo": TIPOS_PT[c["tipo"]], "Radical": rad_txt(c["radical"]),
+                         "Audio": audio("caractere", h), "Tipo": TIPOS_PT[c["tipo"]], "Radical": rad_txt(c["radical"], c["decomposicao"]),
                          "Semantico": c["semantico"] if c["semantico"] and c["semantico"] != c["radical"] else "",
                          "Fonetico": fon_txt(c["fonetico"]), "Decomposicao": " + ".join(x for x in c["decomposicao"] if x not in IDC) if c["decomposicao"] != "？" else h, "Tracos": c["tracos"],
                          "Palavras": palavras_c, "Pista": html.escape(c["pista"]), "Ingles": html.escape(c["definicao"]),

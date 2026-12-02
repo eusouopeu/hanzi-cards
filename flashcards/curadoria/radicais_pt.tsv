@@ -1,87 +1,88 @@
 # Curadoria dos radicais (部首) dos caracteres do HSK 2.0 nível 1. Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
 # nome = nome usual em chinês (lido no áudio); pt = sentido; imagem = emoji do OpenMoji ou vazio.
-radical	nome	pt	imagem
-⺼	肉月旁	carne, corpo	🥩
-一	横	um; traço horizontal	1️⃣
-丨	竖	traço vertical
-丷	倒八	oito invertido
-丿	撇	traço inclinado
-乙	乙字	segundo (ordinal antigo); curva
-亅	竖钩	gancho
-二	二字	dois	2️⃣
-亠	文字头	tampa
-人	人字头	pessoa	🧍
-亻	单人旁	pessoa	🧍
-儿	儿字底	filho, pernas	👦
-八	八字头	oito; dividir	8️⃣
-冂	同字框	fronteira
-冖	秃宝盖	cobertura
-冫	两点水	gelo, frio	🧊
-几	几字	mesinha
-凵	凶字框	recipiente
-刀	刀字	faca	🔪
-刂	立刀旁	faca	🔪
-匕	匕字	colher	🥄
-匸	区字框	caixa
-十	十字	dez	🔟
-厶	私字儿	privado
-又	又字	mão; de novo
-口	口字旁	boca, voz	👄
-囗	国字框	cercado
-土	提土旁	terra
-夕	夕字	entardecer	🌆
-大	大字	grande
-女	女字旁	mulher	👩
-子	子字旁	criança	👶
-宀	宝盖头	telhado, casa	🏠
-寸	寸字	polegada; mão
-小	小字	pequeno
-山	山字旁	montanha	⛰️
-工	工字	trabalho
-巾	巾字旁	pano
-干	干字	seco; tronco
-广	广字旁	abrigo, construção
-廾	弄字底	duas mãos
-彡	三撇	pelos, enfeite
-彳	双人旁	caminho, andar	🚶
-心	心字底	coração	❤️
-戈	戈字	lança, arma
-扌	提手旁	mão	✋
-日	日字旁	sol, tempo	☀️
-曰	曰字	dizer
-月	月字旁	lua	🌙
-木	木字旁	árvore, madeira	🌳
-欠	欠字旁	bocejo, boca aberta	🥱
-气	气字头	ar	💨
-水	水字	água	💧
-氵	三点水	água	💧
-火	火字旁	fogo	🔥
-灬	四点底	fogo	🔥
-爫	爪字头	garra
-父	父字头	pai	👨
-犭	反犬旁	animal	🐕
-王	王字旁	jade
-生	生字	nascer, vida	🌱
-白	白字旁	branco
-目	目字旁	olho	👁️
-禾	禾木旁	grão, cereal	🌾
-立	立字旁	ficar de pé
-米	米字旁	arroz, grão	🌾
-糸	绞丝底	fio, seda	🧵
-老	老字	velho	🧓
-衣	衣字	roupa	👕
-西	西字	oeste
-见	见字	ver	👀
-讠	言字旁	fala	💬
-走	走字旁	andar	🚶
-车	车字旁	veículo	🚗
-辶	走之底	caminhar, movimento	🚶
-里	里字	aldeia; dentro
-钅	金字旁	metal	🪙
-阝	双耳旁	colina (esquerda); cidade (direita)
-雨	雨字头	chuva	🌧️
-面	面字	rosto
-飞	飞字	voar	🕊️
-饣	食字旁	comida	🍚
-高	高字	alto
-艹	草字头	planta, erva	🌿
+# origem = caractere de que o radical deriva, com pinyin (a forma variante aponta para o caractere pleno; 阝 tem duas origens: à esquerda 阜, à direita 邑).
+radical	nome	pt	imagem	origem
+⺼	肉月旁	carne, corpo	🥩	肉 ròu
+一	横	um; traço horizontal	1️⃣	一 yī
+丨	竖	traço vertical		丨 gǔn
+丷	倒八	oito invertido		八 bā
+丿	撇	traço inclinado		丿 piě
+乙	乙字	segundo (ordinal antigo); curva		乙 yǐ
+亅	竖钩	gancho		亅 jué
+二	二字	dois	2️⃣	二 èr
+亠	文字头	tampa		亠 tóu
+人	人字头	pessoa	🧍	人 rén
+亻	单人旁	pessoa	🧍	人 rén
+儿	儿字底	filho, pernas	👦	儿 ér
+八	八字头	oito; dividir	8️⃣	八 bā
+冂	同字框	fronteira		冂 jiōng
+冖	秃宝盖	cobertura		冖 mì
+冫	两点水	gelo, frio	🧊	冰 bīng
+几	几字	mesinha		几 jī
+凵	凶字框	recipiente		凵 kǎn
+刀	刀字	faca	🔪	刀 dāo
+刂	立刀旁	faca	🔪	刀 dāo
+匕	匕字	colher	🥄	匕 bǐ
+匸	区字框	caixa		匸 xì
+十	十字	dez	🔟	十 shí
+厶	私字儿	privado		厶 sī
+又	又字	mão; de novo		又 yòu
+口	口字旁	boca, voz	👄	口 kǒu
+囗	国字框	cercado		囗 wéi
+土	提土旁	terra		土 tǔ
+夕	夕字	entardecer	🌆	夕 xī
+大	大字	grande		大 dà
+女	女字旁	mulher	👩	女 nǚ
+子	子字旁	criança	👶	子 zǐ
+宀	宝盖头	telhado, casa	🏠	宀 mián
+寸	寸字	polegada; mão		寸 cùn
+小	小字	pequeno		小 xiǎo
+山	山字旁	montanha	⛰️	山 shān
+工	工字	trabalho		工 gōng
+巾	巾字旁	pano		巾 jīn
+干	干字	seco; tronco		干 gān
+广	广字旁	abrigo, construção		广 guǎng
+廾	弄字底	duas mãos		廾 gǒng
+彡	三撇	pelos, enfeite		彡 shān
+彳	双人旁	caminho, andar	🚶	彳 chì
+心	心字底	coração	❤️	心 xīn
+戈	戈字	lança, arma		戈 gē
+扌	提手旁	mão	✋	手 shǒu
+日	日字旁	sol, tempo	☀️	日 rì
+曰	曰字	dizer		曰 yuē
+月	月字旁	lua	🌙	月 yuè
+木	木字旁	árvore, madeira	🌳	木 mù
+欠	欠字旁	bocejo, boca aberta	🥱	欠 qiàn
+气	气字头	ar	💨	气 qì
+水	水字	água	💧	水 shuǐ
+氵	三点水	água	💧	水 shuǐ
+火	火字旁	fogo	🔥	火 huǒ
+灬	四点底	fogo	🔥	火 huǒ
+爫	爪字头	garra		爪 zhǎo
+父	父字头	pai	👨	父 fù
+犭	反犬旁	animal	🐕	犬 quǎn
+王	王字旁	jade		玉 yù
+生	生字	nascer, vida	🌱	生 shēng
+白	白字旁	branco		白 bái
+目	目字旁	olho	👁️	目 mù
+禾	禾木旁	grão, cereal	🌾	禾 hé
+立	立字旁	ficar de pé		立 lì
+米	米字旁	arroz, grão	🌾	米 mǐ
+糸	绞丝底	fio, seda	🧵	糸 mì
+老	老字	velho	🧓	老 lǎo
+衣	衣字	roupa	👕	衣 yī
+西	西字	oeste		西 xī
+见	见字	ver	👀	见 jiàn
+讠	言字旁	fala	💬	言 yán
+走	走字旁	andar	🚶	走 zǒu
+车	车字旁	veículo	🚗	车 chē
+辶	走之底	caminhar, movimento	🚶	辵 chuò
+里	里字	aldeia; dentro		里 lǐ
+钅	金字旁	metal	🪙	金 jīn
+阝	双耳旁	colina (esquerda); cidade (direita)		阜 fù|邑 yì
+雨	雨字头	chuva	🌧️	雨 yǔ
+面	面字	rosto		面 miàn
+飞	飞字	voar	🕊️	飞 fēi
+饣	食字旁	comida	🍚	食 shí
+高	高字	alto		高 gāo
+艹	草字头	planta, erva	🌿	艸 cǎo
