@@ -14,3 +14,25 @@ ENTRADA  flashcards/apkg/学中文_HSK5.apkg  sha256=488decdbddb5b2eca8ac45f3e99
 ENTRADA  flashcards/apkg/学中文_HSK6.apkg  sha256=842b89e57fd74c77360e722e88d0655f002c1b91296f15c0bf520df72b68d5b3
 Mídia: 8900 arquivos em 学中文_midia_hsk1-6.zip
 SAÍDA    flashcards/apkg/学中文_midia_hsk1-6.zip  sha256=e8e9502a40ae661b4db050ac41845a2b035f4fb504595b5e1f0fc904e145795f
+Release baralhos-hsk1-6 atualizado (arquivos substituídos)
+URL: https://github.com/eusouopeu/hanzi-cards/releases/tag/baralhos-hsk1-6
+  creditos.md  10128 bytes
+  xuezhongwen-hsk1-6.apkg  105184411 bytes
+  xuezhongwen-hsk1.apkg  6569584 bytes
+  xuezhongwen-hsk2.apkg  6166742 bytes
+  xuezhongwen-hsk3.apkg  9559759 bytes
+  xuezhongwen-hsk4.apkg  16142156 bytes
+  xuezhongwen-hsk5.apkg  27343378 bytes
+  xuezhongwen-hsk6.apkg  44648869 bytes
+  xuezhongwen-midia-hsk1-6.zip  94513270 bytes
+PUBLICADO xuezhongwen-hsk1-6.apkg  sha256=68ddf1450d70bfda8ae3b4c736f4a30735dfb0d05606696736a6c29d398758b1
+PUBLICADO xuezhongwen-hsk1.apkg  sha256=daa5a25a37d0564e48d24b64578e49f5b3e03c060dcd030845837e6dcc3ae0bc
+PUBLICADO xuezhongwen-hsk2.apkg  sha256=d61ab2e69cc77a4699e944c775980e5476dc3e21c28dc5102044aa336ef5d586
+PUBLICADO xuezhongwen-hsk3.apkg  sha256=e087e2a597f3e7ead53d6c3a0cd063f0f17d99544f0998fa4e1f159a1b5def93
+PUBLICADO xuezhongwen-hsk4.apkg  sha256=b1c90f23ee6f64abf29781e65999271daefba2e40c3c8740e0ff58a9bcc6bbc6
+PUBLICADO xuezhongwen-hsk5.apkg  sha256=488decdbddb5b2eca8ac45f3e9932a0942c9d196d8b7082c601498b588795de4
+PUBLICADO xuezhongwen-hsk6.apkg  sha256=842b89e57fd74c77360e722e88d0655f002c1b91296f15c0bf520df72b68d5b3
+PUBLICADO xuezhongwen-midia-hsk1-6.zip  sha256=e8e9502a40ae661b4db050ac41845a2b035f4fb504595b5e1f0fc904e145795f
+PUBLICADO creditos.md  sha256=ff7048646484b35e48a3851cc37c6d21f93fea132dd642d0552e30794ac26b65
+
+Fim: 2026-12-02 19:24:16
