@@ -20,12 +20,12 @@ let nota = '';
 
 if (s === 'tipos-de-caracteres') {
   titulo = 'Tipos de hanzi, acumulado até cada nível';
-  legenda = [{ cls: 'c1', nome: '象形 pictograma' }, { cls: 'c2', nome: '指事/会意 indicativo ou ideograma composto' }, { cls: 'c3', nome: '形声 fono-semântico' }];
+  legenda = [{ cls: 'c1', nome: 'Pictogramas (象形)' }, { cls: 'c2', nome: 'Ideogramas (指事/会意)' }, { cls: 'c3', nome: 'Fono-semânticos (形声)' }];
   barras = aba(analise, 'Resumo').linhas.slice(2, 9).map((l) => ({
     rotulo: t(l[0]), extra: `${num(n(l[3]))} classificados`, base: `de ${num(n(l[3]))} classificados`,
     segs: [4, 5, 6].map((j, k) => ({ v: n(l[j]), cls: legenda[k].cls, nome: legenda[k].nome.split(' ')[0] })),
   }));
-  nota = 'Quanto mais avança a lista, maior a parte de 形声字: caracteres com um componente de sentido e outro de som.';
+  nota = 'Quanto mais avança a lista, maior a parte de fono-semânticos (形声字): caracteres com um componente de sentido e outro de som.';
 }
 
 if (s === 'silabas-e-familias') {

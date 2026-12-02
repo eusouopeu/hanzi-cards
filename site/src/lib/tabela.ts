@@ -109,10 +109,19 @@ export const ehTotal = (l: Celula[]) => typeof l[0] === 'string' && /^(Total|HSK
 /** Quantas colunas o cartão do celular mostra antes de "mais": a chave e as três seguintes. */
 export const VISIVEIS_NO_CARTAO = 4;
 
+/** Títulos longos que quebram em duas linhas quando a tabela não cabe: "Picto / gramas", "Fono- / semânticos". */
+const QUEBRAS: Record<string, string> = {
+  Pictogramas: '<span class="rot">Picto<wbr>gramas</span>',
+  Ideogramas: '<span class="rot">Ideo<wbr>gramas</span>',
+  'Fono-semânticos': '<span class="rot">Fono-<wbr>semânticos</span>',
+};
+
 export function cabecalhoHtml(cols: Coluna[]): string {
   return cols.map((c, j) => {
     const n = c.tipo === 'pct' ? ' class="n c"' : c.tipo === 'hz' ? ' class="c"' : c.tipo === 'num' ? ' class="n"' : '';
-    return `<th scope="col"${n} aria-sort="none"><button type="button" class="ordenar" data-col="${j}">${esc(c.rotulo)}<span class="seta" aria-hidden="true"></span></button></th>`;
+    const q = QUEBRAS[c.rotulo];
+    const cls = q ? (n ? n.replace('class="', 'class="quebra ') : ' class="quebra"') : n;
+    return `<th scope="col"${cls} aria-sort="none"><button type="button" class="ordenar" data-col="${j}">${q ?? esc(c.rotulo)}<span class="seta" aria-hidden="true"></span></button></th>`;
   }).join('');
 }
 

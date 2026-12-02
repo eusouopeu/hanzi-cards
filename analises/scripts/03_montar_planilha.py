@@ -315,7 +315,7 @@ def main():
 
     # 1. tipos de hanzi, acumulado
     titulo("1 Tipos de hanzi (acumulado até o nível)")
-    cabecalho(wr, r, ["Nível", "Caracteres", "Sem etimologia", "Classificados", "象形 %", "指事/会意 %", "形声 %"])
+    cabecalho(wr, r, ["Nível", "Caracteres", "Sem etimologia", "Classificados", "Pictogramas", "Ideogramas", "Fono-semânticos"])
     r += 1
     for n in list(range(1, 7)) + ["3500"]:
         if n == "3500":
@@ -339,7 +339,7 @@ def main():
         r += 1
     r += 1
     titulo("1b Tipos de hanzi (só os caracteres novos de cada nível)")
-    cabecalho(wr, r, ["Nível", "Caracteres novos", "Sem etimologia", "Classificados", "象形 %", "指事/会意 %", "形声 %"])
+    cabecalho(wr, r, ["Nível", "Caracteres novos", "Sem etimologia", "Classificados", "Pictogramas", "Ideogramas", "Fono-semânticos"])
     r += 1
     for n in range(1, 7):
         escrever(wr, r, 1, f"HSK {n}")

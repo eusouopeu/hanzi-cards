@@ -23,7 +23,7 @@ const GRUPOS: { nome: string; itens: [string, string][] }[] = [
   {
     nome: 'Caracteres',
     itens: [
-      ['tipos-de-caracteres', '象形, 指事/会意 e 形声 em cada nível, com totais de palavras e caracteres.'],
+      ['tipos-de-caracteres', 'Pictogramas, ideogramas e fono-semânticos em cada nível, com totais de palavras e caracteres.'],
       ['conexoes', 'Os caracteres com mais conexões no vocabulário do HSK 1-6.'],
     ],
   },
@@ -86,7 +86,7 @@ export function conclusao(a: Analise): string | null {
         const novos = l.filter((x) => /^HSK \d$/.test(t(x[0])));
         const h1 = novos[0];
         const h6 = novos[novos.length - 1];
-        return `Entre os caracteres novos, os 形声 passam de ${pct(n(h1[6]))} no HSK 1 para ${pct(n(h6[6]))} no HSK 6.`;
+        return `Entre os caracteres novos, os fono-semânticos passam de ${pct(n(h1[6]))} no HSK 1 para ${pct(n(h6[6]))} no HSK 6.`;
       }
       case 'radicais-por-nivel': {
         const l = aba(a, 'Resumo').linhas.find((x) => /^HSK 1[-–]6$/.test(t(x[0])));
