@@ -91,7 +91,7 @@ export function celula(c: Celula, col: Coluna, fmt?: string | null): { attrs: st
     }
     case 'hz':
       return {
-        attrs: `${rot}${ord}`,
+        attrs: `${rot}${ord} class="c"`,
         html: `<span class="hz" lang="zh-Hans"${col.radical ? ' data-pref="r"' : ''}>${esc(String(c))}</span>`,
       };
     case 'longo': {
@@ -111,7 +111,7 @@ export const VISIVEIS_NO_CARTAO = 4;
 
 export function cabecalhoHtml(cols: Coluna[]): string {
   return cols.map((c, j) => {
-    const n = ['pct', 'num'].includes(c.tipo) ? ' class="n"' : '';
+    const n = c.tipo === 'pct' ? ' class="n c"' : c.tipo === 'hz' ? ' class="c"' : c.tipo === 'num' ? ' class="n"' : '';
     return `<th scope="col"${n} aria-sort="none"><button type="button" class="ordenar" data-col="${j}">${esc(c.rotulo)}<span class="seta" aria-hidden="true"></span></button></th>`;
   }).join('');
 }

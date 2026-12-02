@@ -42,28 +42,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="acoes notas" id="acoes-verso" hidden>
       <button type="button" data-nota="1"><span class="int" data-int="1"></span>De novo</button>
       <button type="button" data-nota="2"><span class="int" data-int="2"></span>Difícil</button>
-      <button type="button" data-nota="3" class="primario"><span class="int" data-int="3"></span>Bom</button>
+      <button type="button" data-nota="3"><span class="int" data-int="3"></span>Bom</button>
       <button type="button" data-nota="4"><span class="int" data-int="4"></span>Fácil</button>
     </div>
     <p class="atalhos sub">Espaço mostra a resposta e marca Bom · 1 a 4 escolhem</p>
   </section>
 
-  <dialog class="folha" id="folha" aria-labelledby="folha-hanzi">
-    <div class="folha-corpo">
-      <div class="folha-topo">
-        <span class="folha-hanzi" id="folha-hanzi"></span>
-        <div>
-          <p class="folha-pinyin" id="folha-pinyin"></p>
-          <p class="folha-trad" id="folha-trad"></p>
-        </div>
-      </div>
-      <p class="folha-meta sub" id="folha-meta"></p>
-      <div class="folha-acoes">
-        <button type="button" class="botao" id="folha-fechar">Voltar ao estudo</button>
-        <a class="botao primario" id="folha-abrir" href="#">Abrir no Folhear</a>
-      </div>
-    </div>
-  </dialog>
 
   <section class="fim" id="fim" hidden>
     <p class="zh-grande">完成了！</p>
@@ -90,7 +74,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   import { frente, verso } from '../../../lib/cartao';
   import { carregar, salvar, montarFila, proximo, previsao, responder, preparar, type Nota, type Fila } from '../../../lib/srs';
   import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
-  import { carregarLigacoes, ligar, destinoDoLink, hrefNota } from '../../../lib/ligar';
+  import { carregarLigacoes, ligar } from '../../../lib/ligar';
   import { itemDaNota, alternarGlossario, noGlossario, aoMudarGlossario } from '../../../lib/glossario';
 
   const mesa = document.getElementById('mesa')!;
@@ -183,26 +167,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   });
   aoMudarGlossario(pintarSalvar);
 
-  // Cartão ligado: abre numa folha por cima, sem perder a sessão.
-  const folha = document.getElementById('folha') as HTMLDialogElement;
-  const NOMES: Record<string, string> = { componentes: 'Componentes', caracteres: 'Caracteres', palavras: 'Palavras', gramatica: 'Gramática' };
-  function abrirFolha(a: HTMLAnchorElement) {
-    const d = destinoDoLink(a);
-    document.getElementById('folha-hanzi')!.textContent = d.texto;
-    document.getElementById('folha-pinyin')!.textContent = d.pinyin;
-    document.getElementById('folha-trad')!.textContent = d.traducao;
-    document.getElementById('folha-meta')!.textContent = [NOMES[d.slug] ?? d.slug, d.nivel ? `HSK ${d.nivel}` : ''].filter(Boolean).join(' · ');
-    (document.getElementById('folha-abrir') as HTMLAnchorElement).href = hrefNota(d.slug, d.nota);
-    folha.showModal();
-  }
-  document.getElementById('folha-fechar')!.addEventListener('click', () => folha.close());
-  folha.addEventListener('click', (e) => { if (e.target === folha) folha.close(); });
-
   cartaoEl.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.som');
-    if (b) { e.stopPropagation(); tocar(b.dataset.src!); return; }
-    const lig = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.lig');
-    if (lig) { e.preventDefault(); e.stopPropagation(); abrirFolha(lig); }
+    if (b) { e.stopPropagation(); tocar(b.dataset.src!); }
   });
   document.getElementById('caixa')!.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('details, a, button')) return;
@@ -213,10 +180,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-nota]');
     if (b) avaliar(Number(b.dataset.nota) as Nota);
   });
+  // Atalho de teclado mostra a cor do botão por um instante, como no toque.
+  let apertando = false;
+  function apertar(n: Nota) {
+    if (apertando) return;
+    apertando = true;
+    const b = versoBtns.querySelector<HTMLElement>(`[data-nota="${n}"]`);
+    b?.classList.add('apertado');
+    setTimeout(() => { b?.classList.remove('apertado'); apertando = false; avaliar(n); }, 140);
+  }
   document.addEventListener('keydown', (e) => {
-    if ((e.target as HTMLElement).matches('input, select, textarea, button') || folha.open) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virado ? avaliar(3) : mostrar(); }
-    else if (virado && ['1', '2', '3', '4'].includes(e.key)) avaliar(Number(e.key) as Nota);
+    if ((e.target as HTMLElement).matches('input, select, textarea, button') || document.querySelector('dialog[open]')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virado ? apertar(3) : mostrar(); }
+    else if (virado && ['1', '2', '3', '4'].includes(e.key)) apertar(Number(e.key) as Nota);
   });
 
   function lerAjustes() {
@@ -266,11 +242,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .acoes { display: flex; gap: 8px; margin-top: 16px; width: 100%; max-width: 640px; justify-content: center; }
   .acoes[hidden] { display: none; }
   .acoes { position: sticky; bottom: 0; padding: 12px 0; background: var(--bg); }
+  /* No celular a barra de navegação flutua embaixo: os botões ficam logo acima dela. */
+  @media (max-width: 720px) { .acoes { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 74px); } }
   .acoes button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
     color: var(--text); cursor: pointer; min-height: 44px; display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 150px; }
   .acoes button:hover { border-color: var(--accent); }
   .acoes .primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   #acoes-frente button { max-width: 260px; }
+  /* Cores do Anki: De novo vermelho, Difícil cinza, Bom verde; Fácil na cor do site. Neutros até o toque. */
+  .notas [data-nota='1'] { --cor: #DC2626; }
+  .notas [data-nota='2'] { --cor: #6B7280; }
+  .notas [data-nota='3'] { --cor: #16A34A; }
+  .notas [data-nota='4'] { --cor: var(--accent); }
+  :root[data-tema='escuro'] .notas [data-nota='1'] { --cor: #F87171; }
+  :root[data-tema='escuro'] .notas [data-nota='2'] { --cor: #9CA3AF; }
+  :root[data-tema='escuro'] .notas [data-nota='3'] { --cor: #4ADE80; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema='claro']) .notas [data-nota='1'] { --cor: #F87171; }
+    :root:not([data-tema='claro']) .notas [data-nota='2'] { --cor: #9CA3AF; }
+    :root:not([data-tema='claro']) .notas [data-nota='3'] { --cor: #4ADE80; }
+  }
+  .notas button:hover, .notas button:focus-visible { border-color: var(--cor); color: var(--cor); }
+  .notas button:active, .notas button.apertado { background: var(--cor); border-color: var(--cor); color: var(--on-accent); }
   .int { font-size: 0.75rem; opacity: 0.8; min-height: 1em; }
   .fim { text-align: center; padding: 48px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-top: 24px; }
   .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }

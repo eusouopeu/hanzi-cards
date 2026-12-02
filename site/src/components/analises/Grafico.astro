@@ -2,6 +2,7 @@
 // Visual principal de cada análise, montado no build a partir das abas exportadas.
 // Toda marca tem data-dica (mostrada pelo script da página) e aria-label; as abas completas vêm logo abaixo, em tabela.
 import { aba, num, pct, type Analise, type Celula } from '../../lib/analises';
+import { legenda as legendaHz } from '../../lib/dicionario';
 
 interface Props { analise: Analise }
 const { analise } = Astro.props;
@@ -163,15 +164,16 @@ const temGrafico = barras.length || paineis.length || matriz.length || grades.le
         return (
           <div class="grade" data-grade={t(g[0])} hidden={gi > 0}>
             <span />
-            {sem.map((x) => <span class="cab zh">{x}</span>)}
+            {sem.map((x) => <button type="button" class="cab zh" data-ficha={x} data-tipo="r" data-dica={`${x} (sentido) · ${legendaHz(x)}`} aria-label={`${x}, sentido: ${legendaHz(x)}`}>{x}</button>)}
             {fon.map((f, i) => (
               <>
-                <span class="cab zh">{f}</span>
+                <button type="button" class="cab zh" data-ficha={f} data-dica={`${f} (som) · ${legendaHz(f)}`} aria-label={`${f}, som: ${legendaHz(f)}`}>{f}</button>
                 {sem.map((m, j) => {
                   const ch = t(g[3 + i * 4 + j]);
+                  if (!ch || ch === '—') return <span class="casa vaga" aria-label={`${f} + ${m}: não existe`} />;
                   const nv = nivelDe.get(ch) ?? 0;
-                  const d = `${ch} = ${f} (som) + ${m} (sentido) · ${nv ? `HSK ${nv}` : 'fora do HSK'}`;
-                  return <span class={`casa zh${nv ? ' hsk' : ''}`} data-dica={d} aria-label={d} tabindex="0">{ch}{nv ? <small>{nv}</small> : null}</span>;
+                  const d = legendaHz(ch);
+                  return <button type="button" class={`casa zh${nv ? ' hsk' : ''}`} data-ficha={ch} data-tipo="c" data-dica={d} aria-label={`${ch}: ${d}`}>{ch}{nv ? <small>{nv}</small> : null}</button>;
                 })}
               </>
             ))}
@@ -271,9 +273,13 @@ const temGrafico = barras.length || paineis.length || matriz.length || grades.le
   .escolha select { flex: 1; min-width: 0; font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); max-width: 100%; }
   .grade { display: grid; grid-template-columns: 40px repeat(4, minmax(48px, 72px)); gap: 4px; justify-content: center; }
   .grade[hidden] { display: none; }
-  .cab { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.125rem; }
+  .cab { display: flex; font-weight: 700; align-items: center; justify-content: center; color: var(--accent); font-size: 1.125rem; }
   .casa { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; border-radius: 8px; border: 1px solid var(--line); color: var(--text-sub); font-weight: 400; }
   .casa.hsk { background: var(--accent-soft); color: var(--text); font-weight: 700; border-color: var(--accent); }
+  .grade button { font: inherit; background: none; padding: 0; cursor: pointer; }
+  .grade .cab { border: 0; border-radius: 6px; }
+  .grade .cab:hover, .casa:hover { background: var(--accent-soft); }
+  .casa.vaga { border: 0; }
   .casa small { position: absolute; right: 4px; bottom: 2px; font-size: 0.625rem; color: var(--accent); }
 
   .halteres { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 4px 12px; align-items: center; }

@@ -205,13 +205,7 @@ for (const s of b.subbaralhos) {
 
   cartaoEl.addEventListener('click', (e) => {
     const som = (e.target as HTMLElement).closest<HTMLButtonElement>('.som');
-    if (som) { e.stopPropagation(); tocar(som.dataset.src!); return; }
-    const lig = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.lig');
-    if (lig && lig.dataset.slug === baralho.slug) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (irPara(lig.dataset.nota!)) history.pushState(null, '', lig.href);
-    }
+    if (som) { e.stopPropagation(); tocar(som.dataset.src!); }
   });
   caixa.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('details, a, button')) return;

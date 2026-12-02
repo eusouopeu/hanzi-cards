@@ -1,0 +1,229 @@
+---
+// Ficha do hanzi: popover que abre ao clicar num caractere, palavra ou componente em qualquer página
+// (links dos cartões, hanzi das tabelas, casas e cabeçalhos das grades fonéticas). Mostra pinyin, sentido,
+// tipo, nível, áudio e onde ele aparece; daí o estudante abre o cartão no Folhear ou salva no glossário.
+// Embaixo no celular, centralizada no computador.
+import Icone from './Icone.astro';
+---
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-hz">
+  <div class="ficha-corpo">
+    <span class="ficha-alca" aria-hidden="true"></span>
+    <div class="ficha-topo">
+      <span class="ficha-hz" id="ficha-hz" lang="zh-Hans"></span>
+      <div class="ficha-texto">
+        <p class="ficha-py" id="ficha-py"></p>
+        <p class="ficha-tr" id="ficha-tr"></p>
+        <p class="ficha-meta sub" id="ficha-meta"></p>
+      </div>
+      <button type="button" class="ficha-som" id="ficha-som" aria-label="Ouvir" title="Ouvir"><Icone nome="som" /></button>
+    </div>
+    <div class="ficha-aparece" id="ficha-aparece">
+      <p class="ficha-rotulo" id="ficha-rotulo">Aparece em:</p>
+      <ul class="ficha-lista" id="ficha-lista"></ul>
+    </div>
+    <div class="ficha-acoes">
+      <button type="button" class="botao" id="ficha-voltar">Voltar</button>
+      <button type="button" class="botao ficha-salvar" id="ficha-salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário"><Icone nome="bookmark" /></button>
+      <a class="botao primario" id="ficha-abrir" href="#">Abrir no Folhear</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import type { Alvo, Ligacoes } from '../pages/dados/ligacoes.json';
+  import { carregarLigacoes, hrefNota } from '../lib/ligar';
+  import { alternarGlossario, aoMudarGlossario, noGlossario } from '../lib/glossario';
+  import { MIDIA } from '../lib/cartao';
+
+  const NOMES: Record<string, string> = { palavras: 'Palavras', caracteres: 'Caracteres', componentes: 'Componentes' };
+  const BARALHO: Record<string, string> = { palavras: '词汇 · Palavras', caracteres: '汉字 · Caracteres', componentes: '偏旁 · Componentes' };
+  const MAX = 3;
+  const $ = (id: string) => document.getElementById(id)!;
+  const dlg = $('ficha') as HTMLDialogElement;
+  const lista = $('ficha-lista');
+  const salvar = $('ficha-salvar') as HTMLButtonElement;
+  const abrir = $('ficha-abrir') as HTMLAnchorElement;
+  const somBtn = $('ficha-som') as HTMLButtonElement;
+
+  interface Vista { hz: string; tipo?: string }
+  let pilha: Vista[] = [];
+  let alvo: Alvo | null = null;
+  let mapa: Ligacoes = {};
+  const audio = new Audio();
+
+  // Índices reversos, montados na primeira abertura: palavras de cada caractere, caracteres de cada componente.
+  let palavrasDe: Map<string, string[]> | null = null;
+  let caracteresDe: Map<string, string[]> | null = null;
+  function indexar() {
+    if (palavrasDe) return;
+    palavrasDe = new Map();
+    caracteresDe = new Map();
+    const ordem = (k: string, t: 'p' | 'c') => (mapa[k][t]![4] ?? 9) * 1000 + [...k].length;
+    for (const [k, v] of Object.entries(mapa)) {
+      if (v.p && [...k].length > 1) for (const ch of new Set(k)) (palavrasDe.get(ch) ?? palavrasDe.set(ch, []).get(ch)!).push(k);
+      if (v.c) for (const p of v.c[7]) if (p !== k) (caracteresDe.get(p) ?? caracteresDe.set(p, []).get(p)!).push(k);
+    }
+    for (const l of palavrasDe.values()) l.sort((a, b) => ordem(a, 'p') - ordem(b, 'p'));
+    for (const l of caracteresDe.values()) l.sort((a, b) => ordem(a, 'c') - ordem(b, 'c'));
+  }
+
+  /** Cartão a mostrar: o tipo pedido pelo link, senão caractere, palavra, componente. */
+  function escolher(hz: string, tipo?: string): Alvo | null {
+    const op = mapa[hz];
+    if (!op) return null;
+    const t = tipo as 'p' | 'c' | 'r' | undefined;
+    return (t && op[t]) || op.c || op.p || op.r || null;
+  }
+
+  function item(hz: string, tipo: 'p' | 'c' | 'r' | undefined) {
+    const op = mapa[hz];
+    const a = (tipo && op?.[tipo]) || op?.c || op?.p || op?.r;
+    const tr = a ? a[3].split(/[;,]/)[0] : op?.x?.[1].split(/[;,]/)[0] ?? '';
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.ficha = hz;
+    if (tipo) b.dataset.tipo = tipo;
+    const z = document.createElement('span');
+    z.lang = 'zh-Hans';
+    z.textContent = hz;
+    b.append(z);
+    li.append(b, ` ${tr}`);
+    return li;
+  }
+
+  function pintarSalvar() {
+    const salvo = !!alvo && noGlossario(alvo[1]);
+    salvar.setAttribute('aria-pressed', String(salvo));
+    salvar.title = salvar.ariaLabel = salvo ? 'Tirar do glossário' : 'Salvar no glossário';
+  }
+
+  function mostrar(v: Vista) {
+    const { hz } = v;
+    alvo = escolher(hz, v.tipo);
+    const x = mapa[hz]?.x;
+    $('ficha-hz').textContent = hz;
+    $('ficha-py').textContent = alvo?.[2] ?? x?.[0] ?? '';
+    $('ficha-tr').textContent = alvo?.[3] ?? x?.[1] ?? 'Sem tradução no site';
+    $('ficha-meta').textContent = alvo
+      ? [NOMES[alvo[0]], alvo[0] === 'componentes' ? '' : alvo[5], alvo[4] ? `HSK ${alvo[4]}` : 'Fora do HSK'].filter(Boolean).join(' • ')
+      : 'Fora do HSK • sem cartão';
+    // Onde aparece: palavras do caractere, caracteres do componente, caracteres da palavra.
+    indexar();
+    let rotulo = 'Aparece em:';
+    let itens: [string, 'p' | 'c' | 'r' | undefined][] = [];
+    if (alvo?.[0] === 'palavras') {
+      rotulo = 'Formada por:';
+      itens = [...new Set(hz)].filter((ch) => mapa[ch]).map((ch) => [ch, 'c']);
+    } else if (alvo?.[0] === 'componentes' || !alvo) {
+      itens = (caracteresDe!.get(hz) ?? []).slice(0, MAX).map((k) => [k, 'c']);
+      if (!itens.length) itens = (palavrasDe!.get(hz) ?? []).slice(0, MAX).map((k) => [k, 'p']);
+    } else {
+      itens = (palavrasDe!.get(hz) ?? []).slice(0, MAX).map((k) => [k, 'p']);
+      if (!itens.length) itens = (caracteresDe!.get(hz) ?? []).slice(0, MAX).map((k) => [k, 'c']);
+    }
+    $('ficha-rotulo').textContent = rotulo;
+    lista.replaceChildren(...itens.map(([k, t]) => item(k, t)));
+    $('ficha-aparece').hidden = !itens.length;
+    salvar.hidden = abrir.hidden = !alvo;
+    if (alvo) abrir.href = hrefNota(alvo[0], alvo[1]);
+    $('ficha-voltar').textContent = pilha.length > 1 ? 'Voltar' : 'Fechar';
+    pintarSalvar();
+  }
+
+  function falar(hz: string) {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(hz);
+    u.lang = 'zh-CN';
+    u.rate = 0.8;
+    speechSynthesis.speak(u);
+  }
+  function tocar() {
+    const hz = pilha.at(-1)?.hz ?? '';
+    if (!alvo?.[6]) return falar(hz);
+    audio.src = `${MIDIA}/${alvo[6]}`;
+    audio.play().catch(() => falar(hz));
+  }
+  audio.addEventListener('error', () => falar(pilha.at(-1)?.hz ?? ''));
+
+  async function abrirFicha(hz: string, tipo?: string) {
+    mapa = await carregarLigacoes();
+    if (!mapa[hz]) return false;
+    pilha = [{ hz, tipo }];
+    mostrar(pilha[0]);
+    if (!dlg.open) dlg.showModal();
+    return true;
+  }
+
+  somBtn.addEventListener('click', tocar);
+  $('ficha-voltar').addEventListener('click', () => {
+    pilha.pop();
+    if (pilha.length) mostrar(pilha.at(-1)!); else dlg.close();
+  });
+  salvar.addEventListener('click', () => {
+    if (!alvo) return;
+    alternarGlossario({ slug: alvo[0], baralho: BARALHO[alvo[0]] ?? alvo[0], nota: alvo[1], hanzi: pilha.at(-1)!.hz, pinyin: alvo[2], traducao: alvo[3], salvo: Date.now() });
+  });
+  aoMudarGlossario(pintarSalvar);
+  lista.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ficha]');
+    if (!b) return;
+    e.stopPropagation();
+    pilha.push({ hz: b.dataset.ficha!, tipo: b.dataset.tipo });
+    mostrar(pilha.at(-1)!);
+  });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { audio.pause(); });
+  // Teclas dentro da ficha não chegam aos atalhos de Folhear, Estudar e Ouvir.
+  dlg.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
+
+  // Captura: intercepta antes dos cliques das próprias páginas (cartões, linhas de tabela).
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-ficha]');
+    if (!el || dlg.contains(el)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    abrirFicha(el.dataset.ficha!, el.dataset.tipo).then((ok) => {
+      if (!ok && el instanceof HTMLAnchorElement && el.href) location.href = el.href;
+    });
+  }, true);
+</script>
+
+<style>
+  .ficha { border: 0; padding: 0; background: transparent; max-width: 480px; width: calc(100% - 32px); color: var(--text); }
+  .ficha::backdrop { background: rgba(20, 17, 26, 0.45); }
+  .ficha-corpo { background: var(--card); border-radius: 24px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--sombra); }
+  .ficha-alca { display: none; width: 40px; height: 4px; border-radius: 999px; background: var(--line); align-self: center; margin-bottom: -6px; }
+  .ficha-topo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
+  .ficha-hz { font-size: 4rem; line-height: 1; font-weight: 400; }
+  .ficha-texto { min-width: 0; }
+  .ficha-texto p { margin: 0; }
+  .ficha-py { color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+  .ficha-tr { font-weight: 700; font-size: 1.0625rem; }
+  .ficha-meta { font-size: 0.8125rem; margin-top: 4px !important; }
+  .ficha-som {
+    align-self: start; width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; color: var(--text-sub);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .ficha-som:hover { background: var(--accent-soft); color: var(--accent); }
+  .ficha-rotulo { margin: 0 0 8px; font-size: 0.875rem; font-weight: 700; }
+  .ficha-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9375rem; }
+  .ficha-lista :global(button) {
+    font: inherit; font-size: 1.125rem; border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .ficha-lista :global(button:hover) { text-decoration-thickness: 2px; }
+  .ficha-acoes { display: grid; grid-template-columns: 1fr auto 1.4fr; gap: 10px; }
+  .ficha-acoes .botao { justify-content: center; white-space: nowrap; padding-inline: 12px; }
+  .ficha-salvar { width: 48px; padding: 0; color: var(--accent); }
+  .ficha-salvar[aria-pressed='true'] :global(.icone) { fill: currentColor; }
+  .ficha [hidden] { display: none !important; }
+  .ficha-acoes:has([hidden]) { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .ficha[open] { margin: auto 0 0; width: 100%; max-width: none; }
+    .ficha-corpo { border-radius: 24px 24px 0 0; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+    .ficha-alca { display: block; }
+  }
+</style>

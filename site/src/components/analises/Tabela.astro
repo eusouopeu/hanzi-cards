@@ -5,6 +5,7 @@
 import { aba as abaDe, ehTitulo, ehVazia, num, pct, type Aba, type Analise, type Celula } from '../../lib/analises';
 import { cabecalhoHtml, colunaNivel, lerColunas, linhaHtml, viraCartao } from '../../lib/tabela';
 import { colunasCalor } from '../../lib/catalogo';
+import { legenda as legendaHz } from '../../lib/dicionario';
 
 interface Props { aba: Aba; analise: Analise }
 const { aba, analise } = Astro.props;
@@ -98,16 +99,18 @@ const grades = ehGrade
         <p class="mini-topo"><b>Nº {g.no}</b> <span class="sub">{num(g.conta)} de {g.de} {g.rotuloConta.replace(/^No /, 'no ')}</span></p>
         <div class="mini-grade" style={`--c:${g.sem.length}`} role="table" aria-label={`Grade ${g.no}: fonéticos ${g.fon.join(' ')}, semânticos ${g.sem.join(' ')}`}>
           <span role="columnheader" />
-          {g.sem.map((s) => <span class="mcab" role="columnheader" lang="zh-Hans">{s}</span>)}
+          {g.sem.map((s) => <span role="columnheader"><button type="button" class="mcab" lang="zh-Hans" data-ficha={s} data-tipo="r" title={`${s} (sentido) · ${legendaHz(s)}`}>{s}</button></span>)}
           {g.fon.map((f, i) => (
             <>
-              <span class="mcab" role="rowheader" lang="zh-Hans">{f}</span>
+              <span role="rowheader"><button type="button" class="mcab" lang="zh-Hans" data-ficha={f} title={`${f} (som) · ${legendaHz(f)}`}>{f}</button></span>
               {g.casas[i].map((ch) => {
                 const nv = nivelDe.get(ch) ?? 0;
-                if (!ch || ch === '—') return <span class="mcasa vaga" role="cell" aria-label="casa vazia" />;
+                if (!ch || ch === '—') return <span class="mcasa vaga" role="cell" aria-label="não existe" />;
                 return (
-                  <span class:list={['mcasa', { hsk: nv > 0 }]} role="cell" title={nv ? `HSK ${nv}` : 'fora do HSK 1-6'}>
-                    <span class="hz" lang="zh-Hans">{ch}</span>{nv > 0 && <small>{nv}</small>}
+                  <span role="cell" class="mcel">
+                    <button type="button" class:list={['mcasa', { hsk: nv > 0 }]} lang="zh-Hans" data-ficha={ch} data-tipo="c" title={legendaHz(ch)}>
+                      {ch}{nv > 0 && <small>{nv}</small>}
+                    </button>
                   </span>
                 );
               })}
@@ -144,10 +147,14 @@ const grades = ehGrade
   .mini { padding: 12px; }
   .mini-topo { margin: 0 0 8px; font-size: 0.8125rem; display: flex; justify-content: space-between; gap: 8px; }
   .mini-grade { display: grid; grid-template-columns: 24px repeat(var(--c), 1fr); gap: 3px; }
+  .mini-grade button { font: inherit; background: none; padding: 0; cursor: pointer; width: 100%; }
+  .mini-grade [role=columnheader], .mini-grade [role=rowheader], .mcel { display: flex; }
+  .mcab { border: 0; border-radius: 6px; font-weight: 700; height: 100%; }
+  .mcab:hover, button.mcasa:hover { background: var(--accent-soft); }
   .mcab { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 0.9375rem; }
   .mcasa { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid var(--line); color: var(--text-sub); }
-  .mcasa .hz { font-size: 1.25rem; }
+  .mcasa { font-size: 1.25rem; }
   .mcasa.hsk { background: var(--accent-soft); border-color: var(--accent-line); color: var(--text); }
-  .mcasa.vaga { border-style: dashed; }
+  .mcasa.vaga { border: 0; }
   .mcasa small { position: absolute; right: 3px; bottom: 1px; font-size: 0.5625rem; color: var(--accent); }
 </style>

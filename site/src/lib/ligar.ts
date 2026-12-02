@@ -12,7 +12,8 @@ export function carregarLigacoes(): Promise<Ligacoes> {
   return pedido;
 }
 
-export interface Destino { slug: string; nota: string; texto: string; pinyin: string; traducao: string; nivel: number | null }
+/** Baralho → chave do tipo no índice de ligações. */
+export const TIPO: Record<string, 'p' | 'c' | 'r'> = { palavras: 'p', caracteres: 'c', componentes: 'r' };
 
 export const hrefNota = (slug: string, nota: string) => `${BASE}/praticar/${slug}/?nota=${encodeURIComponent(nota)}`;
 
@@ -53,7 +54,7 @@ export function ligar(raiz: HTMLElement, mapa: Ligacoes, notaAtual: string) {
               a.className = 'lig';
               a.href = hrefNota(alvo[0], alvo[1]);
               a.textContent = pedaco;
-              Object.assign(a.dataset, { slug: alvo[0], nota: alvo[1], pinyin: alvo[2], traducao: alvo[3], nivel: String(alvo[4] ?? '') });
+              Object.assign(a.dataset, { slug: alvo[0], nota: alvo[1], pinyin: alvo[2], traducao: alvo[3], nivel: String(alvo[4] ?? ''), ficha: pedaco, tipo: TIPO[alvo[0]] });
               frag.append(a);
               i += len;
               achou = true;
@@ -68,11 +69,6 @@ export function ligar(raiz: HTMLElement, mapa: Ligacoes, notaAtual: string) {
       no.replaceWith(frag);
     }
   }
-}
-
-export function destinoDoLink(a: HTMLAnchorElement): Destino {
-  const d = a.dataset;
-  return { slug: d.slug!, nota: d.nota!, texto: a.textContent ?? '', pinyin: d.pinyin ?? '', traducao: d.traducao ?? '', nivel: d.nivel ? Number(d.nivel) : null };
 }
 
 /**
@@ -94,6 +90,7 @@ export function ligarHanzi(raiz: ParentNode, mapa: Ligacoes) {
       a.href = hrefNota(alvo[0], alvo[1]);
       a.textContent = termo;
       a.title = [alvo[2], alvo[3]].filter(Boolean).join(' · ');
+      Object.assign(a.dataset, { ficha: termo, tipo: TIPO[alvo[0]] });
       frag.append(a);
     });
     el.replaceChildren(frag);

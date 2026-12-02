@@ -5,6 +5,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Icone from '../components/Icone.astro';
 import Busca from '../components/Busca.astro';
+import Ficha from '../components/Ficha.astro';
 
 interface Props {
   title: string;
@@ -76,6 +77,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       </button>
     </div>
     <Busca />
+    <Ficha />
     <script>
       const raiz = document.documentElement;
       const escuroSistema = matchMedia('(prefers-color-scheme: dark)');

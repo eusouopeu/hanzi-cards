@@ -112,7 +112,7 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
       <h2 id="t-radicais">Radicais que mais rendem</h2>
       <p class="sub">As dez famílias com mais caracteres no HSK 1-6 e em quantos deles o radical aponta o sentido.</p>
       <table class="tab compacta">
-        <thead><tr><th scope="col">Radical</th><th scope="col">Sentido</th><th scope="col" class="n">Caracteres</th><th scope="col" class="n">Acerta o sentido</th></tr></thead>
+        <thead><tr><th scope="col" class="c">Radical</th><th scope="col">Sentido</th><th scope="col" class="n c">Caracteres</th><th scope="col" class="n c">Acerta o sentido</th></tr></thead>
         <tbody>
           {familias.map((f) => (
             <tr>
@@ -131,12 +131,12 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
       <h2 id="t-conectados">Caracteres mais conectados</h2>
       <p class="sub">Os dez caracteres que formam mais palavras no HSK 1-6 e quantas palavras novas cada nível traz.</p>
       <table class="tab compacta">
-        <thead><tr><th scope="col">Caractere</th><th scope="col">HSK 1 a 6</th><th scope="col" class="n">Palavras</th></tr></thead>
+        <thead><tr><th scope="col" class="c">Caractere</th><th scope="col" class="c">HSK 1 a 6</th><th scope="col" class="n">Palavras</th></tr></thead>
         <tbody>
           {conectados.map((c) => (
             <tr>
               <td><span class="hz" lang="zh-Hans">{c.ch}</span></td>
-              <td>
+              <td class="c">
                 <span class="faisca" role="img" aria-label={`${c.ch}: ${c.porNivel.map((v, i) => `HSK ${i + 1} ${v}`).join(', ')}`}>
                   {c.porNivel.map((v, i) => (
                     <span class="f-barra" style={`height:${Math.max(6, (v / maxCx) * 100)}%`} data-vazio={v === 0 ? '' : undefined} data-k={i + 1}

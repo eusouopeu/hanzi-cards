@@ -98,6 +98,28 @@ const temNivel = analise.abas.some((a) => {
   import '../../scripts/dica';
   import '../../scripts/tabelas';
 
+  // Abas: o link abre a seção recolhida e a pílula da aba visível fica marcada.
+  const nav = document.querySelector<HTMLElement>('.abas-nav');
+  const links = [...(nav?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
+  nav?.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('a');
+    const alvo = a && document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const det = alvo?.closest('details');
+    if (det && !det.open) det.open = true;
+  });
+  const marcar = (id: string) => links.forEach((a) => {
+    const sim = decodeURIComponent(a.hash.slice(1)) === id;
+    if (sim) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    if (sim) nav!.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' });
+  });
+  const visiveis = new Set<string>();
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) (e.isIntersecting ? visiveis.add(e.target.id) : visiveis.delete(e.target.id));
+    const primeira = [...document.querySelectorAll<HTMLElement>('.aba')].find((s) => visiveis.has(s.id));
+    if (primeira) marcar(primeira.id);
+  }, { rootMargin: '-64px 0px -50% 0px' });
+  document.querySelectorAll<HTMLElement>('.aba').forEach((s) => obs.observe(s));
+
   // Seletor da grade fonética.
   const sel = document.getElementById('grade-sel') as HTMLSelectElement | null;
   sel?.addEventListener('change', () => {
@@ -109,10 +131,21 @@ const temNivel = analise.abas.some((a) => {
   .leia { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
   .leia summary { cursor: pointer; font-weight: 700; }
   .leia pre { white-space: pre-wrap; font-family: var(--font); font-size: 0.875rem; margin: 12px 0 0; color: var(--text-sub); }
-  .abas-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
-  .abas-nav a { font-size: 0.8125rem; text-decoration: none; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); }
+  /* Uma linha só, presa no alto ao rolar; o que não cabe rola para o lado. */
+  .abas-nav {
+    position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; margin: 32px -16px 0; padding: 10px 16px;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .abas-nav::-webkit-scrollbar { display: none; }
+  .abas-nav a {
+    flex: none; scroll-snap-align: start; white-space: nowrap; font-size: 0.8125rem; text-decoration: none; padding: 4px 12px;
+    border-radius: 999px; background: var(--accent-soft); border: 1px solid transparent;
+  }
+  .abas-nav a[aria-current='true'] { background: var(--accent); color: var(--on-accent, #fff); }
+  .abas-nav a[aria-current='true'] small { color: inherit; opacity: 0.8; }
   .abas-nav small { color: var(--text-sub); }
-  .aba { scroll-margin-top: 16px; }
+  .aba { scroll-margin-top: 64px; }
   .aba h2 small, .aba h3 small { font-weight: 400; font-size: 0.875rem; }
   .aba .tab { max-height: none; }
   .filtro-nivel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin: 24px 0 0; }
