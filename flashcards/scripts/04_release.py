@@ -1,13 +1,13 @@
 """Publica a leva atual dos baralhos como GitHub Release.
 
-Entradas: flashcards/apkg/<PACOTE> (03_pacote.py), flashcards/midia/ (02_midia.py, sem as
+Entradas: flashcards/apkg/<PACOTE> e os pacotes por nível (03_pacote.py), flashcards/midia/ (02_midia.py, sem as
 pastas _fontes e _preview) e flashcards/creditos.md.
 
 Saídas:
 - flashcards/apkg/学中文_midia_<leva>.zip: imagens e áudios da leva, para o site e para
   quem quiser a mídia solta (fora do git, como o .apkg).
-- Release `baralhos-<leva>` em github.com/eusouopeu/hanzi-cards com o .apkg,
-  o .zip de mídia e o creditos.md. Se o Release já existe, os arquivos são substituídos
+- Release `baralhos-<leva>` em github.com/eusouopeu/hanzi-cards com o .apkg completo,
+  um .apkg por nível (`xuezhongwen-hsk<N>.apkg`, que o site mostra como cards), o .zip de mídia e o creditos.md. Se o Release já existe, os arquivos são substituídos
   (mesma leva regerada); uma leva nova cria um Release novo.
 
 O site (site/scripts/03_baixar_release.py) baixa a mídia do Release mais recente no build.
@@ -30,7 +30,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from comum_fc import APKG, FC, MIDIA, NIVEIS, PACOTE, Log, sha256
+from comum_fc import APKG, FC, MIDIA, NIVEIS, PACOTE, Log, pacote_nivel, sha256
 
 REPO = "eusouopeu/hanzi-cards"
 DATA_FIXA = (2026, 1, 1, 0, 0, 0)
@@ -61,7 +61,9 @@ def main():
     tag = f"baralhos-{nome_leva}"
     apkg = APKG / PACOTE
     creditos = FC / "creditos.md"
-    for p in (apkg, creditos):
+    por_nivel = {} if len(NIVEIS) == 1 else {
+        f"xuezhongwen-hsk{nv}.apkg": APKG / pacote_nivel(nv) for nv in sorted(NIVEIS, key=int)}
+    for p in (apkg, creditos, *por_nivel.values()):
         if not p.exists():
             raise SystemExit(f"ERRO: falta {p}")
         log.entrada(p)
@@ -71,8 +73,8 @@ def main():
     log.linha(f"Mídia: {n} arquivos em {zip_midia.name}")
     log.saida(zip_midia)
 
-    locais = {f"xuezhongwen-{nome_leva}.apkg": apkg, f"xuezhongwen-midia-{nome_leva}.zip": zip_midia,
-              "creditos.md": creditos}
+    locais = {f"xuezhongwen-{nome_leva}.apkg": apkg, **por_nivel,
+              f"xuezhongwen-midia-{nome_leva}.zip": zip_midia, "creditos.md": creditos}
     pasta = Path(tempfile.mkdtemp())
     ativos = []
     for nome, origem in locais.items():
@@ -91,6 +93,8 @@ def main():
         notas = (f"Baralhos 学中文, níveis {', '.join(sorted(NIVEIS))} do HSK 2.0.\n\n"
                  f"- `xuezhongwen-{nome_leva}.apkg`: pacote do Anki com todos os baralhos da leva. Importar de novo atualiza as notas sem "
                  f"perder o histórico.\n"
+                 f"- `xuezhongwen-hsk<N>.apkg`: um pacote por nível, para quem não quer os níveis que já domina. Usa os "
+                 f"mesmos IDs do pacote completo: importar o completo depois não duplica notas.\n"
                  f"- `xuezhongwen-midia-{nome_leva}.zip`: imagens (WebP) e áudios (MP3) dos cartões.\n"
                  f"- `creditos.md`: autoria e licença de cada imagem.\n\n"
                  f"Gerado por `flashcards/scripts/04_release.py`.")

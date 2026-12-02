@@ -93,10 +93,10 @@ Cores: rampa roxa ordenada validada (#D8B4FE, #A855F7, #6B21A8) e cinza para "4 
 
 ## Downloads
 
-- Um `.apkg` por nível HSK (`xuezhongwen-hsk<N>.apkg`) além do pacote completo da leva. Exige que `03_pacote.py` e `04_release.py` passem a gerar e publicar um pacote por nível; os IDs estáveis garantem que importar o completo depois de um parcial não duplica notas. A página já mostra esses cards quando os anexos existirem.
+- Um `.apkg` por nível HSK (`xuezhongwen-hsk<N>.apkg`) além do pacote completo da leva, gerados por `03_pacote.py` e publicados por `04_release.py`. A página mostra um card por nível marcado (anexos cujo nome termina em `hsk<N>.apkg`) e o pacote completo à parte. Os IDs estáveis garantem que importar o completo depois de um parcial não duplica notas.
 - TSV de cada tipo de nota, filtrado no navegador pelos níveis marcados; `.zip` de mídia e `flashcards/creditos.md`.
 - Os links apontam para os arquivos do Release mais recente.
-- **Publicar uma leva:** depois de `03_pacote.py`, rodar `flashcards/scripts/04_release.py`. Ele cria o Release `baralhos-<leva>` (ou substitui os arquivos, se a leva já existe) com o .apkg, o zip de mídia e o `creditos.md`. Os anexos têm nome ASCII (`xuezhongwen-hsk1-2.apkg`) porque o GitHub apaga caracteres chineses do nome. O site só mostra mídia e pacote novos depois do Release e de um novo build (push ou execução manual do workflow).
+- **Publicar uma leva:** depois de `03_pacote.py`, rodar `flashcards/scripts/04_release.py`. Ele cria o Release `baralhos-<leva>` (ou substitui os arquivos, se a leva já existe) com o .apkg completo, os .apkg por nível, o zip de mídia e o `creditos.md`. Os anexos têm nome ASCII (`xuezhongwen-hsk1-6.apkg`, `xuezhongwen-hsk3.apkg`) porque o GitHub apaga caracteres chineses do nome. O site só mostra mídia e pacote novos depois do Release e de um novo build (push ou execução manual do workflow).
 - Enquanto o Release não acompanha os TSV (leva nova gerada e ainda não publicada), os cartões novos aparecem no site sem imagem e sem áudio.
 
 ## Hospedagem e limites
@@ -112,4 +112,4 @@ Cores: rampa roxa ordenada validada (#D8B4FE, #A855F7, #6B21A8) e cinza para "4 
 4. Sessão espaçada com exportar e importar progresso.
 5. Exportador de análises e as páginas, começando pela tabela consolidada e pela matriz fonética.
 6. Redesenho a partir do Figma (feito em 2 de dezembro de 2026).
-7. `.apkg` por nível em `03_pacote.py` e `04_release.py`.
+7. `.apkg` por nível em `03_pacote.py` e `04_release.py` (feito em 2 de dezembro de 2026).

@@ -1,0 +1,38 @@
+Script: flashcards/scripts/04_release.py
+SHA-256 do script: 4fd35648ecc4296a18a5b640097afe3cf49f38becfa73fc82f62264212a4e2d1
+Início: 2026-12-02 16:24:27
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  flashcards/apkg/学中文_HSK1-6.apkg  sha256=f6496d28494e42602c0dfd3d6947875faba83614f4386d6713d7573a486349fb
+ENTRADA  flashcards/creditos.md  sha256=ff7048646484b35e48a3851cc37c6d21f93fea132dd642d0552e30794ac26b65
+ENTRADA  flashcards/apkg/学中文_HSK1.apkg  sha256=2e22e9867d74117bbcdc38c7efe8802b4a3d3b89321e97970c2b3e8779248db6
+ENTRADA  flashcards/apkg/学中文_HSK2.apkg  sha256=60a73f19b5da2f21b88b5dc1e8bf5615521f4839dd0d0ecbec3004512b586ef3
+ENTRADA  flashcards/apkg/学中文_HSK3.apkg  sha256=db351ca535d4745f8d4fea59eee5ed2beb3ef846d4a59f9a440ebdc06add395d
+ENTRADA  flashcards/apkg/学中文_HSK4.apkg  sha256=77de4c7994aa43f31e6aca7c8bfbf0c47878cf63b5d25593c093c162aa63d4d2
+ENTRADA  flashcards/apkg/学中文_HSK5.apkg  sha256=2bef5317fb9483a1b2feedc814fc16b72f9f1ccd742d05536dd0bfe39fde5449
+ENTRADA  flashcards/apkg/学中文_HSK6.apkg  sha256=1bc2448631f52530170c58e6563aa08c4e26de237910ae9158188d959cc952df
+Mídia: 8900 arquivos em 学中文_midia_hsk1-6.zip
+SAÍDA    flashcards/apkg/学中文_midia_hsk1-6.zip  sha256=e8e9502a40ae661b4db050ac41845a2b035f4fb504595b5e1f0fc904e145795f
+Release baralhos-hsk1-6 atualizado (arquivos substituídos)
+URL: https://github.com/eusouopeu/hanzi-cards/releases/tag/baralhos-hsk1-6
+  creditos.md  10128 bytes
+  xuezhongwen-hsk1-6.apkg  105184411 bytes
+  xuezhongwen-hsk1.apkg  6569584 bytes
+  xuezhongwen-hsk2.apkg  6166742 bytes
+  xuezhongwen-hsk3.apkg  9559759 bytes
+  xuezhongwen-hsk4.apkg  16142156 bytes
+  xuezhongwen-hsk5.apkg  27343378 bytes
+  xuezhongwen-hsk6.apkg  44648869 bytes
+  xuezhongwen-midia-hsk1-6.zip  94513270 bytes
+PUBLICADO xuezhongwen-hsk1-6.apkg  sha256=f6496d28494e42602c0dfd3d6947875faba83614f4386d6713d7573a486349fb
+PUBLICADO xuezhongwen-hsk1.apkg  sha256=2e22e9867d74117bbcdc38c7efe8802b4a3d3b89321e97970c2b3e8779248db6
+PUBLICADO xuezhongwen-hsk2.apkg  sha256=60a73f19b5da2f21b88b5dc1e8bf5615521f4839dd0d0ecbec3004512b586ef3
+PUBLICADO xuezhongwen-hsk3.apkg  sha256=db351ca535d4745f8d4fea59eee5ed2beb3ef846d4a59f9a440ebdc06add395d
+PUBLICADO xuezhongwen-hsk4.apkg  sha256=77de4c7994aa43f31e6aca7c8bfbf0c47878cf63b5d25593c093c162aa63d4d2
+PUBLICADO xuezhongwen-hsk5.apkg  sha256=2bef5317fb9483a1b2feedc814fc16b72f9f1ccd742d05536dd0bfe39fde5449
+PUBLICADO xuezhongwen-hsk6.apkg  sha256=1bc2448631f52530170c58e6563aa08c4e26de237910ae9158188d959cc952df
+PUBLICADO xuezhongwen-midia-hsk1-6.zip  sha256=e8e9502a40ae661b4db050ac41845a2b035f4fb504595b5e1f0fc904e145795f
+PUBLICADO creditos.md  sha256=ff7048646484b35e48a3851cc37c6d21f93fea132dd642d0552e30794ac26b65
+
+Fim: 2026-12-02 16:26:56

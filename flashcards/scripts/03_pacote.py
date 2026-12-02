@@ -6,7 +6,8 @@ e flashcards/curadoria/*_pt.tsv.
 Saídas:
 - flashcards/csv/{radicais,caracteres,palavras}.tsv: uma linha por nota, com campos,
   sub-baralho(s) e etiquetas.
-- flashcards/apkg/学中文_HSK1-2.apkg (fora do git; nome em comum_fc.PACOTE).
+- flashcards/apkg/学中文_HSK1-6.apkg, pacote completo (nome em comum_fc.PACOTE), e
+  flashcards/apkg/学中文_HSK<N>.apkg, um por nível (comum_fc.pacote_nivel), fora do git.
 
 Regras (ver _specs/flashcards/README.md):
 - Sub-baralho de radical ou de fonético só quando ele tem cinco ou mais caracteres no
@@ -19,13 +20,16 @@ Regras (ver _specs/flashcards/README.md):
   caracteres por número de palavras do HSK 1-6 (desc), depois traços; palavra logo
   depois que todos os seus caracteres entraram (palavra de um nível só entra no bloco
   desse nível).
+- Pacote por nível: notas com a etiqueta hsk::N, mesmos GUIDs e IDs de baralho do completo,
+  só a mídia citada nos campos dessas notas.
 - Palavra identificada pela chave (hanzi; homógrafo leva o pinyin: "得 děi").
 """
 import html
+import re
 
 import genanki
 
-from comum_fc import (IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, escrever_tsv, ler_tsv,
+from comum_fc import (IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, pacote_nivel, escrever_tsv, ler_tsv,
                       sem_cloze)
 
 MINIMO_SUBBARALHO = 5
@@ -344,7 +348,7 @@ def main():
         acima = [x for x in sem_cloze(g["texto"]) + g["exemplo"] if x in car_de and nivel_car[x] > int(g["nivel"])]
         if acima:
             raise SystemExit(f"ERRO: gramática {g['id']} usa caractere acima do nível {g['nivel']}: {acima}")
-        respostas = "".join(m for m in __import__("re").findall(r"\{\{c\d+::(.*?)(?:::[^}]*)?\}\}", g["texto"]))
+        respostas = "".join(m for m in re.findall(r"\{\{c\d+::(.*?)(?:::[^}]*)?\}\}", g["texto"]))
         tags = [f"hsk::{g['nivel']}", f"funcao::{g['funcao']}"] + [f"hanzi::{x}" for x in dict.fromkeys(respostas) if x in car_de]
         linhas_g.append({"Texto": g["texto"], "Pinyin": g["pinyin"], "Traducao": g["pt"],
                          "Audio": audio("gramatica", g["id"]), "Estrutura": g["estrutura"],
@@ -367,55 +371,65 @@ def main():
                      + ("Caracteres: cartão 义 vai para 'deck', cartão 音 para 'deck_fonetico'.\n" if extra == ["deck_fonetico"] else ""))
         log.saida(cam)
 
-    # ---------- Pacote ----------
-    decks = {}
+    # ---------- Pacotes ----------
+    # Um pacote completo (PACOTE) e um por nível (pacote_nivel), todos com os mesmos GUIDs de
+    # nota e IDs de baralho: importar o completo depois de um parcial atualiza as notas em vez
+    # de duplicá-las. Cada pacote leva só a mídia citada pelos campos das suas notas.
+    tipos = [("radical", M_RADICAL, linhas_r, "Radical"), ("caractere", M_CARACTERE, linhas_c, "Hanzi"),
+             ("palavra", M_PALAVRA, linhas_p, "Chave"), ("gramatica", M_GRAMATICA, linhas_g, "Id")]
+    re_midia = re.compile(r'\[sound:([^\]]+)\]|<img src="([^"]+)"')
 
-    # id de baralho estável entre execuções, derivado do nome
-    def deck_estavel(nome):
-        if nome not in decks:
-            g = genanki.guid_for("deck", nome)
-            decks[nome] = genanki.Deck(int.from_bytes(g.encode()[:6], "big") % (1 << 40) + 1_000_000_000, nome)
-        return decks[nome]
+    def nivel_da_linha(l):
+        return next(t.split("::")[1] for t in l["tags"].split() if t.startswith("hsk::"))
 
-    arquivos = set()
-    for l in linhas_r:
-        n = genanki.Note(M_RADICAL, [str(l[f["name"]]) for f in M_RADICAL.fields], tags=l["tags"].split(),
-                         guid=genanki.guid_for("radical", l["Radical"]), due=l["due"])
-        deck_estavel(l["deck"]).add_note(n)
-    for l in linhas_c:
-        dr, df = deck_estavel(l["deck"]), deck_estavel(l["deck_fonetico"])
-        n = NotaMultiDeck(M_CARACTERE, [str(l[f["name"]]) for f in M_CARACTERE.fields], tags=l["tags"].split(),
-                          guid=genanki.guid_for("caractere", l["Hanzi"]), due=l["due"],
-                          decks_por_ord={0: dr.deck_id, 1: df.deck_id})
-        dr.add_note(n)
-    for l in linhas_p:
-        n = genanki.Note(M_PALAVRA, [str(l[f["name"]]) for f in M_PALAVRA.fields], tags=l["tags"].split(),
-                         guid=genanki.guid_for("palavra", l["Chave"]), due=l["due"])
-        deck_estavel(l["deck"]).add_note(n)
-    for l in linhas_g:
-        n = genanki.Note(M_GRAMATICA, [str(l[f["name"]]) for f in M_GRAMATICA.fields], tags=l["tags"].split(),
-                         guid=genanki.guid_for("gramatica", l["Id"]), due=l["due"])
-        deck_estavel(l["deck"]).add_note(n)
-    for ms in midia.values():
-        for m in ms:
-            if m["arquivo"]:
-                arquivos.add(str(MIDIA / m["arquivo"]))
-    faltando = [a for a in arquivos if not (MIDIA / a.rsplit("/", 1)[-1]).exists()]
-    if faltando:
-        raise SystemExit(f"ERRO: mídia faltando: {faltando[:5]}")
+    def montar(saida, nivel=None):
+        """Escreve um .apkg com as notas do nível (etiqueta hsk::N) ou de todos (nivel=None)."""
+        decks = {}
+
+        def deck_estavel(nome):  # id estável entre execuções e entre pacotes, derivado do nome
+            if nome not in decks:
+                g = genanki.guid_for("deck", nome)
+                decks[nome] = genanki.Deck(int.from_bytes(g.encode()[:6], "big") % (1 << 40) + 1_000_000_000, nome)
+            return decks[nome]
+
+        arquivos, cont, cartoes = set(), {}, 0
+        for tipo, modelo, linhas, chave in tipos:
+            for l in linhas:
+                if nivel and nivel_da_linha(l) != nivel:
+                    continue
+                campos = [str(l[f["name"]]) for f in modelo.fields]
+                k = dict(tags=l["tags"].split(), guid=genanki.guid_for(tipo, l[chave]), due=l["due"])
+                if tipo == "caractere":
+                    dr, df = deck_estavel(l["deck"]), deck_estavel(l["deck_fonetico"])
+                    n = NotaMultiDeck(modelo, campos, decks_por_ord={0: dr.deck_id, 1: df.deck_id}, **k)
+                else:
+                    dr = deck_estavel(l["deck"])
+                    n = genanki.Note(modelo, campos, **k)
+                dr.add_note(n)
+                cont[tipo] = cont.get(tipo, 0) + 1
+                cartoes += (2 if tipo == "caractere" else
+                            len(set(re.findall(r"\{\{c(\d+)::", l["Texto"]))) if tipo == "gramatica" else 1)
+                for c in campos:
+                    arquivos.update(a or b for a, b in re_midia.findall(c))
+        faltando = sorted(a for a in arquivos if not (MIDIA / a).exists())
+        if faltando:
+            raise SystemExit(f"ERRO: mídia faltando em {saida.name}: {faltando[:5]}")
+        genanki.Package(list(decks.values()), media_files=sorted(str(MIDIA / a) for a in arquivos)).write_to_file(saida)
+        log.linha(f"{saida.name}: {cont.get('radical', 0)} radicais, {cont.get('caractere', 0)} caracteres, "
+                  f"{cont.get('palavra', 0)} palavras, {cont.get('gramatica', 0)} estruturas; {cartoes} cartões; "
+                  f"{len(decks)} sub-baralhos; {len(arquivos)} arquivos de mídia")
+        log.saida(saida)
+        return decks
 
     APKG.mkdir(parents=True, exist_ok=True)
-    for velho in APKG.glob("*.apkg"):  # um pacote só: o da leva atual
+    for velho in APKG.glob("*.apkg"):  # só os pacotes da leva atual
         velho.unlink()
-    saida = APKG / PACOTE
-    genanki.Package(list(decks.values()), media_files=sorted(arquivos)).write_to_file(saida)
-    log.linha(f"Notas: {len(linhas_r)} radicais, {len(linhas_c)} caracteres ({2 * len(linhas_c)} cartões), "
-              f"{len(linhas_p)} palavras, {len(linhas_g)} estruturas de gramática; "
-              f"total de cartões {len(linhas_r) + 2 * len(linhas_c) + len(linhas_p) + len(linhas_g)}")
-    log.linha(f"Sub-baralhos: {len(decks)}; arquivos de mídia: {len(arquivos)}")
+    decks = montar(APKG / PACOTE)
     for nome in sorted(decks):
         log.linha(f"  {nome}: {len(decks[nome].notes)} notas")
-    log.saida(saida)
+    if len(NIVEIS) > 1:
+        for nv in sorted(NIVEIS, key=int):
+            montar(APKG / pacote_nivel(nv), nv)
     log.fechar()
 
 
