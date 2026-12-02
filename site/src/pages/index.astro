@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const secoes: { zh: string; pt: string; texto: string; href?: string }[] = [
-  { zh: '分析', pt: 'Análises', texto: 'Gráficos, tabelas e matrizes sobre o vocabulário do HSK 1-6: radicais, componentes fonéticos, famílias de palavras e afixos.' },
+  { zh: '分析', pt: 'Análises', texto: 'Gráficos, tabelas e matrizes sobre o vocabulário do HSK 1-6: radicais, componentes fonéticos, famílias de palavras e afixos.', href: `${base}/analises/` },
   { zh: '练习', pt: 'Praticar', texto: 'Os baralhos de flashcards no navegador, para folhear ou estudar com repetição espaçada.', href: `${base}/praticar/` },
   { zh: '下载', pt: 'Baixar', texto: 'Os baralhos em .apkg para o Anki, os dados de origem em TSV e a mídia dos cartões.', href: `${base}/baixar/` },
 ];
@@ -12,13 +12,13 @@ const secoes: { zh: string; pt: string; texto: string; href?: string }[] = [
   <h1>学中文</h1>
   <p class="sub lead">Estudos de mandarim e da China. Tudo aqui sai dos dados e scripts do repositório, com fonte rastreável.</p>
 
-  <h2>O que vai ter aqui</h2>
+  <h2>O que tem aqui</h2>
   <ul class="cards">
     {secoes.map((s) => (
       <li class="card">
         <p class="titulo"><span class="zh">{s.zh}</span> {s.href ? <a href={s.href}>{s.pt}</a> : s.pt}</p>
         <p class="sub">{s.texto}</p>
-        {s.href ? <a class="selo" href={s.href}>{s.zh === '下载' ? 'Baixar os baralhos' : 'Folhear os baralhos'}</a> : <p class="selo">Em construção</p>}
+        {s.href ? <a class="selo" href={s.href}>{s.zh === '下载' ? 'Baixar os baralhos' : s.zh === '分析' ? 'Ver as análises' : 'Folhear os baralhos'}</a> : <p class="selo">Em construção</p>}
       </li>
     ))}
   </ul>

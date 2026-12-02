@@ -1,0 +1,188 @@
+{
+ "analises": [
+  {
+   "slug": "tipos-de-caracteres",
+   "titulo": "Tipos de caracteres e dados do HSK",
+   "resumo": "Dados consolidados da apresentação HSK · 学中文，难不难？",
+   "planilha": "analises/planilhas/hsk_dados_consolidados.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 74
+    },
+    {
+     "nome": "Palavras",
+     "linhas": 5001
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 2633
+    },
+    {
+     "nome": "Tongyong",
+     "linhas": 3501
+    }
+   ]
+  },
+  {
+   "slug": "radicais-por-nivel",
+   "titulo": "Radicais mais comuns por nível",
+   "resumo": "Dez radicais de significado mais comuns entre os caracteres NOVOS de cada nível do HSK 2.0 (slide 1.5).",
+   "planilha": "analises/planilhas/radicais_por_nivel.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 8
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 2633
+    }
+   ]
+  },
+  {
+   "slug": "silabas-e-familias",
+   "titulo": "Sílabas por palavra e famílias de palavras",
+   "resumo": "Sílabas por palavra em cada nível do HSK 2.0 e famílias de palavras de 工 e 学 (slides 1.2 e 3.1).",
+   "planilha": "analises/planilhas/silabas_e_familias.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 12
+    },
+    {
+     "nome": "Palavras",
+     "linhas": 4994
+    }
+   ]
+  },
+  {
+   "slug": "conexoes",
+   "titulo": "Caracteres que formam mais palavras",
+   "resumo": "Caracteres com mais conexões no HSK 2.0: em quantas palavras de cada nível cada caractere aparece, com o número de traços.",
+   "planilha": "analises/planilhas/conexoes_hsk1a6.xlsx",
+   "abas": [
+    {
+     "nome": "Matriz",
+     "linhas": 16
+    },
+    {
+     "nome": "Tracos",
+     "linhas": 2633
+    },
+    {
+     "nome": "Ocorrencias",
+     "linhas": 8935
+    }
+   ]
+  },
+  {
+   "slug": "grade-fonetica",
+   "titulo": "Grades de fonético × semântico",
+   "resumo": "Grades 4 × 4: quatro componentes fonéticos que se combinam com os mesmos",
+   "planilha": "analises/planilhas/grade_fonetica.xlsx",
+   "abas": [
+    {
+     "nome": "Grades",
+     "linhas": 16
+    },
+    {
+     "nome": "Grades com lacunas",
+     "linhas": 16
+    },
+    {
+     "nome": "Grades 3 × 3",
+     "linhas": 1436
+    },
+    {
+     "nome": "HSK 1-4 e som",
+     "linhas": 51
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 738
+    }
+   ]
+  },
+  {
+   "slug": "colunas-radicais",
+   "titulo": "Mesmo fonético, radicais diferentes",
+   "resumo": "Três colunas de 2 componentes fonéticos × 3 radicais para o slide 2.6 (意思偏旁).",
+   "planilha": "analises/planilhas/colunas_radicais.xlsx",
+   "abas": [
+    {
+     "nome": "Colunas",
+     "linhas": 15
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 618
+    },
+    {
+     "nome": "Candidatas",
+     "linhas": 500
+    }
+   ]
+  },
+  {
+   "slug": "radicais-consistencia",
+   "titulo": "Quanto o radical diz do sentido",
+   "resumo": "Mede quanto cada radical conserva o sentido original nos caracteres do HSK 1–6.",
+   "planilha": "analises/planilhas/radicais_consistencia.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 59
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 2072
+    },
+    {
+     "nome": "Campos",
+     "linhas": 110
+    }
+   ]
+  },
+  {
+   "slug": "afixos",
+   "titulo": "Afixos: 家, 可, 反, 非, 有",
+   "resumo": "Conta as palavras com o sufixo 家 e os quase-prefixos 可, 反, 非 e 有, separando o uso afixal.",
+   "planilha": "analises/planilhas/afixos.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 16
+    },
+    {
+     "nome": "Palavras",
+     "linhas": 119
+    }
+   ]
+  },
+  {
+   "slug": "roteiro-niveis",
+   "titulo": "Caracteres difíceis no roteiro da apresentação",
+   "resumo": "Palavras do roteiro que usam caracteres de nível HSK 4, 5 ou 6 (ou fora do HSK).",
+   "planilha": "analises/planilhas/roteiro_niveis.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 22
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 40
+    },
+    {
+     "nome": "Ocorrencias",
+     "linhas": 99
+    }
+   ]
+  }
+ ],
+ "origem": {
+  "script_sha256": "7f1c0b7e3727128ac54d08f2dc33b11128369f7b57b536051bcee2df5d286cae",
+  "gerado_em": "2026-12-02T07:04:11"
+ }
+}

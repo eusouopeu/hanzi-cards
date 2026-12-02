@@ -2,7 +2,7 @@
 
 Site estático em `eusouopeu.github.io/hanzi-cards/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
-Situação (2 de dezembro de 2026): passos 1 a 4 prontos (esqueleto publicado pelo Actions; folhear e estudar os baralhos; Releases com mídia e página de downloads). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
+Situação (2 de dezembro de 2026): passos 1 a 5 prontos (esqueleto publicado pelo Actions; folhear e estudar os baralhos; Releases com mídia e página de downloads; páginas das nove análises). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
 ## Decisões
 
@@ -27,13 +27,17 @@ site/                          projeto Astro (o único lugar com Node; instalar 
 │   │   ├── praticar/[baralho]/estudar.astro sessão espaçada
 │   │   ├── baixar.astro                   .apkg por baralho, CSV, mídia, créditos
 │   │   └── sobre.astro                    fontes, licenças, como os dados são gerados
-│   ├── components/                        Grafico, Tabela, Matriz, Diagrama, Cartao, Filtros
+│   ├── components/analises/               Grafico (visual principal de cada análise) e Tabela (aba inteira no HTML)
 │   ├── lib/hub.ts                         leitura, no build, de arquivos do hub fora de site/ (MANIFESTO.json)
+│   ├── lib/analises.ts                    leitura dos JSON de análise no build e REPO, a constante dos links do GitHub
+│   ├── lib/analises-formato.ts            números em pt-BR (milhar com ponto, decimal com vírgula), no build e no navegador
 │   ├── lib/srs.ts                         agendador (FSRS) e persistência em localStorage
 │   └── styles/tokens.css                  cores e fonte de _specs/_comum/design-tokens.md
-└── public/dados/                          gerado no build, fora do git
+├── public/dados/                          gerado no build, fora do git
+└── public/dados-analises/                 JSON das análises, versionado (o Actions não tem LibreOffice)
 site/scripts/
-├── 01_exportar_analises.py    lê os .xlsx (valores recalculados) e grava JSON por análise
+├── 01_exportar_analises.py    recalcula cada .xlsx numa cópia (LibreOffice) e grava um JSON por análise e o índice;
+│                              rodar à mão quando uma planilha mudar e commitar o resultado
 ├── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava um JSON por baralho principal, o índice e cópias dos TSV
 └── 03_baixar_release.py       lista os Releases baralhos-* e baixa o zip de mídia do mais recente para public/midia
                                (os dois rodam com pnpm dados; no Actions, com o GITHUB_TOKEN do job)
@@ -44,18 +48,20 @@ Os exportadores seguem [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastre
 
 ## Análises
 
-Uma página por planilha de `analises/planilhas/`, com a forma escolhida pelo tipo de dado (seguir a skill `dataviz`):
+Uma página por planilha de `analises/planilhas/`, em `/analises/<slug>/`, na ordem: resumo (primeira linha do LEIA-ME), LEIA-ME recolhível, visual principal, cada aba em tabela e rodapé com a planilha, o SHA-256, o script exportador e o link para baixar o `.xlsx`. Abas de até 400 linhas vão inteiras no HTML, com o formato numérico da planilha; as maiores são buscadas do JSON no navegador, com busca e 50 linhas por página. Toda marca dos gráficos tem dica ao passar o ponteiro ou focar pelo teclado.
 
-| Planilha | Forma principal |
+| Planilha | Visual principal |
 |---|---|
-| `hsk_dados_consolidados` | tabela pesquisável e ordenável |
-| `radicais_por_nivel`, `roteiro_niveis` | barras empilhadas por nível HSK |
-| `conexoes_hsk1a6` | diagrama de rede caractere × palavra, com filtro de nível |
-| `grade_fonetica`, `colunas_radicais` | matriz fonético × semântico, casa clicável mostrando o caractere |
-| `silabas_e_familias`, `afixos` | árvore de famílias de palavras |
-| `radicais_consistencia` | tabela com destaque dos radicais que se confundem |
+| `hsk_dados_consolidados` | barras 100% dos tipos de hanzi (象形, 指事/会意, 形声) por nível acumulado |
+| `radicais_por_nivel` | múltiplos pequenos: os seis radicais mais comuns de cada nível, escala comum |
+| `silabas_e_familias` | barras 100% de sílabas por palavra em cada nível |
+| `conexoes_hsk1a6` | mapa de calor caractere × nível (palavras novas formadas); substituiu o diagrama de rede, que não cabia no celular |
+| `grade_fonetica` | grade 4 × 4 fonético × semântico com seletor da grade; casa cheia = caractere do HSK, com o nível |
+| `radicais_consistencia` | halteres por família: % no sentido principal e % contando outra origem, forma tradicional e sentido derivado |
+| `afixos` | barras de % de uso afixal por afixo e lista |
+| `colunas_radicais`, `roteiro_niveis` | só tabelas |
 
-Cada página mostra no rodapé a fonte, a planilha e o log de origem, e um botão para baixar o `.xlsx`. Texto em português com o termo chinês ao lado, como nos infográficos.
+Cores: rampa roxa ordenada validada (#D8B4FE, #A855F7, #6B21A8) e cinza para "4 ou mais"; série única usa `--accent`. Texto em português com o termo chinês ao lado, como nos infográficos. Abas específicas da apresentação de 2026 (`Vocabulário`, `Verificação` da consolidada) ficam fora.
 
 ## Prática
 

@@ -1,0 +1,51 @@
+---
+// Aba pequena inteira no HTML. Linhas-título ("1 Tipos de hanzi") abrem uma tabela nova; a linha seguinte é o cabeçalho.
+import { ehTitulo, ehVazia, formatar, type Aba, type Celula } from '../../lib/analises';
+
+interface Props { aba: Aba }
+const { aba } = Astro.props;
+
+interface Bloco { titulo?: string; cab: Celula[]; linhas: { cels: Celula[]; fmts: (string | null)[] }[] }
+const blocos: Bloco[] = [];
+let atual: Bloco | null = null;
+let tituloPendente: string | undefined;
+aba.linhas.forEach((l, i) => {
+  if (ehVazia(l)) { atual = null; return; }
+  if (ehTitulo(l)) { tituloPendente = String(l[0]); atual = null; return; }
+  if (!atual) {
+    atual = { titulo: tituloPendente, cab: l, linhas: [] };
+    tituloPendente = undefined;
+    blocos.push(atual);
+    return;
+  }
+  atual.linhas.push({ cels: l, fmts: aba.formatos?.[i] ?? [] });
+});
+// Corta colunas vazias à direita em cada bloco.
+const largura = (b: Bloco) => Math.max(
+  ...[b.cab, ...b.linhas.map((x) => x.cels)].map((l) => l.reduce<number>((m, c, j) => (c !== null && c !== '' ? j + 1 : m), 0)),
+);
+const numerica = (c: Celula) => typeof c === 'number';
+---
+{blocos.map((b) => {
+  const w = largura(b);
+  return (
+    <div class="bloco">
+      {b.titulo && <h4>{b.titulo}</h4>}
+      <div class="rolagem">
+        <table class="tab">
+          <thead><tr>{b.cab.slice(0, w).map((c) => <th scope="col">{formatar(c)}</th>)}</tr></thead>
+          <tbody>
+            {b.linhas.map((r) => (
+              <tr>{r.cels.slice(0, w).map((c, j) => <td class={numerica(c) ? 'n' : undefined}>{formatar(c, r.fmts[j])}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+})}
+
+<style>
+  .bloco + .bloco { margin-top: 20px; }
+  h4 { margin: 0 0 8px; font-size: 0.9375rem; }
+</style>

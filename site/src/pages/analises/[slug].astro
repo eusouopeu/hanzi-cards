@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import Grafico from '../../components/analises/Grafico.astro';
+import Tabela from '../../components/analises/Tabela.astro';
+import { indiceAnalises, lerAnalise, LIMITE_INLINE, num, urlDownload, urlGithub } from '../../lib/analises';
+import { dataPorExtenso } from '../../lib/hub';
+import '../../styles/analises.css';
+
+export function getStaticPaths() {
+  return indiceAnalises().map((a) => ({ params: { slug: a.slug } }));
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const analise = lerAnalise(Astro.params.slug as string);
+const o = analise.origem;
+const leia = analise.leia_me.slice(analise.leia_me.findIndex((l) => l) + 1).join('\n').trim();
+const ancora = (nome: string) => 'aba-' + nome.normalize('NFD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+---
+<Base title={analise.titulo} description={analise.resumo}>
+  <p class="trilha"><a href={`${base}/analises/`}>分析 Análises</a></p>
+  <h1>{analise.titulo}</h1>
+  <p class="sub lead">{analise.resumo}</p>
+
+  {leia && (
+    <details class="leia">
+      <summary>Como a planilha foi feita (LEIA-ME)</summary>
+      <pre>{leia}</pre>
+    </details>
+  )}
+
+  <Grafico analise={analise} />
+
+  <nav class="abas-nav" aria-label="Abas da planilha">
+    {analise.abas.map((a) => <a href={`#${ancora(a.nome)}`}>{a.nome} <small>{num(a.linhas.length - 1)}</small></a>)}
+  </nav>
+
+  {analise.abas.map((a) => (
+    <section class="aba" id={ancora(a.nome)}>
+      <h2>{a.nome} <small class="sub">{num(a.linhas.length - 1)} linhas</small></h2>
+      {a.linhas.length <= LIMITE_INLINE
+        ? <Tabela aba={a} />
+        : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub">Carregando a tabela…</p></div>}
+    </section>
+  ))}
+
+  <footer class="origem">
+    <h2>Origem</h2>
+    <dl>
+      <dt>Planilha</dt><dd><a href={urlGithub(o.planilha)}>{o.planilha}</a> · <a href={urlDownload(o.planilha)} download>baixar .xlsx</a></dd>
+      <dt>SHA-256</dt><dd><code>{o.planilha_sha256}</code></dd>
+      <dt>Exportado por</dt><dd><a href={urlGithub(o.script)}>{o.script}</a> em {dataPorExtenso(o.gerado_em.slice(0, 10))}, com os valores recalculados</dd>
+    </dl>
+  </footer>
+  <div id="dica" role="tooltip"></div>
+</Base>
+
+<script>
+  import { formatar, type Celula } from '../../lib/analises-formato';
+
+  // Dica das marcas dos gráficos: segue o ponteiro e aparece também no foco pelo teclado.
+  const dica = document.getElementById('dica')!;
+  const mostrar = (el: HTMLElement, x: number, y: number) => {
+    dica.textContent = el.dataset.dica ?? '';
+    dica.classList.add('on');
+    const w = dica.offsetWidth, h = dica.offsetHeight;
+    dica.style.left = `${Math.min(Math.max(8, x - w / 2), innerWidth - w - 8)}px`;
+    dica.style.top = `${y - h - 12 < 8 ? y + 16 : y - h - 12}px`;
+  };
+  const esconder = () => dica.classList.remove('on');
+  document.addEventListener('pointerover', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
+    if (el) mostrar(el, e.clientX, e.clientY); else esconder();
+  });
+  document.addEventListener('pointermove', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
+    if (el) mostrar(el, e.clientX, e.clientY);
+  });
+  document.addEventListener('focusin', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-dica]');
+    if (!el) return esconder();
+    const r = el.getBoundingClientRect();
+    mostrar(el, r.left + r.width / 2, r.top);
+  });
+  document.addEventListener('focusout', esconder);
+  addEventListener('scroll', esconder, { passive: true });
+
+  // Seletor da grade fonética.
+  const sel = document.getElementById('grade-sel') as HTMLSelectElement | null;
+  sel?.addEventListener('change', () => {
+    document.querySelectorAll<HTMLElement>('[data-grade]').forEach((g) => { g.hidden = g.dataset.grade !== sel.value; });
+  });
+
+  // Abas grandes: busca o JSON da análise e mostra 50 linhas por página, com busca.
+  const POR_PAGINA = 50;
+  const cache = new Map<string, Promise<{ abas: { nome: string; linhas: Celula[][] }[] }>>();
+  const sem = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+  document.querySelectorAll<HTMLElement>('.remota').forEach(async (caixa) => {
+    const url = caixa.dataset.url!;
+    if (!cache.has(url)) cache.set(url, fetch(url).then((r) => r.json()));
+    const dado = await cache.get(url)!;
+    const linhas = dado.abas.find((a) => a.nome === caixa.dataset.aba)!.linhas;
+    const [cab, ...corpo] = linhas;
+    const textos = corpo.map((l) => sem(l.map((c) => (c === null ? '' : String(c))).join(' ')));
+    let filtradas = corpo.map((_, i) => i);
+    let pagina = 0;
+
+    caixa.innerHTML = `
+      <div class="ferramentas">
+        <input type="search" placeholder="Buscar na tabela" aria-label="Buscar na tabela">
+        <span class="sub conta"></span>
+        <span class="pag"><button type="button" data-p="-1">Anterior</button><button type="button" data-p="1">Próxima</button></span>
+      </div>
+      <div class="rolagem"><table class="tab"><thead><tr></tr></thead><tbody></tbody></table></div>`;
+    const tr = caixa.querySelector('thead tr')!;
+    cab.forEach((c) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = formatar(c); tr.append(th); });
+    const tbody = caixa.querySelector('tbody')!;
+    const conta = caixa.querySelector('.conta')!;
+    const [ant, prox] = caixa.querySelectorAll<HTMLButtonElement>('.pag button');
+
+    const desenhar = () => {
+      const total = filtradas.length;
+      const paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
+      pagina = Math.min(pagina, paginas - 1);
+      const ini = pagina * POR_PAGINA;
+      tbody.replaceChildren(...filtradas.slice(ini, ini + POR_PAGINA).map((i) => {
+        const linha = document.createElement('tr');
+        corpo[i].forEach((c) => {
+          const td = document.createElement('td');
+          if (typeof c === 'number') td.className = 'n';
+          td.textContent = formatar(c);
+          linha.append(td);
+        });
+        return linha;
+      }));
+      conta.textContent = total
+        ? `${(ini + 1).toLocaleString('pt-BR')}–${Math.min(ini + POR_PAGINA, total).toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} linhas`
+        : 'Nenhuma linha';
+      ant.disabled = pagina === 0;
+      prox.disabled = pagina >= paginas - 1;
+    };
+    caixa.querySelector('input')!.addEventListener('input', (e) => {
+      const q = sem((e.target as HTMLInputElement).value.trim());
+      filtradas = corpo.map((_, i) => i).filter((i) => !q || textos[i].includes(q));
+      pagina = 0;
+      desenhar();
+    });
+    caixa.querySelectorAll<HTMLButtonElement>('.pag button').forEach((b) =>
+      b.addEventListener('click', () => { pagina += Number(b.dataset.p); desenhar(); }));
+    desenhar();
+  });
+</script>
+
+<style>
+  .trilha { margin-bottom: 4px; font-size: 0.875rem; }
+  .lead { font-size: 1.0625rem; max-width: 70ch; }
+  .leia { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .leia summary { cursor: pointer; font-weight: 700; }
+  .leia pre { white-space: pre-wrap; font-family: var(--font); font-size: 0.875rem; margin: 12px 0 0; color: var(--text-sub); }
+  .abas-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
+  .abas-nav a { font-size: 0.8125rem; text-decoration: none; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); }
+  .abas-nav small { color: var(--text-sub); }
+  .aba h2 small { font-weight: 400; font-size: 0.875rem; }
+  .aba .tab { max-height: none; }
+  :global(.remota .rolagem) { max-height: 70vh; }
+  :global(.ferramentas) { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+  :global(.ferramentas input) { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); flex: 1 1 220px; }
+  :global(.ferramentas .conta) { font-size: 0.8125rem; }
+  :global(.ferramentas .pag) { display: flex; gap: 4px; }
+  :global(.ferramentas button) { font: inherit; font-size: 0.8125rem; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
+  :global(.ferramentas button:disabled) { color: var(--text-sub); cursor: default; opacity: 0.6; }
+  .origem { margin-top: 48px; font-size: 0.875rem; }
+  .origem dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+  .origem dt { color: var(--text-sub); }
+  .origem dd { margin: 0; overflow-wrap: anywhere; }
+  .origem code { font-size: 0.75rem; }
+</style>

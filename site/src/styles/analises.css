@@ -1,0 +1,29 @@
+/* Tabelas e gráficos das páginas de análise. */
+.rolagem { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tab { border-collapse: collapse; width: 100%; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.tab th, .tab td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tab th { position: sticky; top: 0; background: var(--card); font-weight: 700; color: var(--text); }
+.tab td.n, .tab th.n { text-align: right; }
+.tab tbody tr:last-child td { border-bottom: 0; }
+.tab tbody tr:hover td { background: var(--accent-soft); }
+
+.grafico { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.grafico h3 { margin: 0 0 4px; font-size: 1rem; }
+.grafico .nota { font-size: 0.8125rem; color: var(--text-sub); margin: 8px 0 0; }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8125rem; color: var(--text-sub); margin: 8px 0 16px; padding: 0; list-style: none; }
+.legenda li { display: flex; align-items: center; gap: 6px; }
+.legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* Rampa ordenada validada (claro → escuro) e cinza para o resto. */
+.c1 { background: #D8B4FE; color: #1F1035; }
+.c2 { background: #A855F7; color: #FFFFFF; }
+.c3 { background: #6B21A8; color: #FFFFFF; }
+.c0 { background: var(--gray-400); color: #111827; }
+.ca { background: var(--accent); color: var(--on-accent); }
+
+#dica {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 260px;
+  background: var(--text); color: var(--bg); font-size: 0.8125rem; line-height: 1.4;
+  padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity 0.1s;
+}
+#dica.on { opacity: 1; }

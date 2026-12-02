@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { indiceAnalises, num } from '../../lib/analises';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const analises = indiceAnalises();
+---
+<Base title="Análises" description="Gráficos e tabelas sobre o vocabulário e os caracteres do HSK 1-6.">
+  <h1><span class="zh">分析</span> Análises</h1>
+  <p class="sub lead">
+    Contagens sobre o vocabulário e os caracteres do HSK 2.0 (níveis 1 a 6). Cada página mostra o gráfico principal, as abas
+    da planilha em tabela e a origem dos números, com link para baixar o .xlsx.
+  </p>
+  <ul class="cards">
+    {analises.map((a) => (
+      <li class="card">
+        <p class="titulo"><a href={`${base}/analises/${a.slug}/`}>{a.titulo}</a></p>
+        <p class="sub">{a.resumo}</p>
+        <p class="abas">{a.abas.map((x) => <span>{x.nome} <small>{num(x.linhas - 1)}</small></span>)}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .lead { font-size: 1.0625rem; max-width: 70ch; }
+  .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+  .titulo { font-size: 1.0625rem; font-weight: 700; margin-bottom: 8px; }
+  .titulo a { text-decoration: none; }
+  .card .sub { flex: 1; font-size: 0.9375rem; }
+  .abas { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0; }
+  .abas span { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .abas small { color: var(--text-sub); }
+</style>

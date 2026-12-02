@@ -1,0 +1,286 @@
+---
+// Visual principal de cada análise, montado no build a partir das abas exportadas.
+// Toda marca tem data-dica (mostrada pelo script da página) e aria-label; as abas completas vêm logo abaixo, em tabela.
+import { aba, num, pct, type Analise, type Celula } from '../../lib/analises';
+
+interface Props { analise: Analise }
+const { analise } = Astro.props;
+const s = analise.slug;
+const n = (c: Celula) => (typeof c === 'number' ? c : 0);
+const t = (c: Celula) => (c === null ? '' : String(c));
+
+interface Seg { v: number; cls: string; nome: string }
+interface Barra { rotulo: string; extra?: string; segs: Seg[]; base: string }
+
+let barras: Barra[] = [];
+let legenda: { cls: string; nome: string }[] = [];
+let titulo = '';
+let nota = '';
+
+if (s === 'tipos-de-caracteres') {
+  titulo = 'Tipos de hanzi, acumulado até cada nível';
+  legenda = [{ cls: 'c1', nome: '象形 pictograma' }, { cls: 'c2', nome: '指事/会意 indicativo ou ideograma composto' }, { cls: 'c3', nome: '形声 fono-semântico' }];
+  barras = aba(analise, 'Resumo').linhas.slice(2, 9).map((l) => ({
+    rotulo: t(l[0]), extra: `${num(n(l[3]))} classificados`, base: `de ${num(n(l[3]))} classificados`,
+    segs: [4, 5, 6].map((j, k) => ({ v: n(l[j]), cls: legenda[k].cls, nome: legenda[k].nome.split(' ')[0] })),
+  }));
+  nota = 'Quanto mais avança a lista, maior a parte de 形声字: caracteres com um componente de sentido e outro de som.';
+}
+
+if (s === 'silabas-e-familias') {
+  titulo = 'Sílabas por palavra, em cada nível';
+  legenda = [{ cls: 'c1', nome: '1 sílaba' }, { cls: 'c2', nome: '2 sílabas' }, { cls: 'c3', nome: '3 sílabas' }, { cls: 'c0', nome: '4 ou mais' }];
+  barras = aba(analise, 'Resumo').linhas.slice(1, 8).map((l) => ({
+    rotulo: t(l[0]), extra: `${num(n(l[5]))} palavras`, base: `de ${num(n(l[5]))} palavras`,
+    segs: [1, 2, 3, 4].map((j, k) => ({ v: n(l[j]), cls: legenda[k].cls, nome: legenda[k].nome })),
+  }));
+  nota = 'No HSK 1 metade das palavras tem uma sílaba; do HSK 4 em diante, a maioria tem duas.';
+}
+
+// Radicais por nível: top 6 de cada nível, escala comum.
+const paineis = s === 'radicais-por-nivel'
+  ? aba(analise, 'Resumo').linhas.slice(1, 8).map((l) => ({
+      nivel: t(l[0]), total: n(l[1]),
+      itens: [0, 1, 2, 3, 4, 5].map((k) => ({ rad: t(l[2 + 2 * k]), v: n(l[3 + 2 * k]) })),
+    }))
+  : [];
+const maxRad = Math.max(0, ...paineis.flatMap((p) => p.itens.map((i) => i.v)));
+
+// Conexões: caractere × nível.
+const matriz = s === 'conexoes' ? aba(analise, 'Matriz').linhas : [];
+const maxCx = Math.max(0, ...matriz.slice(1).flatMap((l) => l.slice(1, 7).map(n)));
+const tom = (v: number) => Math.round((v / maxCx) * 100);
+
+// Grade fonética: 15 grades 4 × 4 e o nível HSK de cada caractere.
+const grades = s === 'grade-fonetica' ? aba(analise, 'Grades').linhas.slice(1) : [];
+const nivelDe = new Map<string, number>(
+  s === 'grade-fonetica' ? aba(analise, 'Caracteres').linhas.slice(1).map((l) => [t(l[0]), n(l[3])] as [string, number]) : [],
+);
+
+// Consistência dos radicais: % principal e % com tudo, por família.
+const familias = s === 'radicais-consistencia'
+  ? aba(analise, 'Resumo').linhas.slice(1).filter((l) => typeof l[2] === 'number')
+      .map((l) => ({ fam: t(l[0]), sentido: t(l[1]), total: n(l[2]), p: n(l[7]), tudo: n(l[9]) }))
+      .sort((a, b) => b.tudo - a.tudo || b.p - a.p)
+  : [];
+
+// Afixos: % de uso afixal por afixo e lista.
+const afixos = (() => {
+  if (s !== 'afixos') return [];
+  const g = new Map<string, { lista: string; total: number; com: number; v: number }[]>();
+  for (const l of aba(analise, 'Resumo').linhas.slice(1)) {
+    if (!g.has(t(l[0]))) g.set(t(l[0]), []);
+    g.get(t(l[0]))!.push({ lista: t(l[1]), total: n(l[2]), com: n(l[3]), v: n(l[4]) });
+  }
+  return [...g.entries()];
+})();
+const listasAfixo = afixos[0]?.[1].map((x) => x.lista) ?? [];
+const temGrafico = barras.length || paineis.length || matriz.length || grades.length || familias.length || afixos.length;
+---
+{temGrafico ? (
+<section class="grafico" aria-label="Visual principal">
+  {barras.length > 0 && (
+    <>
+      <h3>{titulo}</h3>
+      <ul class="legenda">{legenda.map((x) => <li><i class={x.cls} />{x.nome}</li>)}</ul>
+      <div class="b100">
+        {barras.map((b) => (
+          <>
+            <div class="rot">{b.rotulo}<small>{b.extra}</small></div>
+            <div class="trilho">
+              {b.segs.map((g) => {
+                const d = `${b.rotulo} · ${g.nome}: ${pct(g.v)} ${b.base}`;
+                return <span class={`seg ${g.cls}`} style={`flex-basis:${g.v * 100}%`} data-dica={d} aria-label={d} role="img" tabindex="0">{g.v >= 0.09 ? pct(g.v, 0) : ''}</span>;
+              })}
+            </div>
+          </>
+        ))}
+      </div>
+    </>
+  )}
+
+  {paineis.length > 0 && (
+    <>
+      <h3>Seis radicais mais comuns entre os caracteres novos de cada nível</h3>
+      <p class="nota">% dos caracteres novos do nível. Mesma escala em todos os quadros.</p>
+      <div class="multiplos">
+        {paineis.map((p) => (
+          <div class="painel">
+            <p class="pt">{p.nivel} <small>{num(p.total)} caracteres</small></p>
+            {p.itens.map((i) => {
+              const d = `${p.nivel} · ${i.rad}: ${pct(i.v)} dos ${num(p.total)} caracteres (cerca de ${Math.round(i.v * p.total)})`;
+              return (
+                <div class="hb">
+                  <span class="zh rad">{i.rad}</span>
+                  <span class="hb-trilho"><span class="ca hb-barra" style={`width:${(i.v / maxRad) * 100}%`} data-dica={d} aria-label={d} role="img" tabindex="0" /></span>
+                  <span class="hb-v">{pct(i.v)}</span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+
+  {matriz.length > 0 && (
+    <>
+      <h3>Palavras novas formadas por cada caractere, nível a nível</h3>
+      <p class="nota">Os 15 caracteres que mais formam palavras no HSK 1-6. Quanto mais escura a casa, mais palavras novas naquele nível.</p>
+      <div class="rolagem-x">
+        <table class="calor">
+          <thead><tr><th scope="col">HSK</th>{matriz[0].slice(1, 7).map((c) => <th scope="col">{t(c).replace('HSK ', '')}</th>)}<th scope="col">Total</th></tr></thead>
+          <tbody>
+            {matriz.slice(1).map((l) => (
+              <tr>
+                <th scope="row" class="zh grande">{t(l[0])}</th>
+                {l.slice(1, 7).map((c, j) => {
+                  const d = `${t(l[0])} · ${t(matriz[0][j + 1])}: ${n(c)} ${n(c) === 1 ? 'palavra nova' : 'palavras novas'}`;
+                  const x = tom(n(c));
+                  return <td style={`background:color-mix(in srgb, var(--accent) ${x}%, var(--card))`} data-t={x > 70 ? 'alto' : x > 50 ? 'medio' : undefined} data-dica={d} aria-label={d} tabindex="0">{n(c) || ''}</td>;
+                })}
+                <td class="tot">{n(l[7])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  {grades.length > 0 && (
+    <>
+      <h3>Grade de fonético × semântico</h3>
+      <p class="nota">Cada linha repete o mesmo componente de som; cada coluna, o mesmo radical de sentido. Casa cheia: caractere do HSK 1-6 (com o nível); casa clara: fora do HSK.</p>
+      <label class="escolha">Grade
+        <select id="grade-sel">
+          {grades.map((g) => <option value={t(g[0])}>{`Nº ${t(g[0])} · ${t(g[1])} · ${n(g[19])} de 16 no HSK`}</option>)}
+        </select>
+      </label>
+      {grades.map((g, gi) => {
+        const fon = t(g[1]).split(' ');
+        const sem = t(g[2]).split(' ');
+        return (
+          <div class="grade" data-grade={t(g[0])} hidden={gi > 0}>
+            <span />
+            {sem.map((x) => <span class="cab zh">{x}</span>)}
+            {fon.map((f, i) => (
+              <>
+                <span class="cab zh">{f}</span>
+                {sem.map((m, j) => {
+                  const ch = t(g[3 + i * 4 + j]);
+                  const nv = nivelDe.get(ch) ?? 0;
+                  const d = `${ch} = ${f} (som) + ${m} (sentido) · ${nv ? `HSK ${nv}` : 'fora do HSK'}`;
+                  return <span class={`casa zh${nv ? ' hsk' : ''}`} data-dica={d} aria-label={d} tabindex="0">{ch}{nv ? <small>{nv}</small> : null}</span>;
+                })}
+              </>
+            ))}
+          </div>
+        );
+      })}
+    </>
+  )}
+
+  {familias.length > 0 && (
+    <>
+      <h3>Quanto o radical acerta o sentido do caractere</h3>
+      <ul class="legenda"><li><i class="c2" />% no sentido principal</li><li><i class="c3" />% contando outra origem, forma tradicional e sentido derivado</li></ul>
+      <div class="halteres">
+        {familias.map((f) => {
+          const d = `${f.fam} (${f.sentido}) · ${f.total} caracteres: ${pct(f.p)} no sentido principal, ${pct(f.tudo)} com tudo`;
+          return (
+            <>
+              <span class="rot"><span class="zh">{f.fam}</span> {f.sentido} <small>{f.total}</small></span>
+              <span class="h-trilho" data-dica={d} aria-label={d} role="img" tabindex="0">
+                <span class="h-liga" style={`left:${f.p * 100}%;width:${(f.tudo - f.p) * 100}%`} />
+                <span class="h-ponto c2" style={`left:${f.p * 100}%`} />
+                <span class="h-ponto c3" style={`left:${f.tudo * 100}%`} />
+              </span>
+            </>
+          );
+        })}
+      </div>
+      <p class="nota">Ordem: % com tudo, do maior para o menor. Eixo de 0 a 100%.</p>
+    </>
+  )}
+
+  {afixos.length > 0 && (
+    <>
+      <h3>Uso afixal de cada caractere, por lista</h3>
+      <ul class="legenda">{listasAfixo.map((x, k) => <li><i class={`c${k + 1}`} />{x}</li>)}</ul>
+      <div class="afixos">
+        {afixos.map(([af, linhas]) => (
+          <div class="painel">
+            <p class="pt zh grande">{af}</p>
+            {linhas.map((x, k) => {
+              const d = `${af} · ${x.lista}: ${pct(x.v)} afixal (${x.com} de ${x.total} palavras)`;
+              return (
+                <div class="hb">
+                  <span class="hb-trilho"><span class={`hb-barra c${k + 1}`} style={`width:${x.v * 100}%`} data-dica={d} aria-label={d} role="img" tabindex="0" /></span>
+                  <span class="hb-v">{pct(x.v, 0)} <small>{x.com}/{x.total}</small></span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <p class="nota">Palavras em que o caractere aparece na posição de afixo e quantas delas o usam como afixo.</p>
+    </>
+  )}
+  {nota && barras.length > 0 && <p class="nota">{nota}</p>}
+</section>
+) : null}
+
+<style>
+  .b100 { display: grid; grid-template-columns: minmax(96px, max-content) 1fr; gap: 8px 12px; align-items: center; }
+  .rot { font-size: 0.875rem; line-height: 1.2; }
+  .rot small { display: block; color: var(--text-sub); font-size: 0.75rem; }
+  .trilho { display: flex; gap: 2px; height: 28px; }
+  .seg { display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; border-radius: 3px; min-width: 0; overflow: hidden; }
+
+  .multiplos, .afixos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .painel .pt { margin: 0 0 6px; font-weight: 700; font-size: 0.875rem; }
+  .painel .pt small { font-weight: 400; color: var(--text-sub); }
+  .hb { display: grid; grid-template-columns: auto 1fr 64px; gap: 8px; align-items: center; height: 24px; }
+  .afixos .hb { grid-template-columns: 1fr 72px; }
+  .rad { width: 1.5em; text-align: center; }
+  .hb-trilho { height: 14px; display: block; }
+  .hb-barra { display: block; height: 100%; border-radius: 3px; min-width: 2px; }
+  .hb-v { font-size: 0.75rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .hb-v small { color: var(--text-sub); }
+  .grande { font-size: 1.25rem; }
+
+  .rolagem-x { overflow-x: auto; }
+  .calor { border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; font-size: 0.875rem; margin: 0 auto; }
+  .calor th { font-weight: 400; color: var(--text-sub); padding: 4px 8px; }
+  .calor th.zh { color: var(--text); font-weight: 700; }
+  .calor td { width: 56px; height: 36px; text-align: center; border-radius: 4px; }
+  .calor td[data-t] { color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .calor td[data-t='medio'] { color: var(--text); }
+    .calor td[data-t='alto'] { color: #14111A; }
+  }
+  @media (max-width: 600px) {
+    .calor { font-size: 0.75rem; border-spacing: 1px; }
+    .calor th { padding: 2px; white-space: nowrap; }
+    .calor td { width: 34px; height: 30px; }
+  }
+  .calor td.tot { font-weight: 700; color: var(--text); }
+
+  .escolha { display: flex; gap: 8px; align-items: center; font-size: 0.875rem; margin: 12px 0 16px; }
+  .escolha select { flex: 1; min-width: 0; font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); max-width: 100%; }
+  .grade { display: grid; grid-template-columns: 40px repeat(4, minmax(48px, 72px)); gap: 4px; justify-content: center; }
+  .grade[hidden] { display: none; }
+  .cab { display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.125rem; }
+  .casa { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; border-radius: 8px; border: 1px solid var(--line); color: var(--text-sub); font-weight: 400; }
+  .casa.hsk { background: var(--accent-soft); color: var(--text); font-weight: 700; border-color: var(--accent); }
+  .casa small { position: absolute; right: 4px; bottom: 2px; font-size: 0.625rem; color: var(--accent); }
+
+  .halteres { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 4px 12px; align-items: center; }
+  .halteres .rot { font-size: 0.8125rem; white-space: nowrap; }
+  .halteres .rot small { display: inline; }
+  .h-trilho { position: relative; height: 18px; display: block; background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25% 100%; }
+  .h-liga { position: absolute; top: 8px; height: 2px; background: var(--gray-400); }
+  .h-ponto { position: absolute; top: 3px; width: 12px; height: 12px; border-radius: 50%; margin-left: -6px; border: 2px solid var(--card); }
+  [data-dica]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+</style>
