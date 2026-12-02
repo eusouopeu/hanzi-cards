@@ -1,6 +1,8 @@
 # Curadoria dos caracteres e componentes das grades fonéticas que não têm cartão nos baralhos.
 # Escrita por IA (Claude) em 2 de dezembro de 2026: revisar. pinyin = Make Me a Hanzi (_dados/brutos/makemeahanzi_dictionary.txt);
 # ⻊ sem entrada lá: pinyin de 足. pt = sentido curto do caractere sozinho. Usada pelo site (popover das grades).
+# Desde 2 de dezembro de 2026 cobre também os fonéticos de famílias com três ou mais caracteres que não têm
+# cartão (nota Fonético do Anki e páginas /fonetico/ do site); 卜 leva bǔ, porque a base traz "bo".
 hanzi	pinyin	pt
 昜	yáng	brilho; expandir
 棠	táng	pereira-brava
@@ -246,3 +248,37 @@ hanzi	pinyin	pt
 栓	shuān	rolha, pino
 痊	quán	sarar
 狞	níng	feroz
+丩	jiū	enroscar; trepadeira
+夬	guài	decidido; separar
+艮	gěn	duro, rijo
+殳	shū	lança de pau, arma
+隹	zhuī	pássaro de cauda curta
+丂	kǎo	sopro preso (forma antiga de 考)
+曼	màn	longo, extenso; gracioso
+卬	áng	elevado; erguer
+彐	jì	focinho
+氐	dī	base, raiz; povo antigo
+冈	gāng	cume, crista de morro
+彡	shān	pelos, traços; brilho
+刍	chú	ceifar capim; forragem
+叟	sǒu	velho, ancião
+韦	wéi	couro curtido
+丬	qiáng	metade de tronco
+畐	fú	encher; cheio
+廷	tíng	pátio da corte
+敫	jiǎo	brilho; instrumento antigo
+堇	jǐn	barro amarelo
+襄	xiāng	ajudar
+荅	dā	responder; feijãozinho
+卜	bǔ	adivinhação
+雚	guàn	garça
+朱	zhū	vermelhão, vermelho vivo
+卒	zú	soldado; enfim
+兹	zī	isto; agora
+曹	cáo	funcionários; grupo
+夆	féng	resistir, opor-se
+呙	guō	boca torta; tagarelar
+饣	shí	comida (radical)
+孚	fú	chocar ovos; confiança
+匡	kuāng	corrigir
+舀	yǎo	tirar com concha

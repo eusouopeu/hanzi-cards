@@ -1,10 +1,12 @@
 """Monta os CSVs (fonte da verdade) e o pacote .apkg dos níveis em comum_fc.NIVEIS.
 
-Entradas: _dados/derivados/flashcards/{palavras,caracteres,radicais,foneticos,midia}.tsv
-e flashcards/curadoria/*_pt.tsv.
+Entradas: _dados/derivados/flashcards/{palavras,caracteres,radicais,foneticos,midia}.tsv,
+flashcards/curadoria/*_pt.tsv, analises/planilhas/fonetico_regularidade.xlsx (relação de som
+de cada caractere com o fonético, aba Caracteres) e analises/curadoria/grade_fonetica_pt.tsv
+(sentido dos fonéticos que não têm cartão).
 
 Saídas:
-- flashcards/csv/{radicais,caracteres,palavras}.tsv: uma linha por nota, com campos,
+- flashcards/csv/{radicais,caracteres,palavras,gramatica,foneticos,grades}.tsv: uma linha por nota, com campos,
   sub-baralho(s) e etiquetas.
 - flashcards/apkg/学中文_HSK1-6.apkg, pacote completo (nome em comum_fc.PACOTE), e
   flashcards/apkg/学中文_HSK<N>.apkg, um por nível (comum_fc.pacote_nivel), fora do git.
@@ -23,14 +25,21 @@ Regras (ver _specs/flashcards/README.md):
 - Pacote por nível: notas com a etiqueta hsk::N, mesmos GUIDs e IDs de baralho do completo,
   só a mídia citada nos campos dessas notas.
 - Palavra identificada pela chave (hanzi; homógrafo leva o pinyin: "得 děi").
+- Fonético e Grade: uma nota por família de fonético com três ou mais caracteres no HSK 1-6
+  (análise 13). A nota Fonético entra junto com o terceiro caractere da família (mesmo due);
+  a Grade leva os quatro primeiros caracteres da família na ordem de entrada (ou os três que
+  houver), um cartão cloze por caractere, e entra junto com o último deles. A classe
+  (confiável, só rima, enganoso) usa a mesma regra da fórmula da aba Famílias da análise 13:
+  confiável se metade ou mais tem a mesma sílaba; só rima se metade ou mais ao menos rima.
 """
 import html
 import re
 
 import genanki
+import openpyxl
 
-from comum_fc import (IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, pacote_nivel, escrever_tsv, ler_tsv,
-                      sem_cloze)
+from comum_fc import (IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, RAIZ, Log, pacote_nivel, escrever_tsv,
+                      ler_tsv, sem_cloze)
 
 MINIMO_SUBBARALHO = 5
 RAIZ_DECK = "学中文"
@@ -39,6 +48,14 @@ D_CAR_R = f"{RAIZ_DECK}::2 汉字 · Caracteres::部首 · Por radical"
 D_CAR_F = f"{RAIZ_DECK}::2 汉字 · Caracteres::声旁 · Por fonético"
 D_PAL = f"{RAIZ_DECK}::3 词汇 · Palavras"
 D_GRAM = f"{RAIZ_DECK}::5 语法 · Gramática"
+D_FON = f"{RAIZ_DECK}::1 偏旁 · Componentes::声旁 · Fonéticos"
+D_GRADE = f"{RAIZ_DECK}::1 偏旁 · Componentes::网格 · Grades"
+MINIMO_FAMILIA = 3   # caracteres da família para ter nota Fonético e Grade
+MAX_GRADE = 4        # casas da grade (cartões cloze por nota)
+RELACAO = ["rima diferente", "mesma rima", "mesma sílaba", "mesma sílaba e tom"]
+CLASSES_FON = {"Confiável": ("confiavel", "metade ou mais dos caracteres têm a mesma sílaba do fonético"),
+               "Só rima": ("so-rima", "a sílaba muda, mas metade ou mais rimam com o fonético"),
+               "Enganoso": ("enganoso", "menos da metade rima: não conte com o som")}
 FUNCOES = {  # sub-baralhos de gramática, na ordem em que o Anki os mostra (número no início)
     "basicas": "01 基本句 · Frases básicas", "perguntas": "02 疑问 · Perguntas", "negacao": "03 否定 · Negação",
     "lugar": "04 处所 · Lugar", "tempo": "05 时间 · Hora e data", "quantidade": "06 数量 · Números e quantidade",
@@ -86,6 +103,16 @@ CSS = """
 .nightMode .cloze { color: #D8B4FE; }
 .frase-py { font-size: 22px; color: #6B7280; margin-top: 4px; }
 .revisar { color: #9CA3AF; font-size: 13px; margin-top: 10px; }
+.pergunta { color: #6B7280; font-size: 18px; }
+.familia { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; text-align: center; }
+.familia span { white-space: nowrap; }
+.familia b { font-size: 26px; font-weight: normal; color: inherit; }
+.r3, .r2 { color: #15803D; } .r1 { color: #7E22CE; } .r0 { color: #B91C1C; }
+.nightMode .r3, .nightMode .r2 { color: #86EFAC; } .nightMode .r1 { color: #D8B4FE; } .nightMode .r0 { color: #FCA5A5; }
+.grade { margin: 12px auto; border-collapse: collapse; font-size: 34px; }
+.grade td { padding: 4px 8px; }
+.grade .g-op { color: #9CA3AF; font-size: 24px; }
+.grade .g-py { font-size: 20px; color: #6B7280; text-align: left; }
 
 /* MODO SÓ IMAGEM: para esconder a tradução nos cartões que têm imagem de sentido,
    apague o "/*" do início e o "*/" do fim da linha abaixo. Cartão sem imagem continua
@@ -192,6 +219,35 @@ M_GRAMATICA = genanki.Model(
                 '{{#Exemplo}}<div class="bloco"><div class="ex-hz">{{Exemplo}}</div>'
                 '<div class="ex-py">{{ExemploPinyin}}</div><div>{{ExemploTraducao}}</div></div>{{/Exemplo}}'
                 '<div class="meta">{{Funcao}}</div>'
+                '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
+    }], css=CSS, model_type=genanki.Model.CLOZE)
+
+
+M_FONETICO = genanki.Model(
+    1739200105, "学中文 Fonético",
+    fields=[{"name": n} for n in ["Fonetico", "Pinyin", "Traducao", "Audio", "Classe", "Explicacao", "Taxas",
+                                   "Familia", "Caracteres", "Revisar"]],
+    templates=[{
+        "name": "Som",
+        "qfmt": '<div class="hanzi">{{Fonetico}}</div><div class="pergunta">Que som este componente sugere?</div>',
+        "afmt": '<div class="hanzi">{{Fonetico}}</div><hr id="answer">'
+                '<div class="pinyin">{{Pinyin}}</div><div class="traducao">{{Traducao}}</div>'
+                '<div class="audio">{{Audio}}</div>'
+                '<div class="bloco"><b>{{Classe}}:</b> {{Explicacao}}<div class="meta">{{Taxas}}</div></div>'
+                '<div class="bloco"><div class="familia">{{Familia}}</div>'
+                '<div class="meta">{{Caracteres}} caracteres no HSK 1-6 · verde: mesma sílaba; roxo: mesma rima; vermelho: rima diferente</div></div>'
+                '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
+    }], css=CSS, sort_field_index=0)
+
+M_GRADE = genanki.Model(
+    1739200106, "学中文 Grade",
+    fields=[{"name": n} for n in ["Texto", "Fonetico", "Pinyin", "Classe", "Familia", "Id", "Revisar"]],
+    templates=[{
+        "name": "Casa",
+        "qfmt": '<table class="grade">{{cloze:Texto}}</table><div class="pergunta">Que caractere fecha a casa?</div>',
+        "afmt": '<table class="grade">{{cloze:Texto}}</table><hr id="answer">'
+                '<div class="bloco"><b>Fonético {{Fonetico}}</b> {{Pinyin}} · {{Classe}}'
+                '<div class="familia">{{Familia}}</div></div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, model_type=genanki.Model.CLOZE)
 
@@ -357,11 +413,70 @@ def main():
                          "Id": g["id"], "Revisar": "Frase, explicação e exemplo escritos por IA: revisar.", "deck": f"{D_GRAM}::{FUNCOES[g['funcao']]}",
                          "tags": " ".join(tags), "due": max(due[("caractere", x)] for x in frase if x in car_de)})
 
+    # Fonético e Grade: famílias da análise 13 (aba Caracteres: caractere, nível, pinyin,
+    # fonético, pinyin do fonético, semântico, som 0-3).
+    an13 = RAIZ / "analises" / "planilhas" / "fonetico_regularidade.xlsx"
+    cur_gf = RAIZ / "analises" / "curadoria" / "grade_fonetica_pt.tsv"
+    log.entrada(an13)
+    log.entrada(cur_gf)
+    pt_extra = {r["hanzi"]: r for r in ler_tsv(cur_gf)}
+    familias, py_fon = {}, {}
+    for l in openpyxl.load_workbook(an13, read_only=True)["Caracteres"].iter_rows(min_row=2, values_only=True):
+        if not l[0] or l[0] not in car_de or str(l[1]) not in NIVEIS:
+            continue
+        familias.setdefault(l[3], []).append({"hz": l[0], "py": l[2], "sem": l[5] or "", "som": int(l[6])})
+        py_fon[l[3]] = l[4]
+    linhas_f, linhas_x, sem_pt = [], [], []
+    for f, ms in familias.items():
+        if len(ms) < MINIMO_FAMILIA:
+            continue
+        ms.sort(key=lambda m: due[("caractere", m["hz"])])
+        n = len(ms)
+        silaba = sum(m["som"] >= 2 for m in ms) / n
+        rima = sum(m["som"] >= 1 for m in ms) / n
+        classe = "Confiável" if silaba >= 0.5 else "Só rima" if rima >= 0.5 else "Enganoso"
+        slug, explica = CLASSES_FON[classe]
+        pt = cc.get(f, {}).get("pt") or pt_extra.get(f, {}).get("pt", "")
+        if not pt:
+            sem_pt.append(f)
+        familia = "".join(f'<span class="r{m["som"]}"><b>{m["hz"]}</b> {m["py"]}</span>' for m in ms)
+        terceiro = ms[MINIMO_FAMILIA - 1]["hz"]
+        nivel_f = car_de[terceiro]["nivel"]
+        linhas_f.append({"Fonetico": f, "Pinyin": py_fon[f], "Traducao": pt,
+                         "Audio": audio("caractere", f) if f in car_de else "", "Classe": classe,
+                         "Explicacao": explica,
+                         "Taxas": f"mesma sílaba {silaba:.0%} · pelo menos rima {rima:.0%}".replace(".", ","),
+                         "Familia": familia, "Caracteres": n,
+                         "Revisar": "" if f in cc else "Sentido do fonético escrito por IA: revisar.",
+                         "deck": D_FON, "tags": f"hsk::{nivel_f} fono::{f} fonetico::{slug}",
+                         "due": due[("caractere", terceiro)]})
+        casas = ms[:MAX_GRADE]
+        ultimo = casas[-1]["hz"]
+        linhas_tab = []
+        for i, m in enumerate(casas, 1):
+            partes = [x for x in car_de[m["hz"]]["decomposicao"] if x not in IDC and x != f]
+            sem = m["sem"] or (partes[0] if len(partes) == 1 else car_de[m["hz"]]["radical"])
+            dica = html.escape(cc.get(m["hz"], {}).get("pt", "").split(";")[0].replace(":", " "))
+            linhas_tab.append(f'<tr><td>{sem}</td><td class="g-op">+</td><td>{f}</td><td class="g-op">=</td>'
+                              f'<td>{{{{c{i}::{m["hz"]}::{dica}}}}}</td><td class="g-py">{m["py"]}</td></tr>')
+        linhas_x.append({"Texto": "".join(linhas_tab), "Fonetico": f, "Pinyin": py_fon[f], "Classe": classe.lower(),
+                         "Familia": familia, "Id": f"grade:{f}", "Revisar": "",
+                         "deck": D_GRADE,
+                         "tags": " ".join([f"hsk::{car_de[ultimo]['nivel']}", f"fono::{f}", f"fonetico::{slug}"]
+                                          + [f"hanzi::{m['hz']}" for m in casas]),
+                         "due": due[("caractere", ultimo)]})
+    log.linha(f"Famílias de fonético com {MINIMO_FAMILIA}+ caracteres: {len(linhas_f)} notas Fonético e "
+              f"{len(linhas_x)} notas Grade ({sum(len(re.findall(r'{{c', l['Texto'])) for l in linhas_x)} cartões cloze)")
+    if sem_pt:
+        raise SystemExit(f"ERRO: fonético sem sentido em português (curadoria): {''.join(sem_pt)}")
+
     # ---------- CSVs ----------
     for nome, modelo, linhas, extra in [("radicais", M_RADICAL, linhas_r, []),
                                          ("caracteres", M_CARACTERE, linhas_c, ["deck_fonetico"]),
                                          ("palavras", M_PALAVRA, linhas_p, ["Chave"]),
-                                         ("gramatica", M_GRAMATICA, linhas_g, [])]:
+                                         ("gramatica", M_GRAMATICA, linhas_g, []),
+                                         ("foneticos", M_FONETICO, linhas_f, []),
+                                         ("grades", M_GRADE, linhas_x, [])]:
         campos = [f["name"] for f in modelo.fields]
         cab = campos + ["deck"] + extra + ["tags", "due"]
         cam = CSV / f"{nome}.tsv"
@@ -376,7 +491,8 @@ def main():
     # nota e IDs de baralho: importar o completo depois de um parcial atualiza as notas em vez
     # de duplicá-las. Cada pacote leva só a mídia citada pelos campos das suas notas.
     tipos = [("radical", M_RADICAL, linhas_r, "Radical"), ("caractere", M_CARACTERE, linhas_c, "Hanzi"),
-             ("palavra", M_PALAVRA, linhas_p, "Chave"), ("gramatica", M_GRAMATICA, linhas_g, "Id")]
+             ("palavra", M_PALAVRA, linhas_p, "Chave"), ("gramatica", M_GRAMATICA, linhas_g, "Id"),
+             ("fonetico", M_FONETICO, linhas_f, "Fonetico"), ("grade", M_GRADE, linhas_x, "Id")]
     re_midia = re.compile(r'\[sound:([^\]]+)\]|<img src="([^"]+)"')
 
     def nivel_da_linha(l):
@@ -408,7 +524,7 @@ def main():
                 dr.add_note(n)
                 cont[tipo] = cont.get(tipo, 0) + 1
                 cartoes += (2 if tipo == "caractere" else
-                            len(set(re.findall(r"\{\{c(\d+)::", l["Texto"]))) if tipo == "gramatica" else 1)
+                            len(set(re.findall(r"\{\{c(\d+)::", l["Texto"]))) if tipo in ("gramatica", "grade") else 1)
                 for c in campos:
                     arquivos.update(a or b for a, b in re_midia.findall(c))
         faltando = sorted(a for a in arquivos if not (MIDIA / a).exists())
@@ -416,7 +532,8 @@ def main():
             raise SystemExit(f"ERRO: mídia faltando em {saida.name}: {faltando[:5]}")
         genanki.Package(list(decks.values()), media_files=sorted(str(MIDIA / a) for a in arquivos)).write_to_file(saida)
         log.linha(f"{saida.name}: {cont.get('radical', 0)} radicais, {cont.get('caractere', 0)} caracteres, "
-                  f"{cont.get('palavra', 0)} palavras, {cont.get('gramatica', 0)} estruturas; {cartoes} cartões; "
+                  f"{cont.get('palavra', 0)} palavras, {cont.get('gramatica', 0)} estruturas, "
+                  f"{cont.get('fonetico', 0)} fonéticos, {cont.get('grade', 0)} grades; {cartoes} cartões; "
                   f"{len(decks)} sub-baralhos; {len(arquivos)} arquivos de mídia")
         log.saida(saida)
         return decks

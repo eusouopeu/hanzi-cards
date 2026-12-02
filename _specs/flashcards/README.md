@@ -2,13 +2,13 @@
 
 Baralhos para **estudar chinês** (HSK 1-6), não sobre a apresentação. Usam os dados de `_dados/brutos/` e de `analises/planilhas/` para decidir conteúdo, detalhamento e ordem.
 
-Situação (2 de dezembro de 2026): levas HSK 1 a HSK 6 geradas (radicais, caracteres, palavras e gramática), num pacote completo e num pacote por nível. Padrões, componentes fonéticos e grades entram nas próximas levas.
+Situação (2 de dezembro de 2026): levas HSK 1 a HSK 6 geradas (radicais, caracteres, palavras e gramática), num pacote completo e num pacote por nível. Notas Fonético e Grade (famílias de fonético com três ou mais caracteres) entram na mesma leva. Padrões ficam para as próximas.
 
 ## Baralhos
 
 ```
 学中文
-├── 1 偏旁 · Componentes      radicais de sentido; radicais que se confundem; componentes fonéticos; grades fonético × semântico
+├── 1 偏旁 · Componentes      部首 · Radicais; 声旁 · Fonéticos (241); 网格 · Grades (241, cloze por casa)
 ├── 2 汉字 · Caracteres       2.632
 │   ├── 部首 · Por radical         um sub-baralho por radical com cinco ou mais caracteres; os demais em "outros"
 │   └── 声旁 · Por fonético        um sub-baralho por fonético com cinco ou mais caracteres; os demais em "outros"; pictogramas e ideogramas em "sem fonético"
@@ -48,7 +48,8 @@ Toda frente é só hanzi, sem áudio e sem português, exceto na gramática: lá
 | Caractere | hanzi, leituras, tradução PT, imagem, áudio por leitura, tipo, radical (部首), componente semântico, fonético, decomposição, traços, palavras, frequência (pista etimológica e inglês ficam guardados na nota, sem aparecer no cartão) (Make Me a Hanzi, listas HSK, curadoria) | 义 Sentido (eixo do radical); 音 Som (eixo do fonético) |
 | Radical | forma, nome (三点水), pinyin, tradução PT, imagem, áudio do nome, nº de caracteres no HSK 1-6, exemplos (Make Me a Hanzi, curadoria) | Reconhecer |
 | Gramática | frase com lacuna (cloze), pinyin, tradução PT, áudio da frase inteira, estrutura, explicação PT, função, segundo exemplo sem áudio (curadoria `gramatica_pt.tsv`, com seleção e nível pelos pontos do programa oficial do HSK 2.0, de 2015) | Lacuna (um cartão por nota; estruturas em par, como 因为…所以…, escondem as duas partes juntas) |
-| Grade | fonético × semântico → caractere (`grade_fonetica.xlsx`, `colunas_radicais.xlsx`) | Cloze por casa (levas futuras) |
+| Fonético | componente, pinyin, sentido PT, áudio (quando é caractere do HSK), classe (confiável, só rima, enganoso) com a explicação, taxas de mesma sílaba e de rima, família colorida pela relação de som (verde mesma sílaba, roxo mesma rima, vermelho rima diferente) (`fonetico_regularidade.xlsx`, aba Caracteres; sentido do fonético sem cartão em `analises/curadoria/grade_fonetica_pt.tsv`) | Som: frente com o componente e "Que som este componente sugere?" |
+| Grade | até quatro linhas "semântico + fonético = caractere" da mesma família, com o pinyin de cada caractere; a casa escondida mostra o sentido PT como dica; no verso, a família inteira (mesma fonte da nota Fonético) | Casa: um cartão cloze por caractere |
 
 ## Ordem dos cartões novos
 
@@ -86,6 +87,8 @@ Toda frente é só hanzi, sem áudio e sem português, exceto na gramática: lá
 ## Decisões
 
 Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1. Na leva de gramática: 15 sub-baralhos por função, numerados para ficar na ordem de estudo; etiquetas `hsk::N`, `funcao::X` e `hanzi::` dos caracteres escondidos; cada frase e cada exemplo usam só caracteres do nível da estrutura ou abaixo (o script para se não); o cartão entra junto com o último caractere da frase, com o mesmo `due`, sem mudar a posição dos outros cartões; 过 (experiência) fica para a leva HSK 3, porque o caractere é do nível 3 na lista HSK 2.0. Na leva HSK 2: homógrafos (得 de / děi, 还 hái / huán, 长 cháng / zhǎng) viram notas separadas, com chave "hanzi pinyin" a partir da segunda ocorrência; quando a síntese lê o hanzi sozinho com a leitura errada, a curadoria dá outro texto com o mesmo som (还 huán → 环) e o cartão mostra o rótulo; erros de pinyin da lista de origem são corrigidos em `01_dados.py` e registrados no log (打篮球 vinha como "dá"). Na leva HSK 3: 只 vira duas notas (zhī classificador, zhǐ advérbio, com áudio por 纸); entram 43 estruturas gramaticais, entre elas 过, 把, 被, os complementos de resultado, direção e possibilidade e as comparações com 更, 跟…一样 e 没有…那么; os exemplos de palavra evitam caracteres acima do nível quando há alternativa natural (ficou 刮风, porque 风 é do HSK 4 nessa lista). Na leva HSK 4: 601 palavras, 453 caracteres, 39 radicais e 37 estruturas (conectivos 不但…而且, 即使…也, 无论…都, 只要…就, 只有…才, ênfase com 连…都 e pronome interrogativo + 都, perguntas retóricas com 难道, complementos 起来, 下去, 出来, entre outras). Na leva HSK 5: 1.300 palavras, 639 caracteres, 26 radicais e 35 estruturas (除非, 何况, 反而, 不如 e 与其…不如, 宁可…也不, 凡是…都, 毕竟, 难怪, 以免, 万一, 哪怕…也, 非…不可, 何必, 简直, 居然, 趁, 对于, 至于, 从而, 此外, entre outras); exemplos com caracteres acima do nível foram reescritos. Na leva HSK 6: 2.500 palavras, 922 caracteres, 13 radicais e 29 estruturas (以致 e 以至, 鉴于, 倘若, 况且, 固然…但是, 未免, 宁愿…也不, 不惜, 不料, 势必, 务必, 进而, 反之, 无非, 偏偏, 明明, 索性, 难免, 何尝, 与其说…不如说, 即便…也, 连同, 本着, 截至, 迄今为止, 而已, 大不了, 以便, 免得); 19 exemplos de palavra com caracteres acima do nível foram reescritos. A lista traz 等, 对 e 过 duas vezes no nível 4, com a mesma leitura: viram notas separadas por sentido (等 esperar / etc.; 对 certo / para com; 过 passar / partícula), sem áudio alternativo. Ficaram exemplos com 弹钢琴, porque 钢 está acima do nível.
+
+Em 2 de dezembro de 2026, notas Fonético e Grade: uma nota de cada por família de fonético com três ou mais caracteres no HSK 1-6 (241 famílias, da análise 13, e não das grades 4 × 4 e 3 × 3 de `grade_fonetica.xlsx`, que misturam caracteres fora do HSK e repetem os mesmos caracteres em muitas grades). A classe segue a regra da aba Famílias da análise 13. O Fonético entra junto com o terceiro caractere da família; a Grade leva os quatro primeiros caracteres da família na ordem de entrada e entra junto com o último deles, então nenhuma casa pede caractere que ainda não apareceu. Os dois ficam no nível desse caractere (etiqueta `hsk::N`), com as etiquetas `fono::X` e `fonetico::confiavel|so-rima|enganoso`; a Grade leva também `hanzi::` de cada casa. O sentido de 34 fonéticos sem cartão foi escrito por IA e está marcado para revisão.
 
 Em 2 de dezembro de 2026, depois do redesenho do site: um `.apkg` por nível "por enquanto", além do completo, filtrado pela etiqueta `hsk::N`.
 
