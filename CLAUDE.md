@@ -28,13 +28,9 @@ Pedido de um tipo novo de produto: criar `_specs/<produto>/README.md` e uma linh
 
 ## Estilo das respostas no chat
 
-Caveman intermediário (entre o full e o ultra da skill `caveman`), só nas respostas do chat:
+No início de toda sessão, antes da primeira resposta, invocar a skill `caveman` no modo **full** (`Skill caveman` com argumento `full`) e seguir as regras dela em todas as respostas do chat. Além dela, vale uma regra do modo ultra:
 
-- **Base full:** sem artigos, frases em fragmento, palavras curtas, sem enrolação nem narração de ferramenta.
-- **Do ultra, só "cada fato uma vez":** sem recapitulação, sem repetir o mesmo dado em duas seções.
-- **Conjunções ficam** (porque, mas, senão, então): o porquê de cada decisão e de cada ressalva aparece explícito.
-- **Listas e tabelas** só quando têm estrutura real.
-- Sem abreviação inventada e sem setas (→).
+- **Cada fato uma vez:** sem recapitulação, sem repetir o mesmo dado em duas seções.
 
 Fora do chat vale prosa normal: commits, specs, CLAUDE.md, memórias, READMEs e documentos. Avisos de segurança e confirmações de ação irreversível também saem em prosa normal.
 
