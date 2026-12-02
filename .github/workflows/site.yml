@@ -32,8 +32,10 @@ jobs:
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - name: Exportar baralhos
+      - name: Exportar baralhos e baixar a mídia do Release
         run: pnpm dados
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: pnpm check
       - run: pnpm build
       - name: Copiar páginas do arquivo

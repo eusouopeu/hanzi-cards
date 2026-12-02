@@ -77,6 +77,7 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
   1. `01_dados.py`: caracteres, palavras, radicais e fonéticos do HSK 1-6 em `_dados/derivados/flashcards/`.
   2. `02_midia.py`: imagens WebP e áudio em `flashcards/midia/`, `flashcards/creditos.md`.
   3. `03_pacote.py`: CSVs em `flashcards/csv/` e o pacote em `flashcards/apkg/`.
+  4. `04_release.py`: publica a leva como GitHub Release (`baralhos-<leva>`) com o .apkg, o zip de mídia e os créditos; o site baixa dele a mídia e os links de download (ver [`../site/README.md`](../site/README.md)).
 - **Curadoria** (escrita à mão ou por IA, marcada para revisão): `flashcards/curadoria/{palavras,caracteres,radicais}_pt.tsv`, com tradução, classe principal e classes, exemplo e imagem. Mudança de conteúdo entra aqui, nunca no CSV.
 - **Fonte da verdade do baralho:** um TSV por tipo de nota em `flashcards/csv/`, uma linha por nota, com campos, sub-baralho, etiquetas e posição de entrada. O caractere tem duas colunas de sub-baralho (`deck` para o cartão 义, `deck_fonetico` para o 音), o que a importação de CSV do Anki não aceita; por isso a importação é sempre pelo `.apkg`.
 - **Pacote:** `.apkg` gerado com `genanki`, um só, com todos os níveis já gerados (`学中文_HSK1-2.apkg`; níveis e nome em `comum_fc.py`). Cada leva nova entra depois das anteriores na ordem dos cartões novos, sem mudar a posição delas. IDs de nota e de baralho são estáveis: reimportar uma leva atualiza as notas sem perder o histórico de revisão. `flashcards/midia/` e `flashcards/apkg/` ficam fora do git.

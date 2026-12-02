@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const secoes: { zh: string; pt: string; texto: string; href?: string }[] = [
   { zh: '分析', pt: 'Análises', texto: 'Gráficos, tabelas e matrizes sobre o vocabulário do HSK 1-6: radicais, componentes fonéticos, famílias de palavras e afixos.' },
   { zh: '练习', pt: 'Praticar', texto: 'Os baralhos de flashcards no navegador, para folhear ou estudar com repetição espaçada.', href: `${base}/praticar/` },
-  { zh: '下载', pt: 'Baixar', texto: 'Cada baralho em .apkg para o Anki, os CSV de origem e as planilhas das análises.' },
+  { zh: '下载', pt: 'Baixar', texto: 'Os baralhos em .apkg para o Anki, os dados de origem em TSV e a mídia dos cartões.', href: `${base}/baixar/` },
 ];
 ---
 <Base title="学中文">
@@ -18,7 +18,7 @@ const secoes: { zh: string; pt: string; texto: string; href?: string }[] = [
       <li class="card">
         <p class="titulo"><span class="zh">{s.zh}</span> {s.href ? <a href={s.href}>{s.pt}</a> : s.pt}</p>
         <p class="sub">{s.texto}</p>
-        {s.href ? <a class="selo" href={s.href}>Folhear os baralhos</a> : <p class="selo">Em construção</p>}
+        {s.href ? <a class="selo" href={s.href}>{s.zh === '下载' ? 'Baixar os baralhos' : 'Folhear os baralhos'}</a> : <p class="selo">Em construção</p>}
       </li>
     ))}
   </ul>

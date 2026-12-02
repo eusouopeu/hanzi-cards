@@ -9,6 +9,7 @@ Saídas (fora do git, refeitas a cada build):
   posição de entrada) e a origem (script, SHA-256 do script e de cada TSV lido).
 - site/public/dados/baralhos/index.json: lista dos baralhos com contagens, sub-baralhos e
   níveis, lida pelas páginas no build.
+- site/public/dados/csv/<tipo>.tsv: cópia dos TSV, para download na página /baixar/.
 - site/public/midia: atalho para flashcards/midia quando a pasta existe (só na máquina
   local; no Actions a mídia vem do Release, passo 3 da spec).
 
@@ -23,6 +24,7 @@ Uso: python3 site/scripts/02_exportar_baralhos.py
 import csv
 import json
 import re
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -78,6 +80,9 @@ def main():
             log.linha(f"AUSENTE  {caminho.relative_to(RAIZ)}: tipo '{tipo}' fica fora do site")
             continue
         log.entrada(caminho)
+        copia = SITE / "public" / "dados" / "csv" / arquivo
+        copia.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(caminho, copia)
         fonte = {"arquivo": str(caminho.relative_to(RAIZ)), "sha256": comum.sha256(caminho)}
         linhas = ler_tsv(caminho)
         ids = set()

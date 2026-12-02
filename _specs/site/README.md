@@ -2,7 +2,7 @@
 
 Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
-Situação (2 de dezembro de 2026): passos 1 e 2 prontos (esqueleto Astro publicado pelo Actions; exportador de baralhos e página de folhear, ainda sem mídia no site publicado). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
+Situação (2 de dezembro de 2026): passos 1 a 3 prontos (esqueleto publicado pelo Actions; folhear os baralhos; Release `baralhos-hsk1-2` com mídia e página de downloads). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
 ## Decisões
 
@@ -33,7 +33,9 @@ site/                          projeto Astro (o único lugar com Node; instalar 
 └── public/dados/                          gerado no build, fora do git
 site/scripts/
 ├── 01_exportar_analises.py    lê os .xlsx (valores recalculados) e grava JSON por análise
-└── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava um JSON por baralho principal mais o índice (pnpm dados)
+├── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava um JSON por baralho principal, o índice e cópias dos TSV
+└── 03_baixar_release.py       lista os Releases baralhos-* e baixa o zip de mídia do mais recente para public/midia
+                               (os dois rodam com pnpm dados; no Actions, com o GITHUB_TOKEN do job)
 .github/workflows/site.yml     Python, baixa o Release, roda os exportadores, build Astro, deploy Pages
 ```
 
@@ -66,6 +68,8 @@ Cada página mostra no rodapé a fonte, a planilha e o log de origem, e um botã
 - Um `.apkg` por baralho principal (Componentes, Caracteres, Palavras, Padrões, Gramática) além do pacote completo da leva. Exige que `03_pacote.py` passe a gerar um pacote por baralho; os IDs estáveis garantem que importar o completo depois de um parcial não duplica notas.
 - CSV de cada tipo de nota, `.zip` de mídia e `flashcards/creditos.md`.
 - Os links apontam para os arquivos do Release mais recente; a página lista também as levas anteriores.
+- **Publicar uma leva:** depois de `03_pacote.py`, rodar `flashcards/scripts/04_release.py`. Ele cria o Release `baralhos-<leva>` (ou substitui os arquivos, se a leva já existe) com o .apkg, o zip de mídia e o `creditos.md`. Os anexos têm nome ASCII (`xuezhongwen-hsk1-2.apkg`) porque o GitHub apaga caracteres chineses do nome. O site só mostra mídia e pacote novos depois do Release e de um novo build (push ou execução manual do workflow).
+- Enquanto o Release não acompanha os TSV (leva nova gerada e ainda não publicada), os cartões novos aparecem no site sem imagem e sem áudio.
 
 ## Hospedagem e limites
 

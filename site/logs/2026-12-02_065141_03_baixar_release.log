@@ -1,0 +1,12 @@
+Script: site/scripts/03_baixar_release.py
+SHA-256 do script: a70bc5a92e8f4bd40edf595fe9d0cba20b93938de4f1beb5471e4dffb910a4b3
+Início: 2026-12-02 06:51:41
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: ['--forcar']
+
+RELEASE  baralhos-hsk1-2  3 arquivos  2026-12-02T09:50:24Z
+SAÍDA    site/public/dados/releases.json  sha256=fe32b06a23d9ea327fbd2ce39fdd00b801ffe4df110b91a9e1fa40a0a7253054
+BAIXADO  baralhos-hsk1-2/xuezhongwen-midia-hsk1-2.zip  sha256=b8616228f417b2a231f69eaf856c6277f4118391592b4ab9111dece3b26b19bc
+MÍDIA    1091 arquivos em site/public/midia
+
+Fim: 2026-12-02 06:51:47

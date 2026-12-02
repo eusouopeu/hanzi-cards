@@ -53,3 +53,18 @@ export function partesNome(nome: string): { zh: string; pt: string } {
   const [zh, pt] = (resto ?? nome).split(' · ');
   return { zh, pt: pt ?? '' };
 }
+
+export interface Leva {
+  tag: string;
+  nome: string;
+  publicado_em: string;
+  url: string;
+  arquivos: { nome: string; bytes: number; url: string }[];
+}
+
+/** Levas publicadas como Release (scripts/03_baixar_release.py). Sem o arquivo, lista vazia. */
+export function levasPublicadas(): { repo: string; levas: Leva[] } {
+  const caminho = resolve(process.cwd(), 'public/dados/releases.json');
+  if (!existsSync(caminho)) return { repo: 'eusouopeu/estudos-china-mandarim', levas: [] };
+  return JSON.parse(readFileSync(caminho, 'utf-8'));
+}
