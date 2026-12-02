@@ -1,0 +1,26 @@
+Script: site/scripts/02_exportar_baralhos.py
+SHA-256 do script: 9dc4cd34a21fa7c15f6e54dc68eeabfaa91c162a69e704d1bbe2d15951a26622
+Início: 2026-12-02 06:44:55
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  flashcards/csv/radicais.tsv  sha256=b51cc68162644bc90790076a919cd5b3796e4695a00c9700f51ade6530e859b9
+         130 notas do tipo 'radical'
+ENTRADA  flashcards/csv/caracteres.tsv  sha256=29db6727be7056021a0623e3c57e4609e6a1f88dc4aaedf0775852afaf08d3e2
+         346 notas do tipo 'caractere'
+ENTRADA  flashcards/csv/palavras.tsv  sha256=ce700d493491f32fd5d7a37621c67f2fd293f66eaa5a4c498f6dc151656583e1
+         300 notas do tipo 'palavra'
+ENTRADA  flashcards/csv/gramatica.tsv  sha256=4a148c1c9c08a8c5bdb9c148c875cff8033909ba5c5e5a231b43c7216be91d80
+         62 notas do tipo 'gramatica'
+SAÍDA    site/public/dados/baralhos/componentes.json  sha256=6fddb49355f4a78d25aae632924d3d245bf73b58086836f3487c03c452e52fb1
+         1 偏旁 · Componentes: 130 notas, 130 cartões, 1 sub-baralhos
+SAÍDA    site/public/dados/baralhos/caracteres.json  sha256=c2b10c0f656aee590cbd5452a6bcf8dba7b707820e1e5684e69a119a0851e8c5
+         2 汉字 · Caracteres: 346 notas, 692 cartões, 122 sub-baralhos
+SAÍDA    site/public/dados/baralhos/palavras.json  sha256=0d8757c4a791993fe310642bf4b55269a9ec31d0d7097ecc182893d2dff86c2a
+         3 词汇 · Palavras: 300 notas, 300 cartões, 14 sub-baralhos
+SAÍDA    site/public/dados/baralhos/gramatica.json  sha256=b722799a2e306858021bbb17bf9bd28b1a963d881d5c2bf1e6a5f33326fe825d
+         5 语法 · Gramática: 62 notas, 62 cartões, 15 sub-baralhos
+SAÍDA    site/public/dados/baralhos/index.json  sha256=0f53a0cad88629db67ea9d32dd4218b9df46477f6bab05123ed6000faafe0ed5
+MÍDIA    site/public/midia aponta para flashcards/midia
+
+Fim: 2026-12-02 06:44:55

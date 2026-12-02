@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dados": "python3 scripts/02_exportar_baralhos.py",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

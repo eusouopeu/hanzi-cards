@@ -24,6 +24,7 @@
   --text-sub: var(--muted);
   --accent: var(--purple-700);
   --accent-soft: var(--purple-100);
+  --on-accent: #FFFFFF;
   --line: var(--border);
 
   --font: 'Noto Sans SC', system-ui, 'PingFang SC', sans-serif;
@@ -39,6 +40,7 @@
     --text-sub: #A1A1AA;
     --accent: var(--purple-400);
     --accent-soft: #2A2236;
+    --on-accent: #14111A;
     --line: #2F2A38;
   }
 }

@@ -12,9 +12,11 @@ const { title, description = 'Estudos de mandarim e da China: análises, flashca
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
   { href: `${base}/`, label: '首页', pt: 'Início' },
+  { href: `${base}/praticar/`, label: '练习', pt: 'Praticar' },
   { href: `${base}/sobre/`, label: '关于', pt: 'Sobre' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '');
+const ativo = (href: string) => { const h = href.replace(/\/$/, ''); return h === base ? path === base : path.startsWith(h); };
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -31,7 +33,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
         <a class="marca" href={`${base}/`}>学中文</a>
         <nav aria-label="Principal">
           {nav.map((item) => (
-            <a href={item.href} aria-current={path === item.href.replace(/\/$/, '') ? 'page' : undefined}>
+            <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>
               <span class="zh">{item.label}</span> {item.pt}
             </a>
           ))}

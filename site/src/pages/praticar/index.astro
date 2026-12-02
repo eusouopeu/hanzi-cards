@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { indiceBaralhos, partesNome } from '../../lib/baralhos';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const baralhos = indiceBaralhos();
+const fmt = new Intl.NumberFormat('pt-BR');
+---
+<Base title="Praticar" description="Os baralhos de flashcards do 学中文 no navegador.">
+  <h1><span class="zh">练习</span> Praticar</h1>
+  <p class="sub lead">
+    Escolha um baralho para folhear os cartões: toque no cartão para virar, use as setas para andar.
+    A sessão com repetição espaçada chega no próximo passo.
+  </p>
+
+  <ul class="cards">
+    {baralhos.map((b) => {
+      const { zh, pt } = partesNome(b.nome);
+      return (
+        <li>
+          <a class="card" href={`${base}/praticar/${b.slug}/`}>
+            <span class="zh-grande">{zh}</span>
+            <span class="titulo">{pt}</span>
+            <span class="sub">
+              {fmt.format(b.cartoes)} cartões{b.cartoes !== b.notas && ` de ${fmt.format(b.notas)} notas`}
+            </span>
+            <span class="niveis">
+              {Object.entries(b.niveis).map(([n, q]) => (
+                <span class="nivel">HSK {n} · {fmt.format(q)}</span>
+              ))}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Base>
+
+<style>
+  .lead { font-size: 1.125rem; max-width: 60ch; }
+  .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { display: flex; flex-direction: column; gap: 4px; height: 100%; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text); transition: border-color 0.15s; }
+  .card:hover { border-color: var(--accent); }
+  .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .titulo { font-size: 1.125rem; font-weight: 700; }
+  .niveis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .nivel { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+</style>

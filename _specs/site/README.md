@@ -2,7 +2,7 @@
 
 Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
-Situação (2 de dezembro de 2026): passo 1 pronto (esqueleto Astro com início e sobre, publicado pelo Actions). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
+Situação (2 de dezembro de 2026): passos 1 e 2 prontos (esqueleto Astro publicado pelo Actions; exportador de baralhos e página de folhear, ainda sem mídia no site publicado). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
 ## Decisões
 
@@ -31,13 +31,13 @@ site/                          projeto Astro (o único lugar com Node; instalar 
 │   ├── lib/srs.ts                         agendador (FSRS) e persistência em localStorage
 │   └── styles/tokens.css                  cores e fonte de _specs/_comum/design-tokens.md
 └── public/dados/                          gerado no build, fora do git
-scripts/site/
+site/scripts/
 ├── 01_exportar_analises.py    lê os .xlsx (valores recalculados) e grava JSON por análise
-└── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava JSON por baralho e sub-baralho
+└── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava um JSON por baralho principal mais o índice (pnpm dados)
 .github/workflows/site.yml     Python, baixa o Release, roda os exportadores, build Astro, deploy Pages
 ```
 
-Os exportadores seguem [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastreaveis.md): log em `site/logs/`, e cada JSON leva script de origem, data e SHA-256 da planilha ou do TSV lido. Nenhum número é digitado no site.
+Os exportadores seguem [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastreaveis.md): log em `site/logs/` (versionado nas execuções locais; no Actions o log fica só na saída do job), e cada JSON leva script de origem, data e SHA-256 da planilha ou do TSV lido. Nenhum número é digitado no site.
 
 ## Análises
 
@@ -58,7 +58,7 @@ Cada página mostra no rodapé a fonte, a planilha e o log de origem, e um botã
 
 - **Dados:** os mesmos TSV de `flashcards/csv/`, já com sub-baralho, etiquetas e posição de entrada; o site respeita a ordem dos cartões novos da spec de flashcards.
 - **Cartão:** mesmo layout do Anki (frente só hanzi; verso com imagem, pinyin, tradução, áudio e exemplos), inclusive o modo "só imagem".
-- **Folhear:** sem agendamento; filtros por baralho, sub-baralho, nível e etiqueta.
+- **Folhear:** sem agendamento; filtros por sub-baralho (ou grupo inteiro, como todo o eixo 声旁), nível (HSK 1-3 marcados de início) e busca em hanzi, pinyin sem acento, tradução e etiquetas; opções de embaralhar, só imagem e som ao virar, guardadas no navegador. No celular os filtros começam recolhidos. Na máquina local, `public/midia` é um atalho para `flashcards/midia`; no site publicado a mídia chega com o Release (passo 3), e até lá imagem e áudio somem sem quebrar o cartão.
 - **Sessão espaçada:** FSRS com quatro botões (de novo, difícil, bom, fácil); HSK 4-6 ocultos por padrão, conforme [`../_comum/nivel-do-estudante.md`](../_comum/nivel-do-estudante.md). O progresso fica no navegador: limpar os dados do site apaga o histórico, por isso a página oferece exportar e importar o JSON. O histórico do site é separado do Anki.
 
 ## Downloads
