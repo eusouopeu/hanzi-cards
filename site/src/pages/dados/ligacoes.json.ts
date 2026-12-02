@@ -17,7 +17,7 @@ const CJK = /[⺀-⿟㐀-䶿一-鿿]/u;
 
 function tipoDe(slug: string, c: Record<string, string>): string {
   if (slug === 'componentes') return 'Componente';
-  if (slug === 'caracteres') return maiuscula(limpar(c.Tipo).replace(/\s*\(.*\)$/, '').replace(/^fonossemântico/, 'fono-semântico'));
+  if (slug === 'caracteres') return maiuscula(limpar(c.Tipo).replace(/\s*\(.*\)$/, ''));
   return maiuscula(limpar(c.Classe));
 }
 

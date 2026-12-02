@@ -60,7 +60,7 @@ SINGULAR = {"substantivo": "substantivo", "verbo": "verbo", "adjetivo": "adjetiv
             "conjuncao": "conjunção", "particula": "partícula", "interjeicao": "interjeição", "tempo": "palavra de tempo",
             "localizador": "localizador", "expressao": "expressão"}
 TIPOS_PT = {"pictograma": "pictograma (象形)", "ideograma::simples": "ideograma simples (指事)",
-            "ideograma::composto": "ideograma composto (会意)", "fonosemantico": "fonossemântico (形声)",
+            "ideograma::composto": "ideograma composto (会意)", "fonosemantico": "fono-semântico (形声)",
             "sem-dados": "sem dados"}
 
 CSS = """
