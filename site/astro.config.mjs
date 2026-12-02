@@ -3,6 +3,6 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://eusouopeu.github.io',
-  base: '/estudos-china-mandarim',
+  base: '/hanzi-cards',
   trailingSlash: 'ignore',
 });

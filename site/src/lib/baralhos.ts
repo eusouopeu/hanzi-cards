@@ -65,6 +65,6 @@ export interface Leva {
 /** Levas publicadas como Release (scripts/03_baixar_release.py). Sem o arquivo, lista vazia. */
 export function levasPublicadas(): { repo: string; levas: Leva[] } {
   const caminho = resolve(process.cwd(), 'public/dados/releases.json');
-  if (!existsSync(caminho)) return { repo: 'eusouopeu/estudos-china-mandarim', levas: [] };
+  if (!existsSync(caminho)) return { repo: 'eusouopeu/hanzi-cards', levas: [] };
   return JSON.parse(readFileSync(caminho, 'utf-8'));
 }

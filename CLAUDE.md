@@ -2,7 +2,7 @@
 
 Hub de geração de conteúdo de estudo de mandarim e da China: flashcards, análises de dados, planilhas e infográficos. O objetivo é **estudar chinês**; os produtos não são sobre um trabalho específico.
 
-Repositório: `github.com/eusouopeu/estudos-china-mandarim` (público). Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`.
+Repositório: `github.com/eusouopeu/hanzi-cards` (público). Antes de mexer: `git pull`. Depois de cada rodada: commit e `git push`.
 
 ## Antes de qualquer pedido, ler a spec do produto
 

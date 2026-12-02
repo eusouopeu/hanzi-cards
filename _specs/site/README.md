@@ -1,6 +1,6 @@
 # Site de estudos (GitHub Pages)
 
-Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
+Site estático em `eusouopeu.github.io/hanzi-cards/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
 Situação (2 de dezembro de 2026): passos 1 a 4 prontos (esqueleto publicado pelo Actions; folhear e estudar os baralhos; Releases com mídia e página de downloads). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
@@ -16,7 +16,7 @@ Tomadas em 2 de dezembro de 2026:
 
 ```
 site/                          projeto Astro (o único lugar com Node; instalar com pnpm)
-├── astro.config.mjs           base: /estudos-china-mandarim/
+├── astro.config.mjs           base: /hanzi-cards/
 ├── src/
 │   ├── pages/
 │   │   ├── index.astro                    início: o que tem, por onde começar, nível de referência

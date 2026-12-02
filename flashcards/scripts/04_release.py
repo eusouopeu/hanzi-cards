@@ -6,7 +6,7 @@ pastas _fontes e _preview) e flashcards/creditos.md.
 Saídas:
 - flashcards/apkg/学中文_midia_<leva>.zip: imagens e áudios da leva, para o site e para
   quem quiser a mídia solta (fora do git, como o .apkg).
-- Release `baralhos-<leva>` em github.com/eusouopeu/estudos-china-mandarim com o .apkg,
+- Release `baralhos-<leva>` em github.com/eusouopeu/hanzi-cards com o .apkg,
   o .zip de mídia e o creditos.md. Se o Release já existe, os arquivos são substituídos
   (mesma leva regerada); uma leva nova cria um Release novo.
 
@@ -32,7 +32,7 @@ from pathlib import Path
 
 from comum_fc import APKG, FC, MIDIA, NIVEIS, PACOTE, Log, sha256
 
-REPO = "eusouopeu/estudos-china-mandarim"
+REPO = "eusouopeu/hanzi-cards"
 DATA_FIXA = (2026, 1, 1, 0, 0, 0)
 
 

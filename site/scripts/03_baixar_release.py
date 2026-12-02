@@ -1,6 +1,6 @@
 """Lê os Releases dos baralhos e prepara a mídia do site.
 
-Entradas: Releases `baralhos-*` de github.com/eusouopeu/estudos-china-mandarim, publicados por
+Entradas: Releases `baralhos-*` de github.com/eusouopeu/hanzi-cards, publicados por
 flashcards/scripts/04_release.py (lidos com o `gh`; no Actions, com o GITHUB_TOKEN do job).
 
 Saídas (fora do git, refeitas a cada build):
@@ -26,7 +26,7 @@ import comum  # noqa: E402
 
 comum.LOGS = SITE / "logs"
 RAIZ = comum.RAIZ
-REPO = "eusouopeu/estudos-china-mandarim"
+REPO = "eusouopeu/hanzi-cards"
 DADOS = SITE / "public" / "dados"
 MIDIA_SITE = SITE / "public" / "midia"
 
