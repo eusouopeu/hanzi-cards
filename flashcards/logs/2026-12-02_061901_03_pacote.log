@@ -1,0 +1,159 @@
+Script: flashcards/scripts/03_pacote.py
+SHA-256 do script: 874d78ec7c4bbc60e3bf0044de2b0e4e7f9c21dc7064087212d1023e31a62dab
+Início: 2026-12-02 06:19:01
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/derivados/flashcards/palavras.tsv  sha256=335378db468c56437fb238c342c31b39aa3c8d0db77f99150f97ba8bff5f0b86
+ENTRADA  _dados/derivados/flashcards/caracteres.tsv  sha256=6b636d423a5ae907d0e7c9a06f16b41a71feb06969800e2a811c5a7ba10ae84e
+ENTRADA  _dados/derivados/flashcards/radicais.tsv  sha256=dd8761f5a880ee4ffaf31ac03eb1dfedc8bba65da97036d9a7c2d67724ec1920
+ENTRADA  _dados/derivados/flashcards/foneticos.tsv  sha256=c3c9fb4025dc9872f2085100e7bd7e9a36a03f93bdfea66553c17da22c1d9afd
+ENTRADA  _dados/derivados/flashcards/midia.tsv  sha256=301ef332a35bfc0cae825903f53651d880a05c2cb87ada8cb6121f924dee0716
+ENTRADA  flashcards/curadoria/palavras_pt.tsv  sha256=a2e204fed98b6dfdc5152bb9d2ac21ec9e99ee2847f249bd1e524a811ff34ee6
+ENTRADA  flashcards/curadoria/caracteres_pt.tsv  sha256=76a80436fdcb545288ca9502713c4114234e8eed8e89c43cd28d96baf72b3135
+ENTRADA  flashcards/curadoria/radicais_pt.tsv  sha256=d84a32e305f6e346aac5993a1a8ab5004acd8c7cd44bab18e3577b89420fc88b
+SAÍDA    flashcards/csv/radicais.tsv  sha256=b51cc68162644bc90790076a919cd5b3796e4695a00c9700f51ade6530e859b9
+SAÍDA    flashcards/csv/caracteres.tsv  sha256=29db6727be7056021a0623e3c57e4609e6a1f88dc4aaedf0775852afaf08d3e2
+SAÍDA    flashcards/csv/palavras.tsv  sha256=ce700d493491f32fd5d7a37621c67f2fd293f66eaa5a4c498f6dc151656583e1
+Notas: 130 radicais, 346 caracteres (692 cartões), 300 palavras; total de cartões 1122
+Sub-baralhos: 137; arquivos de mídia: 1028
+  学中文::1 偏旁 · Componentes::部首 · Radicais: 130 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::丁 dīng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::且 qiě: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::中 zhōng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::乍: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::交 jiāo: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::亥: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::京 jīng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::令 lìng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::元 yuán: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::其 qí: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::其他 · Outros: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::加 jiā: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::包 bāo: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::占 zhàn: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::只 zhī, zhǐ: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::各 gè: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::合 hé: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::尚 shàng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::工 gōng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::己 jǐ: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::巴 bā: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::戋: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::方 fāng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::无声旁 · Sem fonético: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::旦 dàn: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::曷: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::生 shēng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::白 bái: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::羊 yáng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::者 zhě: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::艮: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::隹: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::青 qīng: 0 notas
+  学中文::2 汉字 · Caracteres::声旁 · Por fonético::非 fēi: 0 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::⺮ 竹字头: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::⺼ 肉月旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::一 横: 9 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::丨 竖: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::丶 点: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::丷 倒八: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::丿 撇: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::二 二字: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::亠 文字头: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::人 人字头: 6 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::亻 单人旁: 13 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::儿 儿字底: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::八 八字头: 5 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::其他 · Outros: 45 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::冫 两点水: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::凵 凶字框: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::刀 刀字: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::刂 立刀旁: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::力 力字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::十 十字: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::又 又字: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::口 口字旁: 26 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::囗 国字框: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::土 提土旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::夕 夕字: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::大 大字: 5 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::女 女字旁: 10 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::子 子字旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::宀 宝盖头: 6 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::寸 寸字: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::小 小字: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::山 山字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::工 工字: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::巾 巾字旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::广 广字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::廾 弄字底: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::弓 弓字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::彡 三撇: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::彳 双人旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::心 心字底: 6 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::忄 竖心旁: 5 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::戈 戈字: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::户 户字头: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::手 手字底: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::扌 提手旁: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::攵 反文旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::斤 斤字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::方 方字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::日 日字旁: 9 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::曰 曰字: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::月 月字旁: 6 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::木 木字旁: 9 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::欠 欠字旁: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::止 止字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::氵 三点水: 7 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::火 火字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::灬 四点底: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::牛 牛字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::犭 反犬旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::王 王字旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::田 田字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::疒 病字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::白 白字旁: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::目 目字旁: 6 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::禾 禾木旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::穴 穴宝盖: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::立 立字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::米 米字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::糸 绞丝底: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::纟 绞丝旁: 5 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::羊 羊字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::舟 舟字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::艹 草字头: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::虫 虫字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::衣 衣字: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::见 见字: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::讠 言字旁: 13 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::贝 贝字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::走 走字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::足 足字旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::车 车字旁: 1 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::辶 走之底: 10 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::钅 金字旁: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::门 门字框: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::阝 双耳旁: 4 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::雨 雨字头: 3 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::页 页字旁: 2 notas
+  学中文::2 汉字 · Caracteres::部首 · Por radical::饣 食字旁: 2 notas
+  学中文::3 词汇 · Palavras::介词 · Preposições: 6 notas
+  学中文::3 词汇 · Palavras::代词 · Pronomes: 17 notas
+  学中文::3 词汇 · Palavras::副词 · Advérbios: 16 notas
+  学中文::3 词汇 · Palavras::动词 · Verbos: 77 notas
+  学中文::3 词汇 · Palavras::助词 · Partículas: 7 notas
+  学中文::3 词汇 · Palavras::叹词 · Interjeições: 1 notas
+  学中文::3 词汇 · Palavras::名词 · Substantivos: 91 notas
+  学中文::3 词汇 · Palavras::形容词 · Adjetivos: 28 notas
+  学中文::3 词汇 · Palavras::惯用语 · Expressões: 4 notas
+  学中文::3 词汇 · Palavras::数词 · Numerais: 16 notas
+  学中文::3 词汇 · Palavras::方位词 · Localizadores: 9 notas
+  学中文::3 词汇 · Palavras::时间词 · Tempo: 11 notas
+  学中文::3 词汇 · Palavras::连词 · Conjunções: 4 notas
+  学中文::3 词汇 · Palavras::量词 · Medidas: 13 notas
+SAÍDA    flashcards/apkg/学中文_HSK1-2.apkg  sha256=885f2d8c27f4ba9f2918ddc8ba4a1b67bb03fc17380db2815595ad19e0a094d0
+
+Fim: 2026-12-02 06:19:01

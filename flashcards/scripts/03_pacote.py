@@ -1,4 +1,4 @@
-"""Monta os CSVs (fonte da verdade) e o pacote .apkg da leva HSK 1.
+"""Monta os CSVs (fonte da verdade) e o pacote .apkg dos níveis em comum_fc.NIVEIS.
 
 Entradas: _dados/derivados/flashcards/{palavras,caracteres,radicais,foneticos,midia}.tsv
 e flashcards/curadoria/*_pt.tsv.
@@ -6,7 +6,7 @@ e flashcards/curadoria/*_pt.tsv.
 Saídas:
 - flashcards/csv/{radicais,caracteres,palavras}.tsv: uma linha por nota, com campos,
   sub-baralho(s) e etiquetas.
-- flashcards/apkg/学中文_HSK1.apkg (fora do git).
+- flashcards/apkg/学中文_HSK1-2.apkg (fora do git; nome em comum_fc.PACOTE).
 
 Regras (ver _specs/flashcards/README.md):
 - Sub-baralho de radical ou de fonético só quando ele tem cinco ou mais caracteres no
@@ -14,17 +14,19 @@ Regras (ver _specs/flashcards/README.md):
   "无声旁 · Sem fonético" no eixo do fonético.
 - Caractere: uma nota, dois cartões. 义 (sentido) vai para o eixo do radical; 音 (som)
   para o eixo do fonético.
-- Ordem dos cartões novos (campo due): radical antes do primeiro caractere que o usa;
+- Ordem dos cartões novos (campo due): nível por nível, para que uma leva nova não mexa
+  na ordem das anteriores. Dentro do nível: radical antes do primeiro caractere que o usa;
   caracteres por número de palavras do HSK 1-6 (desc), depois traços; palavra logo
-  depois que todos os seus caracteres entraram.
+  depois que todos os seus caracteres entraram (palavra de um nível só entra no bloco
+  desse nível).
+- Palavra identificada pela chave (hanzi; homógrafo leva o pinyin: "得 děi").
 """
 import html
 
 import genanki
 
-from comum_fc import IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, Log, escrever_tsv, ler_tsv
+from comum_fc import IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, escrever_tsv, ler_tsv
 
-NIVEIS = {"1"}
 MINIMO_SUBBARALHO = 5
 RAIZ_DECK = "学中文"
 D_RAD = f"{RAIZ_DECK}::1 偏旁 · Componentes::部首 · Radicais"
@@ -184,14 +186,14 @@ def main():
 
     palavras = [p for p in todas_p if p["nivel"] in NIVEIS]
     caracteres = sorted([c for c in todos_c if c["nivel"] in NIVEIS],
-                        key=lambda c: (-int(c["palavras_n"]), int(c["tracos"]), int(c["freq"])))
+                        key=lambda c: (int(c["nivel"]), -int(c["palavras_n"]), int(c["tracos"]), int(c["freq"])))
     radicais = sorted({c["radical"] for c in caracteres})
 
     def audio(tipo, item):
         partes = []
         ms = midia.get((tipo, item, "audio"), [])
         for m in ms:
-            rot = f' <small>({m["rotulo"]})</small>' if m["rotulo"] and tipo == "caractere" else ""
+            rot = f' <small>({m["rotulo"]})</small>' if m["rotulo"] and tipo != "radical" else ""
             pre = f'{m["leitura"]} ' if tipo == "caractere" and len(ms) > 1 else ""
             partes.append(f'{pre}[sound:{m["arquivo"]}]{rot}')
         return " · ".join(partes)
@@ -236,9 +238,10 @@ def main():
         vistos_c.add(c["hanzi"])
         ordem.append(("caractere", c["hanzi"]))
         for p in palavras:
-            if p["hanzi"] not in vistas_p and all(x in vistos_c for x in p["hanzi"] if x in car_de):
-                vistas_p.add(p["hanzi"])
-                ordem.append(("palavra", p["hanzi"]))
+            if p["chave"] not in vistas_p and int(p["nivel"]) <= int(c["nivel"]) and all(
+                    x in vistos_c for x in p["hanzi"] if x in car_de):
+                vistas_p.add(p["chave"])
+                ordem.append(("palavra", p["chave"]))
     due = {k: i + 1 for i, k in enumerate(ordem)}
 
     # ---------- Notas ----------
@@ -270,8 +273,8 @@ def main():
                          "tags": " ".join(tags), "due": due[("caractere", h)]})
 
     for p in palavras:
-        h = p["hanzi"]
-        k = cp[h]
+        h, ch = p["hanzi"], p["chave"]
+        k = cp[ch]
         cs = [x for x in h if x in car_de]
         tags = [f"hsk::{p['nivel']}", f"traco::{p['tracos']}", f"freq::{p['faixa']}"]
         tags += [f"classe::{x}" for x in k["classes"].split(",") if x]
@@ -287,25 +290,25 @@ def main():
                               + f"{car_de[x]['pinyin'].split(', ')[0]} · {cc.get(x, {}).get('pt', '')}"
                               for x in dict.fromkeys(cs))
         linhas_p.append({"Hanzi": h, "Pinyin": p["pinyin"], "Tons": p["tons"], "Traducao": k["pt"],
-                         "Imagem": imagem("palavra", h), "Audio": audio("palavra", h),
+                         "Imagem": imagem("palavra", ch), "Audio": audio("palavra", ch),
                          "Classe": SINGULAR[k["classe"]],
                          "Exemplo": k["exemplo"], "ExemploPinyin": k["exemplo_pinyin"], "ExemploTraducao": k["exemplo_pt"],
                          "Caracteres": detalhe, "Tradicional": p["tradicional"] if p["tradicional"] != h else "",
                          "Ingles": html.escape(p["ingles"]), "NivelHSK3": p["hsk3"], "Frequencia": p["freq"],
                          "Revisar": REVISAR, "deck": f"{D_PAL}::{CLASSES[k['classe']]}", "tags": " ".join(tags),
-                         "due": due[("palavra", h)]})
+                         "Chave": ch, "due": due[("palavra", ch)]})
 
     # ---------- CSVs ----------
     for nome, modelo, linhas, extra in [("radicais", M_RADICAL, linhas_r, []),
                                          ("caracteres", M_CARACTERE, linhas_c, ["deck_fonetico"]),
-                                         ("palavras", M_PALAVRA, linhas_p, [])]:
+                                         ("palavras", M_PALAVRA, linhas_p, ["Chave"])]:
         campos = [f["name"] for f in modelo.fields]
         cab = campos + ["deck"] + extra + ["tags", "due"]
         cam = CSV / f"{nome}.tsv"
         escrever_tsv(cam, cab, linhas,
                      f"Gerado por flashcards/scripts/03_pacote.py. Não editar à mão: mudar a curadoria ou o script.\n"
                      f"Uma linha por nota do tipo '{modelo.name}'. Campos do Anki, sub-baralho, etiquetas e posição de entrada (due).\n"
-                     + ("Caracteres: cartão 义 vai para 'deck', cartão 音 para 'deck_fonetico'.\n" if extra else ""))
+                     + ("Caracteres: cartão 义 vai para 'deck', cartão 音 para 'deck_fonetico'.\n" if extra == ["deck_fonetico"] else ""))
         log.saida(cam)
 
     # ---------- Pacote ----------
@@ -331,7 +334,7 @@ def main():
         dr.add_note(n)
     for l in linhas_p:
         n = genanki.Note(M_PALAVRA, [str(l[f["name"]]) for f in M_PALAVRA.fields], tags=l["tags"].split(),
-                         guid=genanki.guid_for("palavra", l["Hanzi"]), due=l["due"])
+                         guid=genanki.guid_for("palavra", l["Chave"]), due=l["due"])
         deck_estavel(l["deck"]).add_note(n)
     for ms in midia.values():
         for m in ms:
@@ -342,7 +345,9 @@ def main():
         raise SystemExit(f"ERRO: mídia faltando: {faltando[:5]}")
 
     APKG.mkdir(parents=True, exist_ok=True)
-    saida = APKG / "学中文_HSK1.apkg"
+    for velho in APKG.glob("*.apkg"):  # um pacote só: o da leva atual
+        velho.unlink()
+    saida = APKG / PACOTE
     genanki.Package(list(decks.values()), media_files=sorted(arquivos)).write_to_file(saida)
     log.linha(f"Notas: {len(linhas_r)} radicais, {len(linhas_c)} caracteres ({2 * len(linhas_c)} cartões), "
               f"{len(linhas_p)} palavras; total de cartões {len(linhas_r) + 2 * len(linhas_c) + len(linhas_p)}")

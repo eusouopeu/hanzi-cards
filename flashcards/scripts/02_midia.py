@@ -37,10 +37,9 @@ import certifi
 import edge_tts
 from PIL import Image
 
-from comum_fc import (CURADORIA, DERIVADOS, FC, FONTES_MIDIA, MIDIA, Log, escrever_tsv,
+from comum_fc import (CURADORIA, DERIVADOS, FC, FONTES_MIDIA, MIDIA, NIVEIS, Log, escrever_tsv,
                       ler_tsv, sha256, tom_da_silaba)
 
-NIVEIS = {"1"}
 VOZES = ["zh-CN-XiaoxiaoNeural", "zh-CN-YunxiNeural"]
 LARGURA = 400
 UA = {"User-Agent": "estudos-flashcards/1.0 (script educacional)"}
@@ -79,7 +78,7 @@ def main():
               CURADORIA / "caracteres_pt.tsv", CURADORIA / "radicais_pt.tsv"]:
         log.entrada(a)
     radicais = sorted({c["radical"] for c in caracteres})
-    faltam = [p["hanzi"] for p in palavras if p["hanzi"] not in cur_p] + \
+    faltam = [p["chave"] for p in palavras if p["chave"] not in cur_p] + \
              [c["hanzi"] for c in caracteres if c["hanzi"] not in cur_c] + [r for r in radicais if r not in cur_r]
     if faltam:
         sys.exit(f"ERRO: itens sem curadoria: {faltam}")
@@ -129,7 +128,7 @@ def main():
         return destino.name
 
     for p in palavras:
-        linhas.append({"tipo": "palavra", "item": p["hanzi"], "campo": "imagem", "arquivo": imagem(cur_p[p["hanzi"]]["imagem"])})
+        linhas.append({"tipo": "palavra", "item": p["chave"], "campo": "imagem", "arquivo": imagem(cur_p[p["chave"]]["imagem"])})
     for c in caracteres:
         linhas.append({"tipo": "caractere", "item": c["hanzi"], "campo": "imagem", "arquivo": imagem(cur_c[c["hanzi"]]["imagem"])})
     for r in radicais:
@@ -155,9 +154,12 @@ def main():
     tarefas = []  # (texto, arquivo)
     revisar = []
     for p in palavras:
-        arq = f"w_{hexnome(p['hanzi'])}.mp3"
-        tarefas.append((p["hanzi"], arq))
-        linhas.append({"tipo": "palavra", "item": p["hanzi"], "campo": "audio", "leitura": p["pinyin"], "arquivo": arq})
+        # Homógrafo lido errado pela síntese: a curadoria dá outro texto com o mesmo som (还 huán -> 环).
+        texto = cur_p[p["chave"]]["audio"] or p["hanzi"]
+        arq = f"w_{hexnome(p['chave'])}.mp3"
+        tarefas.append((texto, arq))
+        linhas.append({"tipo": "palavra", "item": p["chave"], "campo": "audio", "leitura": p["pinyin"], "arquivo": arq,
+                       "rotulo": "" if texto == p["hanzi"] else (f"som de {texto}" if len(texto) == 1 else f"em {texto}")})
     for r in radicais:
         arq = f"r_{hexnome(r)}.mp3"
         tarefas.append((cur_r[r]["nome"], arq))
@@ -172,8 +174,8 @@ def main():
                     subs = sorted((x for x in monofonicos.get(l, []) if x != c["hanzi"]), key=lambda x: rank[x])
                     if subs:
                         texto, rotulo = subs[0], f"som de {subs[0]}"
-                    else:
-                        texto = palavra_com(c["hanzi"], l) or c["hanzi"]
+                    else:  # sem caractere de mesmo som: palavra com a leitura, ou o áudio da palavra homógrafa (得 děi)
+                        texto = palavra_com(c["hanzi"], l) or cur_p.get(f"{c['hanzi']} {l}", {}).get("audio") or c["hanzi"]
                         rotulo = f"em {texto}" if texto != c["hanzi"] else ""
                 elif palavras_sozinhas.get(c["hanzi"]) != l:
                     texto = palavra_com(c["hanzi"], l) or c["hanzi"]
@@ -215,8 +217,8 @@ def main():
         log.linha(f"Imagem de sentido, {tipo}: {com} de {len(im)} ({com / len(im):.0%})")
     cls = {}
     for p in palavras:
-        c = cur_p[p["hanzi"]]["classe"]
-        tem = bool(cur_p[p["hanzi"]]["imagem"])
+        c = cur_p[p["chave"]]["classe"]
+        tem = bool(cur_p[p["chave"]]["imagem"])
         a, b = cls.get(c, (0, 0))
         cls[c] = (a + tem, b + 1)
     for c, (a, b) in sorted(cls.items(), key=lambda x: -x[1][1]):

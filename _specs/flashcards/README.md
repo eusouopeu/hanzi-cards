@@ -2,7 +2,7 @@
 
 Baralhos para **estudar chinês** (HSK 1-6), não sobre a apresentação. Usam os dados de `_dados/brutos/` e de `analises/planilhas/` para decidir conteúdo, detalhamento e ordem.
 
-Situação (2 de dezembro de 2026): primeira leva gerada, HSK 1 (radicais, caracteres e palavras). Gramática, padrões, componentes fonéticos e grades entram nas próximas levas.
+Situação (2 de dezembro de 2026): levas HSK 1 e HSK 2 geradas (radicais, caracteres e palavras), num pacote só. Gramática, padrões, componentes fonéticos e grades entram nas próximas levas.
 
 ## Baralhos
 
@@ -78,11 +78,11 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
   3. `03_pacote.py`: CSVs em `flashcards/csv/` e o pacote em `flashcards/apkg/`.
 - **Curadoria** (escrita à mão ou por IA, marcada para revisão): `flashcards/curadoria/{palavras,caracteres,radicais}_pt.tsv`, com tradução, classe principal e classes, exemplo e imagem. Mudança de conteúdo entra aqui, nunca no CSV.
 - **Fonte da verdade do baralho:** um TSV por tipo de nota em `flashcards/csv/`, uma linha por nota, com campos, sub-baralho, etiquetas e posição de entrada. O caractere tem duas colunas de sub-baralho (`deck` para o cartão 义, `deck_fonetico` para o 音), o que a importação de CSV do Anki não aceita; por isso a importação é sempre pelo `.apkg`.
-- **Pacote:** `.apkg` gerado com `genanki`, um por leva (`学中文_HSK1.apkg`). IDs de nota e de baralho são estáveis: reimportar uma leva atualiza as notas sem perder o histórico de revisão. `flashcards/midia/` e `flashcards/apkg/` ficam fora do git.
+- **Pacote:** `.apkg` gerado com `genanki`, um só, com todos os níveis já gerados (`学中文_HSK1-2.apkg`; níveis e nome em `comum_fc.py`). Cada leva nova entra depois das anteriores na ordem dos cartões novos, sem mudar a posição delas. IDs de nota e de baralho são estáveis: reimportar uma leva atualiza as notas sem perder o histórico de revisão. `flashcards/midia/` e `flashcards/apkg/` ficam fora do git.
 - **Ordem no Anki:** a posição de entrada segue a seção "Ordem dos cartões novos"; para valer entre sub-baralhos, a predefinição do baralho deve usar "Ordem de coleta: posição crescente".
 
 ## Decisões
 
-Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1.
+Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1. Na leva HSK 2: homógrafos (得 de / děi, 还 hái / huán, 长 cháng / zhǎng) viram notas separadas, com chave "hanzi pinyin" a partir da segunda ocorrência; quando a síntese lê o hanzi sozinho com a leitura errada, a curadoria dá outro texto com o mesmo som (还 huán → 环) e o cartão mostra o rótulo; erros de pinyin da lista de origem são corrigidos em `01_dados.py` e registrados no log (打篮球 vinha como "dá").
 
 Nenhuma decisão pendente.

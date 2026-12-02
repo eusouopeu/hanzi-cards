@@ -19,7 +19,7 @@ hanzi	nivel	pinyin	definicao	tipo	radical	semantico	fonetico	decomposicao	compon
 然	3	rán	certainly; naturally; suddenly	fonosemantico	灬	灬	肰	⿱肰灬	2	12	26	17	0011-0020	fire	当然、然后、虽然、突然、果然、忽然、既然、竟然
 大	1	dà, dài	big, great, vast, high, deep	ideograma::composto	大			⿻一人	2	3	25	18	0011-0020	A man 人 with outstretched arms	大、大家、大概、大使馆、大约、大夫、扩大、大方
 手	2	shǒu	hand	pictograma	手			？	1	4	25	19	0011-0020	A hand with the fingers splayed	手表、手机、洗手间、握手、对手、手工、手术、手套
-打	1	dǎ, dá	to attack, to beat, to hit, to strike	fonosemantico	扌	扌	丁	⿰扌丁	2	5	25	20	0011-0020	hand	打电话、打篮球、打扫、打算、打扮、打扰、打印、打折
+打	1	dǎ	to attack, to beat, to hit, to strike	fonosemantico	扌	扌	丁	⿰扌丁	2	5	25	20	0011-0020	hand	打电话、打篮球、打扫、打算、打扮、打扰、打印、打折
 合	4	hé	to combine, to join, to unite; to gather	sem-dados	口			⿱亼口	2	6	25	21	0021-0030		符合、合格、合适、集合、适合、合法、合理、合同
 事	2	shì	affair, matter, business; to serve; accident, incident	sem-dados	亅			⿻⿳一口彐亅	4	8	25	22	0021-0030		事情、故事、同事、从事、军事、人事、事实、事物
 得	2	de, děi, dé	to obtain, to get, to acquire; suitable, proper; ready	ideograma::composto	彳			⿰彳⿱旦寸	3	11	25	23	0021-0030	A hand 寸 grabbing a shell 旦	得、觉得、记得、不得不、得意、获得、来得及、值得
@@ -418,7 +418,7 @@ hanzi	nivel	pinyin	definicao	tipo	radical	semantico	fonetico	decomposicao	compon
 灵	5	líng	spirit, soul; spiritual world	fonosemantico	彐	火	彐	⿱彐火	2	7	6	416	0411-0420	fire	灵活、机灵、灵感、灵魂、灵敏、心灵
 花	3	huā	flower, blossom; to spend (time or money)	ideograma::composto	艹			⿱艹化	2	7	6	417	0411-0420	A flower 艹 in bloom 化; 化 also provides the pronunciation	花、花园、花生、棉花、花瓣、烟花
 识	1	shí	knowledge; to understand, to recognize, to know	fonosemantico	讠	讠	只	⿰讠只	2	7	6	418	0411-0420	speech	认识、知识、常识、见多识广、识别、意识
-还	2	huán, hái	also, besides; still, yet; to return	ideograma::composto	辶			⿺辶不	2	7	6	419	0411-0420	Not 不 moving 辶	还、还是、偿还、归还、还原、讨价还价
+还	2	hái, huán	also, besides; still, yet; to return	ideograma::composto	辶			⿺辶不	2	7	6	419	0411-0420	Not 不 moving 辶	还、还是、偿还、归还、还原、讨价还价
 例	4	lì	precedent, example, case; regulation	fonosemantico	亻	亻	列	⿰亻列	2	8	6	420	0411-0420	person	例如、比例、案例、惯例、例外、破例
 具	4	jù	tool, implement; to draw up, to write	ideograma::composto	八			⿱目⿱一八	3	8	6	421	0421-0430	Two hands 八 writing on a tablet 目	工具、家具、具备、具体、玩具、文具
 典	3	diǎn	law, canon; scripture, classic; documentation	ideograma::composto	八			⿱曲八	2	8	6	422	0421-0430	Two hands 八 holding a book 冊	字典、词典、古典、经典、典礼、典型
@@ -794,7 +794,7 @@ hanzi	nivel	pinyin	definicao	tipo	radical	semantico	fonetico	decomposicao	compon
 北	1	běi	north; northern; northward	pictograma	匕			⿰？匕	2	5	3	792	0791-0800	Two people 匕 sitting back-to-back; phonetic loan for "north"	北京、北方、北极
 卡	4	kǎ	card, punch card; calorie	ideograma::composto	卜			⿱上卜	2	5	3	793	0791-0800	A card squeezed between 上 and 下	信用卡、卡车、卡通
 厉	4	lì	whetstone; to grind, to sharpen, to whet	sem-dados	厂			⿸厂万	2	5	3	794	0791-0800		厉害、严厉、再接再厉
-只	3	zhǐ, zhī	only, merely, just	ideograma::composto	口			⿱口八	2	5	3	795	0791-0800	Simple words 八 coming from the mouth 口	只、只好、只要
+只	3	zhī, zhǐ	only, merely, just	ideograma::composto	口			⿱口八	2	5	3	795	0791-0800	Simple words 八 coming from the mouth 口	只、只好、只要
 右	2	yòu	right; right-wing	sem-dados	口			⿸？口	2	5	3	796	0791-0800		右边、左右、座右铭
 四	1	sì	four	ideograma::composto	囗			⿴囗儿	2	5	3	797	0791-0800	A child 儿 in a room with four walls 囗	四、丢三落四、四肢
 归	6	guī	to return, to go back; to return to, to revert	ideograma::simples	彐			⿰？彐	2	5	3	798	0791-0800	Simplified form of 歸; a wife 帚 returning home; 追 provides the pronunciation	归根到底、归还、归纳

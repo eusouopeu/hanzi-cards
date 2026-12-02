@@ -41,6 +41,10 @@ CLASSES = {
 }
 
 
+# Erros de pinyin na lista de origem, corrigidos aqui e registrados no log.
+CORRECOES_PINYIN = {"打篮球": "dǎ lán qiú"}  # a fonte traz "dá"
+
+
 def folhas(ids: str) -> int:
     if not ids or ids == "？":
         return 1
@@ -73,6 +77,16 @@ def main():
             palavras.append({"hanzi": w["hanzi"], "nivel": n, "ordem": len(palavras),
                              "pinyin": w["pinyin"], "ingles": "; ".join(w["translations"])})
     log.linha(f"Palavras HSK 1-6: {len(palavras)}")
+    for p in palavras:
+        if p["hanzi"] in CORRECOES_PINYIN and p["pinyin"] != CORRECOES_PINYIN[p["hanzi"]]:
+            log.linha(f"  pinyin corrigido: {p['hanzi']} {p['pinyin']} -> {CORRECOES_PINYIN[p['hanzi']]}")
+            p["pinyin"] = CORRECOES_PINYIN[p["hanzi"]]
+    # Chave da palavra: o hanzi; homógrafo (得 de / 得 děi) leva o pinyin a partir da segunda ocorrência.
+    vistos = set()
+    for p in palavras:
+        p["chave"] = p["hanzi"] if p["hanzi"] not in vistos else f"{p['hanzi']} {p['pinyin']}"
+        vistos.add(p["hanzi"])
+    log.linha(f"Homógrafos: {[p['chave'] for p in palavras if p['chave'] != p['hanzi']]}")
 
     # Caracteres e frequência
     ocorr = defaultdict(set)
@@ -109,10 +123,10 @@ def main():
         topo = max((cont[r] for r in com_tom), default=-1)
         lista = [r for r in cont if tom_da_silaba(r) or cont[r] > topo]
         propria = [p["pinyin"].lower() for p in palavras if p["hanzi"] == c]
-        for r in propria:  # caractere que é palavra sozinho: a leitura da palavra vem primeiro
-            if r not in lista:
+        for i, r in enumerate(propria):  # caractere que é palavra sozinho: a leitura da palavra vem primeiro
+            if r not in lista:          # (homógrafo: na ordem da lista HSK, 还 hái antes de huán)
                 lista.append(r)
-            cont[r] = cont.get(r, 0) + 10_000
+            cont[r] = cont.get(r, 0) + 10_000 * (len(propria) - i)
         leituras[c] = sorted(lista, key=lambda r: -cont[r])
 
     caracteres = []
@@ -190,7 +204,7 @@ def main():
 
     saidas = [
         (DERIVADOS / "caracteres.tsv", list(caracteres[0].keys()), caracteres),
-        (DERIVADOS / "palavras.tsv", ["hanzi", "nivel", "ordem", "pinyin", "tons", "tradicional", "hsk3",
+        (DERIVADOS / "palavras.tsv", ["chave", "hanzi", "nivel", "ordem", "pinyin", "tons", "tradicional", "hsk3",
                                       "classe_auto", "classes", "tracos", "freq_media", "freq", "faixa", "ingles"], palavras),
         (DERIVADOS / "radicais.tsv", list(radicais[0].keys()), radicais),
         (DERIVADOS / "foneticos.tsv", list(fonet[0].keys()), fonet),

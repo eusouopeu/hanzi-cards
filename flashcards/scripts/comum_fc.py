@@ -23,6 +23,10 @@ sha256 = comum.sha256
 conferir_brutos = comum.conferir_brutos
 Log = comum.Log
 
+# Níveis HSK 2.0 incluídos no baralho; cada leva acrescenta um.
+NIVEIS = {"1", "2"}
+PACOTE = "学中文_HSK1-2.apkg"
+
 IDC = set("⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻")
 
 TONS = {
