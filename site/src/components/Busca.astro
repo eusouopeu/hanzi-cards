@@ -66,7 +66,8 @@ import Icone from './Icone.astro';
       a.append(el('busca-hz busca-titulo', titulo), el('selo', `Análise · ${grupo}`));
     } else {
       const [slug, id, hz, py, tr, nv] = l.dado as IndiceBusca['notas'][number];
-      a.href = hrefNota(slug, id);
+      // Caractere abre a página dele (composição, famílias, palavras); o resto abre o cartão no Folhear.
+      a.href = slug === 'caracteres' ? `${BASE}/hanzi/${encodeURIComponent(hz)}/` : hrefNota(slug, id);
       const topo = document.createElement('span');
       topo.className = 'busca-linha';
       topo.append(el('busca-hz', hz, 'zh-Hans'), el('busca-py', py));

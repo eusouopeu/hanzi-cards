@@ -1,0 +1,167 @@
+---
+// Página de um caractere do HSK 1-6: o cartão (som, sentido, tipo, nível), a composição com links para as
+// famílias do radical e do fonético, as palavras do baralho que o usam e os pares de tons dessas palavras.
+import Base from '../../layouts/Base.astro';
+import Vizinhos from '../../components/familias/Vizinhos.astro';
+import { paginasHanzi, type PaginaHanzi } from '../../lib/hanzi';
+import { CLASSES_FONETICO } from '../../lib/familias';
+import { MIDIA } from '../../lib/cartao';
+import '../../styles/analises.css';
+
+export function getStaticPaths() {
+  const l = paginasHanzi();
+  return l.map((p, i) => ({ params: { c: p.hz }, props: { p, anterior: l[i - 1], seguinte: l[i + 1] } }));
+}
+const { p, anterior, seguinte } = Astro.props as { p: PaginaHanzi; anterior?: PaginaHanzi; seguinte?: PaginaHanzi };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (hz: string) => `${base}/hanzi/${encodeURIComponent(hz)}/`;
+const folhear = `${base}/praticar/caracteres/?nota=${encodeURIComponent(p.nota)}`;
+const nomeTom = (t: string) => t.split('-').map((x) => (x === '0' ? 'neutro' : x)).join('-');
+const fon = p.fonetico;
+const rad = p.radical;
+const classe = fon ? CLASSES_FONETICO.find(([c]) => c === fon.familia.classe)?.[1] : '';
+const MAX_PALAVRAS = 40;
+const descricao = `${p.hz} (${p.pinyin}): ${p.pt}. Composição, família do radical e do fonético e palavras do HSK com ${p.hz}.`;
+---
+<Base title={`${p.hz} · ${p.pinyin}`} description={descricao}>
+  <p class="trilha"><a href={`${base}/`}>Análises</a> › Caracteres{p.nivel ? ` › HSK ${p.nivel}` : ''}</p>
+
+  <div class="topo-hz">
+    <span class="grande" lang="zh-Hans">{p.hz}</span>
+    <div>
+      <h1><span class="py">{p.pinyin}</span> <button type="button" class="ouvir" data-som={p.som ? `${MIDIA}/${p.som}` : ''} data-hz={p.hz} aria-label="Ouvir" title="Ouvir">▶</button></h1>
+      <p class="pt">{p.pt}</p>
+      <p class="sub">{[p.nivel && `HSK ${p.nivel}`, p.tipo, p.tracos && `${p.tracos} traços`].filter(Boolean).join(' · ')}</p>
+      <p class="acoes"><a class="botao primario" href={folhear}>Folhear o cartão</a></p>
+    </div>
+    {p.imagem && <img class="imagem" src={`${MIDIA}/${p.imagem}`} alt="" loading="lazy" onerror="this.remove()" />}
+  </div>
+
+  <h2>Composição</h2>
+  <div class="comp">
+    <section class="card bloco">
+      <h3>Radical</h3>
+      {rad ? (
+        <>
+          <p><a class="chave" href={`${base}/radicais/${encodeURIComponent(rad.familia.chave)}/`} lang="zh-Hans">{rad.familia.chave}</a> <span class="py">{rad.familia.pinyin}</span>{rad.familia.pt && <span class="sub"> · {rad.familia.pt}</span>}</p>
+          <p class="sub">{p.radicalTexto}{rad.papel && <> · <span class="selo">{rad.papel}</span></>}</p>
+          <p class="sub">Família de {rad.familia.total} caracteres no HSK 1-6.</p>
+          <Vizinhos vs={rad.vizinhos} />
+        </>
+      ) : <p class="sub">{p.radicalTexto || 'Sem radical na base.'}</p>}
+    </section>
+    <section class="card bloco">
+      <h3>Fonético</h3>
+      {fon ? (
+        <>
+          <p><a class="chave" href={`${base}/fonetico/${encodeURIComponent(fon.familia.chave)}/`} lang="zh-Hans">{fon.familia.chave}</a> <span class="py">{fon.familia.pinyin}</span>{fon.familia.pt && <span class="sub"> · {fon.familia.pt}</span>}</p>
+          <p class="sub"><span class={`rel r${fon.valor}`}>{fon.relacao}</span> com o fonético</p>
+          <p class="sub">Família <b>{fon.familia.classe}</b>: {classe}</p>
+          <Vizinhos vs={fon.vizinhos} />
+        </>
+      ) : <p class="sub">{p.tipo.startsWith('fono') ? 'Fonético fora da base de famílias.' : 'Não é fono-semântico: não tem parte que dê o som.'}</p>}
+    </section>
+    {p.decomposicao && (
+      <section class="card bloco">
+        <h3>Partes</h3>
+        <p class="partes" lang="zh-Hans">{[...p.decomposicao].map((ch) => /\p{Script=Han}/u.test(ch)
+          ? <button type="button" data-ficha={ch}>{ch}</button>
+          : <span>{ch}</span>)}</p>
+      </section>
+    )}
+  </div>
+
+  <h2>Palavras com {p.hz} <small>{p.palavras.length}</small></h2>
+  {p.tons.length > 0 && (
+    <p class="tons sub">Tons: {p.tons.map(([t, q]) => (
+      <a href={`${base}/praticar/palavras/?tons=${t}`} class="selo">{nomeTom(t)} <b>{q}</b></a>
+    ))}</p>
+  )}
+  {p.palavras.length ? (
+    <ul class="palavras">
+      {p.palavras.slice(0, MAX_PALAVRAS).map((w) => (
+        <li>
+          <button type="button" class="w-hz" lang="zh-Hans" data-ficha={w.hz} data-tipo="p">{w.hz}</button>
+          <span class="py">{w.pinyin}</span>
+          <span class="sub w-pt">{w.pt}</span>
+          <span class="sub w-n">{w.nivel ? `HSK ${w.nivel}` : ''}</span>
+        </li>
+      ))}
+    </ul>
+  ) : <p class="sub">Nenhuma palavra de duas ou mais sílabas do baralho usa {p.hz}.</p>}
+  {p.palavras.length > MAX_PALAVRAS && <p class="sub">Mostrando {MAX_PALAVRAS} de {p.palavras.length}, das mais fáceis às mais difíceis.</p>}
+
+  <nav class="paginacao" aria-label="Outros caracteres">
+    {anterior ? <a href={href(anterior.hz)}>← {anterior.hz}</a> : <span />}
+    {seguinte ? <a href={href(seguinte.hz)}>{seguinte.hz} →</a> : <span />}
+  </nav>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.ouvir').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.som) { new Audio(b.dataset.som).play().catch(() => {}); return; }
+    if (!('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(b.dataset.hz ?? '');
+    u.lang = 'zh-CN'; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  }));
+</script>
+
+<style>
+  .topo-hz { display: flex; gap: 24px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .grande {
+    font-size: 6rem; line-height: 1; width: 144px; height: 144px; flex: none; display: grid; place-items: center;
+    border-radius: 28px; border: 1px solid var(--accent-line); background: var(--accent-soft);
+  }
+  .topo-hz h1 { margin: 0; display: flex; align-items: center; gap: 10px; }
+  .py { color: var(--accent); font-weight: 700; }
+  .pt { margin: 4px 0; font-size: 1.125rem; }
+  .topo-hz .sub { margin: 0; font-size: 0.875rem; }
+  .acoes { margin: 12px 0 0; }
+  .ouvir {
+    font: inherit; font-size: 0.875rem; width: 36px; height: 36px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+  }
+  .ouvir:hover { background: var(--accent-soft); color: var(--accent); }
+  .imagem { width: 96px; height: 96px; object-fit: contain; margin-left: auto; }
+  h2 { margin: 32px 0 12px; font-size: 1.25rem; }
+  h2 small { font-weight: 400; font-size: 0.875rem; color: var(--text-sub); }
+  .comp { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .bloco { padding: 14px 16px; }
+  .bloco h3 { margin: 0 0 8px; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-sub); }
+  .bloco p { margin: 4px 0; }
+  .chave { font-size: 2rem; text-decoration: none; margin-right: 4px; }
+  .selo { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--text-sub); font-size: 0.75rem; text-decoration: none; }
+  .rel { padding: 1px 8px; border-radius: 999px; background: var(--soft); }
+  .rel.r3, .rel.r2 { background: #DCFCE7; color: #166534; }
+  .rel.r1 { background: var(--accent-soft); color: var(--accent); }
+  .rel.r0 { background: #FEE2E2; color: #991B1B; }
+  :root[data-tema='escuro'] .rel.r3, :root[data-tema='escuro'] .rel.r2 { background: #14532D; color: #BBF7D0; }
+  :root[data-tema='escuro'] .rel.r0 { background: #7F1D1D; color: #FECACA; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema='claro']) .rel.r3, :root:not([data-tema='claro']) .rel.r2 { background: #14532D; color: #BBF7D0; }
+    :root:not([data-tema='claro']) .rel.r0 { background: #7F1D1D; color: #FECACA; }
+  }
+  .partes { font-size: 2rem; display: flex; gap: 8px; align-items: center; }
+  .partes button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); }
+  .partes button:hover { color: var(--accent); }
+  .partes span { color: var(--text-sub); font-size: 1.25rem; }
+  .tons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tons .selo b { color: var(--text); }
+  .tons .selo:hover { background: var(--accent-soft); color: var(--accent); }
+  .palavras { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .palavras li {
+    display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px;
+  }
+  .w-hz { grid-row: 1 / 3; font: inherit; font-size: 1.75rem; line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); }
+  .w-hz:hover { color: var(--accent); }
+  .w-pt { grid-column: 2 / 4; font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w-n { grid-row: 1; grid-column: 3; font-size: 0.6875rem; }
+  .paginacao { display: flex; justify-content: space-between; margin-top: 40px; font-weight: 700; }
+  .paginacao a { text-decoration: none; font-size: 1.25rem; }
+  @media (max-width: 600px) {
+    .grande { width: 112px; height: 112px; font-size: 4.5rem; }
+    .imagem { display: none; }
+  }
+</style>

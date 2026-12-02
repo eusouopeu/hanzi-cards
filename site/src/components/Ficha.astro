@@ -138,6 +138,7 @@ const rad = familiasRadical().map((f) => f.chave).join('');
     salvar.hidden = abrir.hidden = !alvo;
     // Família: o próprio hanzi como fonético ou radical; num caractere, também o fonético e o radical dele.
     const links: [string, string][] = [];
+    if (mapa[hz]?.c) links.push([`${BASE}/hanzi/${encodeURIComponent(hz)}/`, `Ver tudo sobre ${hz}`]);
     if (famFon.has(hz)) links.push([`${BASE}/fonetico/${encodeURIComponent(hz)}/`, `Família do fonético ${hz}`]);
     if (famRad.has(hz)) links.push([`${BASE}/radicais/${encodeURIComponent(hz)}/`, `Família do radical ${hz}`]);
     famEl.replaceChildren(...links.map(([h, t]) => { const a = document.createElement('a'); a.href = h; a.textContent = `${t} →`; return a; }));

@@ -1,0 +1,17 @@
+---
+// Outros caracteres da mesma família (até 8), cada um com link para a própria página.
+import type { Vizinho } from '../../lib/hanzi';
+interface Props { vs: Vizinho[] }
+const { vs } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{vs.length > 0 && (
+  <p class="vz" lang="zh-Hans">
+    {vs.map((v) => <a href={`${base}/hanzi/${encodeURIComponent(v.hz)}/`} title={`${v.pinyin} · ${v.pt}`}>{v.hz}</a>)}
+  </p>
+)}
+<style>
+  .vz { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 1.5rem; margin: 8px 0 0; }
+  .vz a { text-decoration: none; color: var(--text); }
+  .vz a:hover { color: var(--accent); }
+</style>
