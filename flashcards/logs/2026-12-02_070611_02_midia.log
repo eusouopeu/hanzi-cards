@@ -1,0 +1,205 @@
+Script: flashcards/scripts/02_midia.py
+SHA-256 do script: 23ed83c3fb7574b1e12fd043de0ab929fb48db2455acf6d856d2cc33da5a21a6
+Início: 2026-12-02 07:06:11
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/derivados/flashcards/palavras.tsv  sha256=335378db468c56437fb238c342c31b39aa3c8d0db77f99150f97ba8bff5f0b86
+ENTRADA  _dados/derivados/flashcards/caracteres.tsv  sha256=6b636d423a5ae907d0e7c9a06f16b41a71feb06969800e2a811c5a7ba10ae84e
+ENTRADA  flashcards/curadoria/palavras_pt.tsv  sha256=2f30eadf4a517323502f55cba5ff029c99a618d0241d8231d545b68a2ebf3fac
+ENTRADA  flashcards/curadoria/caracteres_pt.tsv  sha256=339843febb6ed375e77b4c90199cb880e1c89ca9737103c3a21301fc5d655df1
+ENTRADA  flashcards/curadoria/radicais_pt.tsv  sha256=f80eab14969c261d57882ee07a45932a05ca31d7faac028424563055ea88c558
+FONTE    https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/data/openmoji.json  ->  flashcards/midia/_fontes/openmoji.json  sha256=1817f5121bdae14613b4931ad814bb9626ab72b3f52e3e5302c4475107da3ff8
+FONTE    https://github.com/hfg-gmuend/openmoji/releases/latest/download/openmoji-618x618-color.zip  ->  flashcards/midia/_fontes/openmoji-618x618-color.zip  sha256=569628cc330a2c4ae2c38bbb2def190e08bb5fe4a76e657ea4bcc46bd2015d44
+COMMONS  File:天安门夜景.jpg  Public domain  Charlie fong冯成
+COMMONS  File:Kitchen-display-orcm-tn1.jpg  CC BY 3.0  Brian Stansberry (photographer)
+Áudios: 2700 (edge-tts 7.4.2; vozes ['zh-CN-XiaoxiaoNeural', 'zh-CN-YunxiNeural'])
+Leituras múltiplas, para revisão:
+  子 zi: em 杯子
+  子 zǐ: som de 紫
+  发 fā: em 发烧
+  发 fà: em 理发
+  分 fēn: som de 纷
+  分 fèn: som de 份
+  大 dà: em 大家
+  大 dài: som de 代
+  得 de: em 觉得
+  得 děi: em 我得走了
+  得 dé: som de 德
+  行 xíng: som de 形
+  行 háng: som de 航
+  地 de: caractere sozinho
+  地 dì: som de 弟
+  重 zhòng: som de 众
+  重 chóng: som de 崇
+  当 dāng: em 当然
+  当 dàng: som de 档
+  正 zhèng: som de 证
+  正 zhēng: som de 争
+  要 yào: som de 药
+  要 yāo: som de 邀
+  会 huì: som de 汇
+  会 kuài: som de 快
+  相 xiāng: som de 乡
+  相 xiàng: som de 向
+  干 gàn: em 能干
+  干 gān: som de 甘
+  为 wèi: som de 位
+  为 wéi: som de 维
+  长 cháng: som de 常
+  长 zhǎng: som de 涨
+  别 bié: em 别人
+  别 biè: em 别扭
+  和 hé: som de 合
+  和 hè: som de 贺
+  结 jié: som de 节
+  结 jiē: som de 接
+  头 tou: em 骨头
+  头 tóu: som de 投
+  好 hǎo: em 好吃
+  好 hào: som de 号
+  空 kōng: em 空调
+  空 kòng: som de 控
+  应 yìng: som de 硬
+  应 yīng: som de 英
+  调 tiáo: som de 条
+  调 diào: som de 吊
+  难 nán: som de 南
+  难 nàn: em 灾难
+  乐 lè: em 快乐
+  乐 yuè: som de 月
+  传 chuán: som de 船
+  传 zhuàn: som de 赚
+  同 tóng: som de 铜
+  同 tòng: som de 痛
+  间 jiān: som de 坚
+  间 jiàn: som de 见
+  着 zhe: caractere sozinho
+  着 zhuó: som de 浊
+  着 zháo: em 着急
+  量 liàng: som de 亮
+  量 liáng: som de 良
+  了 le: caractere sozinho
+  了 liǎo: em 了解
+  切 qiē: caractere sozinho
+  切 qiè: som de 怯
+  便 biàn: som de 变
+  便 pián: em 便宜
+  教 jiāo: som de 交
+  教 jiào: som de 较
+  数 shǔ: som de 属
+  数 shù: som de 术
+  兴 xīng: som de 星
+  兴 xìng: som de 性
+  差 chà: som de 岔
+  差 chā: som de 叉
+  差 chāi: som de 拆
+  觉 jué: som de 决
+  觉 jiào: som de 较
+  假 jiǎ: som de 甲
+  假 jià: som de 价
+  处 chǔ: som de 储
+  处 chù: som de 触
+  折 zhé: som de 哲
+  折 zhē: som de 遮
+  系 xì: som de 细
+  系 jì: som de 记
+  尽 jìn: som de 进
+  尽 jǐn: som de 紧
+  散 sàn: em 散步
+  散 sǎn: som de 伞
+  夫 fu: em 丈夫
+  夫 fū: som de 肤
+  少 shǎo: em 减少
+  少 shào: som de 绍
+  还 hái: som de 孩
+  还 huán: som de 环
+  答 dá: som de 达
+  答 dā: som de 搭
+  划 huà: som de 化
+  划 huá: som de 华
+  更 gèng: em 更加
+  更 gēng: som de 耕
+  没 méi: som de 媒
+  没 mò: som de 默
+  角 jiǎo: som de 狡
+  角 jué: som de 决
+  与 yǔ: som de 语
+  与 yù: som de 预
+  的 de: caractere sozinho
+  的 dì: som de 弟
+  的 dí: som de 敌
+  降 jiàng: som de 酱
+  降 xiáng: som de 详
+  弹 tán: som de 谈
+  弹 dàn: som de 淡
+  只 zhī: som de 支
+  只 zhǐ: som de 指
+  给 gěi: caractere sozinho
+  给 jǐ: som de 己
+  都 dōu: som de 兜
+  都 dū: som de 督
+  禁 jìn: som de 进
+  禁 jīn: som de 金
+  几 jǐ: som de 己
+  几 jī: som de 机
+  仔 zǐ: som de 紫
+  仔 zǎi: som de 宰
+  吧 ba: caractere sozinho
+  吧 bā: som de 巴
+  脏 zāng: caractere sozinho
+  脏 zàng: som de 葬
+  累 lèi: som de 类
+  累 lěi: em 积累
+  漂 piào: som de 票
+  漂 piāo: som de 飘
+  句 jù: som de 据
+  句 gōu: som de 勾
+  李 li: em 行李箱
+  李 lǐ: som de 理
+  呢 ne: caractere sozinho
+  呢 né: caractere sozinho
+  咳 ké: som de 壳
+  咳 hāi: som de 嗨
+  甚 shèn: som de 慎
+  甚 shén: som de 神
+  谁 shéi: caractere sozinho
+  谁 shuí: caractere sozinho
+  匙 shi: em 钥匙
+  匙 chí: som de 持
+  匙 shī: som de 失
+  戚 qi: em 亲戚
+  戚 qī: som de 期
+  绩 jì: som de 记
+  绩 jī: som de 机
+  萄 tao: em 葡萄
+  萄 táo: som de 逃
+  傅 fu: em 师傅
+  傅 fù: som de 复
+  楚 chu: em 清楚
+  楚 chǔ: som de 储
+  睛 jing: em 眼睛
+  睛 jīng: som de 经
+  嗽 sou: em 咳嗽
+  嗽 sòu: caractere sozinho
+Imagem de sentido, palavra: 538 de 1200 (45%)
+Imagem de sentido, caractere: 394 de 1071 (37%)
+Imagem de sentido, radical: 110 de 200 (55%)
+  substantivo: 262 de 387
+  verbo: 154 de 354
+  adjetivo: 72 de 167
+  adverbio: 8 de 81
+  medida: 10 de 40
+  pronome: 1 de 27
+  conjuncao: 0 de 27
+  numeral: 15 de 25
+  tempo: 7 de 25
+  localizador: 5 de 23
+  preposicao: 2 de 23
+  particula: 0 de 14
+  expressao: 2 de 6
+  interjeicao: 0 de 1
+SAÍDA    _dados/derivados/flashcards/midia.tsv  sha256=886e9e4b95202f6ef6cd5b854e86a01322e8c81db2b84b868a483dd4ea026dbb
+SAÍDA    flashcards/creditos.md  sha256=0e9234b4e13687d2dedeffeaa84d5fb52058492b8896e064b160ce4a82246cd1
+
+Fim: 2026-12-02 07:10:59

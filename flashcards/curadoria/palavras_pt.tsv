@@ -1,4 +1,4 @@
-# Curadoria das palavras (HSK 2.0 níveis 1 a 3). Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
+# Curadoria das palavras (HSK 2.0 níveis 1 a 4). Escrita por IA (Claude) em 2 de dezembro de 2026: revisar.
 # classe = classe principal (sub-baralho); classes = todas as classes reais, para etiquetas.
 # imagem = emoji do OpenMoji, "commons:<arquivo>" para foto do Wikimedia Commons, ou vazio (palavra abstrata).
 # hanzi = chave da palavra; homógrafo leva o pinyin a partir da segunda ocorrência (得 děi).
@@ -603,3 +603,604 @@ hanzi	classe	classes	pt	exemplo	exemplo_pinyin	exemplo_pt	imagem	audio
 最近	tempo	tempo	ultimamente, recentemente	你最近怎么样？	Nǐ zuìjìn zěnmeyàng?	Como você tem passado?		
 作业	substantivo	substantivo	lição de casa	你的作业做完了吗？	Nǐ de zuòyè zuòwán le ma?	Você terminou a lição de casa?	📝	
 作用	substantivo	substantivo,verbo	efeito, função	这个药没有作用。	Zhège yào méiyǒu zuòyòng.	Este remédio não fez efeito.		
+爱情	substantivo	substantivo	amor (romântico)	这是一个关于爱情的故事。	Zhè shì yí ge guānyú àiqíng de gùshi.	É uma história de amor.	💕	
+安排	verbo	verbo	organizar, programar; arranjo	明天的工作我已经安排好了。	Míngtiān de gōngzuò wǒ yǐjīng ānpái hǎo le.	Já organizei o trabalho de amanhã.		
+安全	adjetivo	adjetivo,substantivo	seguro; segurança	开车要注意安全。	Kāichē yào zhùyì ānquán.	Ao dirigir, cuide da segurança.	🦺	
+暗	adjetivo	adjetivo	escuro	房间里太暗了，开灯吧。	Fángjiān li tài àn le, kāi dēng ba.	O quarto está escuro demais, acenda a luz.		
+按时	adverbio	adverbio	no horário, pontualmente	请按时吃药。	Qǐng ànshí chī yào.	Tome o remédio no horário.	⏰	
+按照	preposicao	preposicao,verbo	de acordo com, conforme	按照规定，这里不能抽烟。	Ànzhào guīdìng, zhèli bù néng chōuyān.	Conforme as regras, não se pode fumar aqui.		
+包括	verbo	verbo	incluir	价格包括早饭。	Jiàgé bāokuò zǎofàn.	O preço inclui o café da manhã.		
+保护	verbo	verbo	proteger	我们要保护环境。	Wǒmen yào bǎohù huánjìng.	Precisamos proteger o meio ambiente.	🛡️	
+保证	verbo	verbo	garantir; garantia	我保证明天不迟到。	Wǒ bǎozhèng míngtiān bù chídào.	Garanto que amanhã não me atraso.		
+抱	verbo	verbo	abraçar; segurar nos braços	妈妈抱着孩子。	Māma bàozhe háizi.	A mãe está com a criança no colo.	🤗	
+抱歉	adjetivo	adjetivo	lamentar, sentir muito	很抱歉，我来晚了。	Hěn bàoqiàn, wǒ lái wǎn le.	Sinto muito, cheguei tarde.	🙇	
+报道	verbo	verbo,substantivo	noticiar; reportagem	报纸报道了这件事。	Bàozhǐ bàodàole zhè jiàn shì.	O jornal noticiou o caso.	📰	
+报名	verbo	verbo	inscrever-se	我报名参加了比赛。	Wǒ bàomíng cānjiāle bǐsài.	Eu me inscrevi na competição.		
+倍	medida	medida,adverbio	vezes (multiplicador)	他的工资是我的两倍。	Tā de gōngzī shì wǒ de liǎng bèi.	O salário dele é o dobro do meu.	✖️	
+本来	adverbio	adverbio,adjetivo	originalmente, a princípio	我本来想去，后来没时间了。	Wǒ běnlái xiǎng qù, hòulái méi shíjiān le.	A princípio eu queria ir, depois fiquei sem tempo.		
+笨	adjetivo	adjetivo	burro, desajeitado	我太笨了，又忘了。	Wǒ tài bèn le, yòu wàng le.	Que burrice a minha, esqueci de novo.		
+笔记本	substantivo	substantivo	caderno; notebook (computador)	我把笔记本忘在教室了。	Wǒ bǎ bǐjìběn wàng zài jiàoshì le.	Esqueci o caderno na sala de aula.	📓	
+毕业	verbo	verbo	formar-se, concluir o curso	他去年大学毕业了。	Tā qùnián dàxué bìyè le.	Ele se formou na faculdade no ano passado.	🎓	
+遍	medida	medida,verbo,adverbio,adjetivo	vez (do começo ao fim)	请再说一遍。	Qǐng zài shuō yí biàn.	Repita, por favor.		
+标准	substantivo	substantivo,adjetivo	padrão, critério; padrão (adj.)	他的普通话很标准。	Tā de pǔtōnghuà hěn biāozhǔn.	O mandarim dele é bem padrão.		
+表达	verbo	verbo	expressar	我不知道怎么表达。	Wǒ bù zhīdào zěnme biǎodá.	Não sei como me expressar.		
+表格	substantivo	substantivo	formulário; tabela	请填一下这张表格。	Qǐng tián yíxià zhè zhāng biǎogé.	Preencha este formulário, por favor.	📋	
+表扬	verbo	verbo	elogiar	老师表扬了他。	Lǎoshī biǎoyángle tā.	O professor o elogiou.	👏	
+饼干	substantivo	substantivo	biscoito, bolacha	孩子喜欢吃饼干。	Háizi xǐhuan chī bǐnggān.	A criança gosta de biscoito.	🍪	
+并且	conjuncao	conjuncao	e, além disso	他很聪明，并且很努力。	Tā hěn cōngming, bìngqiě hěn nǔlì.	Ele é inteligente e, além disso, esforçado.		
+博士	substantivo	substantivo	doutor (título acadêmico)	她是历史博士。	Tā shì lìshǐ bóshì.	Ela é doutora em história.	🎓	
+不但	conjuncao	conjuncao	não só (不但…而且… = não só… mas também…)	他不但会说汉语，而且会写汉字。	Tā búdàn huì shuō Hànyǔ, érqiě huì xiě Hànzì.	Ele não só fala chinês, como também escreve caracteres.		
+不过	conjuncao	conjuncao,adverbio,particula	mas, porém; apenas	这件衣服很好看，不过有点儿贵。	Zhè jiàn yīfu hěn hǎokàn, búguò yǒudiǎnr guì.	Esta roupa é bonita, mas um pouco cara.		
+不得不	adverbio	adverbio	não ter outro remédio senão	下雨了，我们不得不回家。	Xià yǔ le, wǒmen bùdébù huí jiā.	Choveu e tivemos de voltar para casa.		
+不管	conjuncao	conjuncao,verbo	não importa (que, como)	不管多忙，他都去锻炼。	Bùguǎn duō máng, tā dōu qù duànliàn.	Por mais ocupado que esteja, ele vai se exercitar.		
+不仅	conjuncao	conjuncao	não apenas	这不仅是我的问题。	Zhè bùjǐn shì wǒ de wèntí.	Este não é só um problema meu.		
+部分	substantivo	substantivo,numeral	parte	大部分学生都来了。	Dà bùfen xuésheng dōu lái le.	A maior parte dos alunos veio.		
+擦	verbo	verbo	limpar esfregando, enxugar	请把黑板擦一下。	Qǐng bǎ hēibǎn cā yíxià.	Apague a lousa, por favor.	🧽	
+猜	verbo	verbo	adivinhar	你猜我今年多大？	Nǐ cāi wǒ jīnnián duō dà?	Adivinhe quantos anos eu tenho.	🤔	
+材料	substantivo	substantivo	material; documentos	开会的材料准备好了吗？	Kāihuì de cáiliào zhǔnbèi hǎo le ma?	O material da reunião está pronto?		
+参观	verbo	verbo	visitar (museu, fábrica)	我们去参观博物馆吧。	Wǒmen qù cānguān bówùguǎn ba.	Vamos visitar o museu.	🏛️	
+差不多	expressao	expressao	quase, mais ou menos igual	我们俩差不多高。	Wǒmen liǎ chàbuduō gāo.	Nós dois temos quase a mesma altura.		
+长城	substantivo	substantivo	Grande Muralha	我去过长城。	Wǒ qùguo Chángchéng.	Já fui à Grande Muralha.	🧱	
+长江	substantivo	substantivo	rio Yangtzé	长江是中国最长的河。	Chángjiāng shì Zhōngguó zuì cháng de hé.	O Yangtzé é o rio mais longo da China.	🏞️	
+尝	verbo	verbo	provar (comida)	你尝尝这个菜。	Nǐ chángchang zhège cài.	Prove este prato.	😋	
+场	medida	medida	classificador de jogos, sessões e eventos	昨天下了一场大雨。	Zuótiān xiàle yì cháng dà yǔ.	Ontem caiu uma chuva forte.		
+超过	verbo	verbo	ultrapassar, passar de	今天温度超过了三十度。	Jīntiān wēndù chāoguòle sānshí dù.	Hoje a temperatura passou de trinta graus.		
+吵	verbo	verbo	fazer barulho; brigar; barulhento	别吵了，孩子在睡觉。	Bié chǎo le, háizi zài shuìjiào.	Pare de fazer barulho, a criança está dormindo.		
+乘坐	verbo	verbo	viajar em, tomar (transporte)	欢迎乘坐本次航班。	Huānyíng chéngzuò běn cì hángbān.	Bem-vindos a este voo.		
+成功	adjetivo	adjetivo	bem-sucedido; sucesso	祝你成功！	Zhù nǐ chénggōng!	Desejo-lhe sucesso!	🏆	
+成熟	adjetivo	adjetivo	maduro	苹果成熟了。	Píngguǒ chéngshú le.	As maçãs amadureceram.		
+成为	verbo	verbo	tornar-se	她想成为一名医生。	Tā xiǎng chéngwéi yì míng yīshēng.	Ela quer se tornar médica.		
+诚实	adjetivo	adjetivo	honesto	他是一个诚实的人。	Tā shì yí ge chéngshí de rén.	Ele é uma pessoa honesta.		
+吃惊	adjetivo	adjetivo	surpreso, espantado	听到这个消息，我很吃惊。	Tīngdào zhège xiāoxi, wǒ hěn chījīng.	Fiquei espantado com a notícia.	😮	
+重新	adverbio	adverbio	de novo, desde o começo	请重新写一遍。	Qǐng chóngxīn xiě yí biàn.	Escreva de novo, por favor.	🔁	
+抽烟	verbo	verbo	fumar	这里禁止抽烟。	Zhèli jìnzhǐ chōuyān.	É proibido fumar aqui.	🚬	
+出差	verbo	verbo	viajar a trabalho	爸爸下周去上海出差。	Bàba xià zhōu qù Shànghǎi chūchāi.	O pai vai a Xangai a trabalho na semana que vem.	💼	
+出发	verbo	verbo	partir, sair	我们早上八点出发。	Wǒmen zǎoshang bā diǎn chūfā.	Partimos às oito da manhã.		
+出生	verbo	verbo	nascer	我出生在北京。	Wǒ chūshēng zài Běijīng.	Nasci em Pequim.	👶	
+传真	substantivo	substantivo,verbo	fax	请把文件传真给我。	Qǐng bǎ wénjiàn chuánzhēn gěi wǒ.	Mande o documento por fax para mim, por favor.	📠	
+窗户	substantivo	substantivo	janela	请打开窗户。	Qǐng dǎkāi chuānghu.	Abra a janela, por favor.	🪟	
+词典	substantivo	substantivo	dicionário	这本词典很有用。	Zhè běn cídiǎn hěn yǒuyòng.	Este dicionário é muito útil.	📕	
+从来	adverbio	adverbio	sempre (从来不/没 = nunca)	他从来不喝酒。	Tā cónglái bù hē jiǔ.	Ele nunca bebe.		
+粗心	adjetivo	adjetivo	descuidado, desatento	你太粗心了，又写错了。	Nǐ tài cūxīn le, yòu xiěcuò le.	Você é muito desatento, errou de novo.		
+答案	substantivo	substantivo	resposta, gabarito	这个问题的答案是什么？	Zhège wèntí de dá'àn shì shénme?	Qual é a resposta desta pergunta?		
+打扮	verbo	verbo,substantivo	arrumar-se, vestir-se	她打扮得很漂亮。	Tā dǎban de hěn piàoliang.	Ela se arrumou muito bem.	💄	
+打扰	verbo	verbo	incomodar	对不起，打扰一下。	Duìbuqǐ, dǎrǎo yíxià.	Desculpe incomodar.		
+打印	verbo	verbo	imprimir	我要打印一份文件。	Wǒ yào dǎyìn yí fèn wénjiàn.	Preciso imprimir um documento.	🖨️	
+打折	verbo	verbo	dar desconto	这些衣服打八折。	Zhèxiē yīfu dǎ bā zhé.	Estas roupas estão com vinte por cento de desconto.	🏷️	
+打针	verbo	verbo	tomar/dar injeção	孩子怕打针。	Háizi pà dǎzhēn.	A criança tem medo de injeção.	💉	
+大概	adverbio	adverbio,substantivo	provavelmente, aproximadamente	他大概不来了。	Tā dàgài bù lái le.	Ele provavelmente não vem mais.		
+大使馆	substantivo	substantivo	embaixada	我去大使馆办签证。	Wǒ qù dàshǐguǎn bàn qiānzhèng.	Vou à embaixada tirar o visto.	🏛️	
+大约	adverbio	adverbio	cerca de, aproximadamente	大约有一百个人。	Dàyuē yǒu yìbǎi ge rén.	Há cerca de cem pessoas.		
+戴	verbo	verbo,substantivo	usar (óculos, chapéu, relógio)	他戴着眼镜。	Tā dàizhe yǎnjìng.	Ele está de óculos.	👓	
+代表	substantivo	substantivo,verbo	representante; representar	他是我们班的代表。	Tā shì wǒmen bān de dàibiǎo.	Ele é o representante da nossa turma.		
+代替	verbo	verbo	substituir	今天我代替李老师上课。	Jīntiān wǒ dàitì Lǐ lǎoshī shàngkè.	Hoje dou aula no lugar do professor Li.		
+大夫	substantivo	substantivo	médico (coloquial)	大夫，我头疼。	Dàifu, wǒ tóu téng.	Doutor, estou com dor de cabeça.	🩺	
+当	preposicao	preposicao,verbo	quando (当…的时候); servir de	当我到的时候，他已经走了。	Dāng wǒ dào de shíhou, tā yǐjīng zǒu le.	Quando cheguei, ele já tinha ido.		
+当地	localizador	localizador	local, do lugar	我们吃了当地的特色菜。	Wǒmen chīle dāngdì de tèsè cài.	Comemos pratos típicos do lugar.		
+当时	tempo	tempo	naquele momento, na época	当时我只有十岁。	Dāngshí wǒ zhǐ yǒu shí suì.	Na época eu tinha só dez anos.		
+刀	substantivo	substantivo,medida	faca	小心，这把刀很快。	Xiǎoxīn, zhè bǎ dāo hěn kuài.	Cuidado, esta faca é muito afiada.	🔪	
+导游	substantivo	substantivo	guia turístico	导游带我们参观了长城。	Dǎoyóu dài wǒmen cānguānle Chángchéng.	O guia nos levou para visitar a Grande Muralha.	🚩	
+到处	adverbio	adverbio	por toda parte	公园里到处都是花。	Gōngyuán li dàochù dōu shì huā.	No parque há flores por toda parte.		
+到底	adverbio	adverbio,verbo	afinal (em pergunta); até o fim	你到底去不去？	Nǐ dàodǐ qù bu qù?	Afinal, você vai ou não?		
+道歉	verbo	verbo	pedir desculpas	你应该向他道歉。	Nǐ yīnggāi xiàng tā dàoqiàn.	Você deveria pedir desculpas a ele.	🙇	
+得意	adjetivo	adjetivo	orgulhoso de si, satisfeito	他考了第一名，很得意。	Tā kǎole dì yī míng, hěn déyì.	Ele tirou o primeiro lugar e está todo orgulhoso.	😏	
+等	verbo	verbo,particula	esperar	请等我一下。	Qǐng děng wǒ yíxià.	Espere por mim um instante.	⏳	
+等 děng	particula	particula,verbo	etc., e assim por diante	我买了苹果、香蕉等水果。	Wǒ mǎile píngguǒ, xiāngjiāo děng shuǐguǒ.	Comprei maçã, banana e outras frutas.		
+底	localizador	localizador,substantivo	fundo; fim (do mês, do ano)	我月底回国。	Wǒ yuèdǐ huí guó.	Volto para o meu país no fim do mês.		
+地球	substantivo	substantivo	Terra (planeta)	我们只有一个地球。	Wǒmen zhǐ yǒu yí ge dìqiú.	Só temos um planeta Terra.	🌍	
+地址	substantivo	substantivo	endereço	请写下你的地址。	Qǐng xiěxià nǐ de dìzhǐ.	Escreva o seu endereço, por favor.	📮	
+掉	verbo	verbo	cair; perder; (após verbo) de vez	我的手机掉在地上了。	Wǒ de shǒujī diào zài dì shang le.	Meu celular caiu no chão.		
+调查	verbo	verbo	investigar, pesquisar; pesquisa	警察正在调查这件事。	Jǐngchá zhèngzài diàochá zhè jiàn shì.	A polícia está investigando o caso.	🔍	
+丢	verbo	verbo	perder; jogar fora	我的钱包丢了。	Wǒ de qiánbāo diū le.	Perdi a carteira.		
+动作	substantivo	substantivo,verbo	movimento, gesto	他的动作很快。	Tā de dòngzuò hěn kuài.	Os movimentos dele são rápidos.		
+堵车	verbo	verbo	congestionar, ter engarrafamento	上班时间经常堵车。	Shàngbān shíjiān jīngcháng dǔchē.	Na hora do rush sempre tem engarrafamento.	🚗	
+肚子	substantivo	substantivo,medida	barriga	我肚子疼。	Wǒ dùzi téng.	Estou com dor de barriga.		
+断	verbo	verbo	quebrar, partir; cortar	电话突然断了。	Diànhuà tūrán duàn le.	A ligação caiu de repente.		
+对	adjetivo	adjetivo,preposicao,verbo,medida	certo, correto	你说得对。	Nǐ shuō de duì.	Você tem razão.	✔️	
+对 duì	preposicao	preposicao,verbo,medida,adjetivo	para com, em relação a	他对我很热情。	Tā duì wǒ hěn rèqíng.	Ele é muito simpático comigo.		
+对话	verbo	verbo	diálogo; dialogar	请读一下这段对话。	Qǐng dú yíxià zhè duàn duìhuà.	Leia este diálogo, por favor.	💬	
+对面	localizador	localizador,substantivo,verbo	em frente, do outro lado	银行在超市对面。	Yínháng zài chāoshì duìmiàn.	O banco fica em frente ao supermercado.		
+顿	medida	medida	classificador de refeições	我们一起吃顿饭吧。	Wǒmen yìqǐ chī dùn fàn ba.	Vamos fazer uma refeição juntos.		
+朵	medida	medida	classificador de flores e nuvens	他送给我一朵花。	Tā sòng gěi wǒ yì duǒ huā.	Ele me deu uma flor.	🌹	
+而	conjuncao	conjuncao,particula	e, mas (ligação de orações)	这个房间小而干净。	Zhège fángjiān xiǎo ér gānjìng.	Este quarto é pequeno, mas limpo.		
+儿童	substantivo	substantivo	criança	六月一日是儿童节。	Liù yuè yī rì shì Értóng Jié.	Primeiro de junho é o Dia das Crianças.	🧒	
+发	verbo	verbo,medida	enviar; emitir	我给你发了一条消息。	Wǒ gěi nǐ fāle yì tiáo xiāoxi.	Te mandei uma mensagem.	📤	
+发生	verbo	verbo	acontecer	这里发生了什么事？	Zhèli fāshēngle shénme shì?	O que aconteceu aqui?		
+发展	verbo	verbo	desenvolver; desenvolvimento	这个城市发展得很快。	Zhège chéngshì fāzhǎn de hěn kuài.	Esta cidade se desenvolve rápido.	📈	
+法律	substantivo	substantivo	lei, direito	他是学法律的。	Tā shì xué fǎlǜ de.	Ele estuda direito.	⚖️	
+翻译	verbo	verbo	traduzir; tradutor	请帮我翻译这句话。	Qǐng bāng wǒ fānyì zhè jù huà.	Me ajude a traduzir esta frase.	🈯	
+烦恼	adjetivo	adjetivo	aborrecido, preocupado; aborrecimento	别为这件小事烦恼。	Bié wèi zhè jiàn xiǎo shì fánnǎo.	Não se aborreça com essa bobagem.	😩	
+反对	verbo	verbo	opor-se, ser contra	我反对这个计划。	Wǒ fǎnduì zhège jìhuà.	Sou contra esse plano.	👎	
+反映	verbo	verbo	refletir; relatar (problema)	这本书反映了当时的生活。	Zhè běn shū fǎnyìngle dāngshí de shēnghuó.	Este livro reflete a vida daquela época.		
+范围	substantivo	substantivo	âmbito, alcance	考试范围是第一到第五课。	Kǎoshì fànwéi shì dì yī dào dì wǔ kè.	A prova cobre da lição um à cinco.		
+方法	substantivo	substantivo	método, maneira	学习汉语有什么好方法？	Xuéxí Hànyǔ yǒu shénme hǎo fāngfǎ?	Que bons métodos há para estudar chinês?		
+方面	substantivo	substantivo	aspecto, lado	在这方面他很有经验。	Zài zhè fāngmiàn tā hěn yǒu jīngyàn.	Nesse aspecto ele tem muita experiência.		
+方向	substantivo	substantivo	direção	我们走错方向了。	Wǒmen zǒucuò fāngxiàng le.	Fomos na direção errada.	🧭	
+访问	verbo	verbo	visitar (oficialmente); acessar	我们访问了这所大学。	Wǒmen fǎngwènle zhè suǒ dàxué.	Visitamos esta universidade.		
+放弃	verbo	verbo	desistir, abrir mão	不要放弃！	Búyào fàngqì!	Não desista!		
+放暑假	verbo	verbo	entrar em férias de verão	学校七月放暑假。	Xuéxiào qī yuè fàng shǔjià.	As férias de verão da escola começam em julho.	🏖️	
+分之	numeral	numeral	fração (三分之一 = um terço)	三分之一的学生是女生。	Sān fēn zhī yī de xuésheng shì nǚshēng.	Um terço dos alunos são meninas.		
+份	medida	medida	porção; classificador de documentos e jornais	我要一份报纸。	Wǒ yào yí fèn bàozhǐ.	Quero um jornal.		
+风景	substantivo	substantivo	paisagem	这里的风景很美。	Zhèli de fēngjǐng hěn měi.	A paisagem aqui é linda.	🏞️	
+丰富	adjetivo	adjetivo,verbo	rico, abundante	他的经验很丰富。	Tā de jīngyàn hěn fēngfù.	Ele tem muita experiência.		
+否则	conjuncao	conjuncao	senão, caso contrário	快走吧，否则要迟到了。	Kuài zǒu ba, fǒuzé yào chídào le.	Vamos logo, senão vamos nos atrasar.		
+符合	verbo	verbo	estar de acordo com, atender a	他的条件符合要求。	Tā de tiáojiàn fúhé yāoqiú.	As condições dele atendem aos requisitos.		
+富	adjetivo	adjetivo	rico	他家很富。	Tā jiā hěn fù.	A família dele é muito rica.	💰	
+负责	verbo	verbo,adjetivo	ser responsável por	这件事由我负责。	Zhè jiàn shì yóu wǒ fùzé.	Eu sou responsável por isso.		
+复印	verbo	verbo	fotocopiar	请帮我复印两份。	Qǐng bāng wǒ fùyìn liǎng fèn.	Faça duas cópias para mim, por favor.		
+复杂	adjetivo	adjetivo	complicado, complexo	这个问题很复杂。	Zhège wèntí hěn fùzá.	Este problema é muito complicado.		
+父亲	substantivo	substantivo	pai (formal)	我父亲是一名医生。	Wǒ fùqīn shì yì míng yīshēng.	Meu pai é médico.	👨	
+改变	verbo	verbo	mudar, alterar	他改变了主意。	Tā gǎibiànle zhǔyi.	Ele mudou de ideia.	🔄	
+干杯	verbo	verbo	brindar; saúde!	为我们的友谊干杯！	Wèi wǒmen de yǒuyì gānbēi!	Um brinde à nossa amizade!	🥂	
+干燥	adjetivo	adjetivo	seco (clima)	北方的冬天很干燥。	Běifāng de dōngtiān hěn gānzào.	O inverno no Norte é muito seco.	🏜️	
+感动	verbo	verbo,adjetivo	comover; comovido	这个故事让我很感动。	Zhège gùshi ràng wǒ hěn gǎndòng.	Esta história me comoveu muito.	🥹	
+感觉	substantivo	substantivo,verbo	sensação; sentir, achar	我感觉有点儿冷。	Wǒ gǎnjué yǒudiǎnr lěng.	Estou sentindo um pouco de frio.		
+感情	substantivo	substantivo	sentimento, afeto	他们的感情很好。	Tāmen de gǎnqíng hěn hǎo.	Eles se dão muito bem.		
+感谢	verbo	verbo	agradecer	非常感谢你的帮助。	Fēicháng gǎnxiè nǐ de bāngzhù.	Muito obrigado pela sua ajuda.	🙏	
+干	verbo	verbo,adjetivo	fazer (coloquial)	你在干什么？	Nǐ zài gàn shénme?	O que você está fazendo?		
+刚刚	adverbio	adverbio	agora mesmo, há pouco	他刚刚出去。	Tā gānggang chūqu.	Ele acabou de sair.		
+高级	adjetivo	adjetivo	avançado; de luxo	这是一家高级饭店。	Zhè shì yì jiā gāojí fàndiàn.	Este é um hotel de luxo.		
+个子	substantivo	substantivo	estatura, altura	他个子很高。	Tā gèzi hěn gāo.	Ele é muito alto.		
+各	pronome	pronome	cada, todos os	各位同学，请安静。	Gè wèi tóngxué, qǐng ānjìng.	Colegas, silêncio, por favor.		
+公里	medida	medida,substantivo	quilômetro	我家离公司十公里。	Wǒ jiā lí gōngsī shí gōnglǐ.	Minha casa fica a dez quilômetros da empresa.		
+工具	substantivo	substantivo	ferramenta	语言是交流的工具。	Yǔyán shì jiāoliú de gōngjù.	A língua é uma ferramenta de comunicação.	🔧	
+工资	substantivo	substantivo	salário	这个工作工资很高。	Zhège gōngzuò gōngzī hěn gāo.	Este emprego paga bem.	💵	
+共同	adverbio	adverbio,adjetivo	comum; juntos	我们有共同的爱好。	Wǒmen yǒu gòngtóng de àihào.	Temos hobbies em comum.		
+够	verbo	verbo,adverbio	bastar, ser suficiente	钱够不够？	Qián gòu bu gòu?	O dinheiro dá?		
+购物	verbo	verbo	fazer compras	周末我常常去购物。	Zhōumò wǒ chángcháng qù gòuwù.	No fim de semana costumo ir às compras.	🛍️	
+孤单	adjetivo	adjetivo	sozinho, solitário	一个人在国外有时候很孤单。	Yí ge rén zài guówài yǒu shíhou hěn gūdān.	Sozinho no exterior às vezes a gente se sente só.		
+估计	verbo	verbo	estimar, calcular	我估计他今天不会来。	Wǒ gūjì tā jīntiān bú huì lái.	Calculo que ele não venha hoje.		
+鼓励	verbo	verbo	encorajar, incentivar	老师常常鼓励我们。	Lǎoshī chángcháng gǔlì wǒmen.	O professor sempre nos incentiva.		
+鼓掌	verbo	verbo	aplaudir	观众都鼓掌了。	Guānzhòng dōu gǔzhǎng le.	A plateia toda aplaudiu.	👏	
+顾客	substantivo	substantivo	cliente, freguês	这家店顾客很多。	Zhè jiā diàn gùkè hěn duō.	Esta loja tem muitos clientes.		
+故意	adverbio	adverbio,adjetivo	de propósito	对不起，我不是故意的。	Duìbuqǐ, wǒ bú shì gùyì de.	Desculpe, não foi de propósito.		
+挂	verbo	verbo,medida	pendurar	墙上挂着一张地图。	Qiáng shang guàzhe yì zhāng dìtú.	Há um mapa pendurado na parede.		
+关键	substantivo	substantivo,adjetivo	ponto-chave; crucial	这是问题的关键。	Zhè shì wèntí de guānjiàn.	Este é o ponto-chave do problema.	🔑	
+观众	substantivo	substantivo	público, plateia	观众很喜欢这个节目。	Guānzhòng hěn xǐhuan zhège jiémù.	O público adora este programa.		
+管理	verbo	verbo	administrar, gerir	他负责管理这家公司。	Tā fùzé guǎnlǐ zhè jiā gōngsī.	Ele é responsável por administrar esta empresa.		
+光	substantivo	substantivo,adverbio,verbo,adjetivo	luz; esgotado (após verbo)	钱都花光了。	Qián dōu huāguāng le.	Gastei o dinheiro todo.		
+广播	verbo	verbo,substantivo	transmitir; rádio	请注意听广播。	Qǐng zhùyì tīng guǎngbō.	Prestem atenção no aviso pelo alto-falante.	📻	
+广告	substantivo	substantivo	propaganda, anúncio	电视上广告太多了。	Diànshì shang guǎnggào tài duō le.	Tem propaganda demais na TV.		
+逛	verbo	verbo	passear, dar uma volta	我们去逛街吧。	Wǒmen qù guàngjiē ba.	Vamos dar uma volta pelas lojas.		
+规定	substantivo	substantivo,verbo	regra, norma; estipular	公司规定九点上班。	Gōngsī guīdìng jiǔ diǎn shàngbān.	A empresa estipula que o expediente começa às nove.		
+国际	substantivo	substantivo	internacional	这是一个国际会议。	Zhè shì yí ge guójì huìyì.	Esta é uma conferência internacional.	🌐	
+果然	adverbio	adverbio,conjuncao	como esperado, de fato	天气预报说下雨，果然下雨了。	Tiānqì yùbào shuō xià yǔ, guǒrán xià yǔ le.	A previsão disse que ia chover e, de fato, choveu.		
+过	verbo	verbo,particula,adverbio	passar, atravessar; celebrar	过马路要小心。	Guò mǎlù yào xiǎoxīn.	Tome cuidado ao atravessar a rua.		
+过 guò	particula	particula,verbo,adverbio	partícula: indica término (verbo + 过)	我吃过饭了。	Wǒ chīguo fàn le.	Já comi.		
+过程	substantivo	substantivo	processo	学习是一个长的过程。	Xuéxí shì yí ge cháng de guòchéng.	Aprender é um processo longo.		
+海洋	substantivo	substantivo	oceano	海洋里有很多动物。	Hǎiyáng li yǒu hěn duō dòngwù.	Há muitos animais no oceano.	🌊	
+害羞	adjetivo	adjetivo	tímido, envergonhado	她很害羞，不爱说话。	Tā hěn hàixiū, bú ài shuōhuà.	Ela é tímida e fala pouco.	😳	
+寒假	tempo	tempo	férias de inverno	寒假你打算去哪儿？	Hánjià nǐ dǎsuàn qù nǎr?	Aonde você pretende ir nas férias de inverno?		
+汗	substantivo	substantivo	suor	他跑得满头大汗。	Tā pǎo de mǎn tóu dà hàn.	Ele correu até ficar suando em bicas.	💦	
+航班	substantivo	substantivo	voo	航班推迟了两个小时。	Hángbān tuīchíle liǎng ge xiǎoshí.	O voo atrasou duas horas.	🛫	
+好处	substantivo	substantivo	vantagem, benefício	运动对身体有好处。	Yùndòng duì shēntǐ yǒu hǎochu.	Exercício faz bem ao corpo.		
+好像	verbo	verbo	parecer	他好像生病了。	Tā hǎoxiàng shēngbìng le.	Parece que ele ficou doente.		
+号码	substantivo	substantivo	número (de telefone, quarto)	你的电话号码是多少？	Nǐ de diànhuà hàomǎ shì duōshao?	Qual é o seu número de telefone?	🔢	
+合格	verbo	verbo	aprovado, dentro do padrão	这次考试他合格了。	Zhè cì kǎoshì tā hégé le.	Ele foi aprovado nesta prova.	✅	
+合适	adjetivo	adjetivo	adequado, que serve	这双鞋很合适。	Zhè shuāng xié hěn héshì.	Este par de sapatos serve bem.		
+盒子	substantivo	substantivo	caixa	盒子里有什么？	Hézi li yǒu shénme?	O que tem na caixa?	📦	
+猴子	substantivo	substantivo	macaco	猴子很聪明。	Hóuzi hěn cōngming.	O macaco é muito esperto.	🐒	
+厚	adjetivo	adjetivo	grosso, espesso	这本书很厚。	Zhè běn shū hěn hòu.	Este livro é bem grosso.		
+后悔	verbo	verbo,adjetivo	arrepender-se	我很后悔没去。	Wǒ hěn hòuhuǐ méi qù.	Me arrependo muito de não ter ido.		
+后来	tempo	tempo	depois, mais tarde	后来我们成了好朋友。	Hòulái wǒmen chéngle hǎo péngyou.	Depois nos tornamos bons amigos.		
+忽然	adverbio	adverbio	de repente	忽然下起雨来了。	Hūrán xià qǐ yǔ lái le.	De repente começou a chover.		
+互相	adverbio	adverbio,adjetivo	mutuamente, um ao outro	我们应该互相帮助。	Wǒmen yīnggāi hùxiāng bāngzhù.	Devemos nos ajudar uns aos outros.		
+护士	substantivo	substantivo	enfermeiro, enfermeira	她是一名护士。	Tā shì yì míng hùshi.	Ela é enfermeira.	🧑‍⚕️	
+怀疑	verbo	verbo	suspeitar, duvidar	我怀疑他说的不是真的。	Wǒ huáiyí tā shuō de bú shì zhēn de.	Desconfio que o que ele disse não é verdade.		
+回忆	verbo	verbo	recordar; lembrança	这是美好的回忆。	Zhè shì měihǎo de huíyì.	É uma bela lembrança.		
+活动	verbo	verbo	atividade; mexer-se	学校举办了很多活动。	Xuéxiào jǔbànle hěn duō huódòng.	A escola organizou muitas atividades.		
+活泼	adjetivo	adjetivo	animado, vivaz	这个女孩很活泼。	Zhège nǚhái hěn huópo.	Esta menina é muito animada.		
+火	substantivo	substantivo,adjetivo,verbo	fogo	小心火！	Xiǎoxīn huǒ!	Cuidado com o fogo!	🔥	
+获得	verbo	verbo	obter, conquistar	他获得了第一名。	Tā huòdéle dì yī míng.	Ele conquistou o primeiro lugar.	🥇	
+基础	substantivo	substantivo	base, fundamento	他的汉语基础很好。	Tā de Hànyǔ jīchǔ hěn hǎo.	Ele tem uma boa base de chinês.		
+激动	adjetivo	adjetivo	emocionado, agitado	听到这个消息，她激动得哭了。	Tīngdào zhège xiāoxi, tā jīdòng de kū le.	Ao ouvir a notícia, ela chorou de emoção.		
+积极	adjetivo	adjetivo	ativo, positivo	他上课很积极。	Tā shàngkè hěn jījí.	Ele participa muito nas aulas.		
+积累	verbo	verbo,substantivo	acumular	他积累了很多经验。	Tā jīlěile hěn duō jīngyàn.	Ele acumulou muita experiência.		
+极其	adverbio	adverbio	extremamente	这件事极其重要。	Zhè jiàn shì jíqí zhòngyào.	Este assunto é extremamente importante.		
+即使	conjuncao	conjuncao	mesmo que	即使下雨，我也要去。	Jíshǐ xià yǔ, wǒ yě yào qù.	Mesmo que chova, eu vou.		
+及时	adjetivo	adjetivo	a tempo, oportuno	你来得很及时。	Nǐ lái de hěn jíshí.	Você chegou bem a tempo.		
+集合	verbo	verbo,substantivo	reunir-se, juntar-se	我们八点在门口集合。	Wǒmen bā diǎn zài ménkǒu jíhé.	Nos reunimos às oito na porta.		
+寄	verbo	verbo	enviar pelo correio	我给妈妈寄了一些照片。	Wǒ gěi māma jìle yìxiē zhàopiàn.	Mandei umas fotos pelo correio para a mãe.	📮	
+继续	verbo	verbo	continuar	请继续说。	Qǐng jìxù shuō.	Continue, por favor.	▶️	
+记者	substantivo	substantivo	jornalista, repórter	她是一名记者。	Tā shì yì míng jìzhě.	Ela é jornalista.	🎤	
+计划	substantivo	substantivo,verbo	plano; planejar	你有什么计划？	Nǐ yǒu shénme jìhuà?	Quais são seus planos?	📅	
+技术	substantivo	substantivo	técnica, tecnologia	他的技术很好。	Tā de jìshù hěn hǎo.	Ele tem ótima técnica.		
+既然	conjuncao	conjuncao	já que	既然你不舒服，就回家休息吧。	Jìrán nǐ bù shūfu, jiù huí jiā xiūxi ba.	Já que você não está bem, vá descansar em casa.		
+家具	substantivo	substantivo	móveis	我们买了新家具。	Wǒmen mǎile xīn jiājù.	Compramos móveis novos.	🛋️	
+加班	verbo	verbo	fazer hora extra	他今天又要加班。	Tā jīntiān yòu yào jiābān.	Hoje ele vai fazer hora extra de novo.		
+加油站	substantivo	substantivo	posto de gasolina	前面有一个加油站。	Qiánmiàn yǒu yí ge jiāyóuzhàn.	Há um posto de gasolina logo à frente.	⛽	
+假	adjetivo	adjetivo,substantivo	falso	这个包是假的。	Zhège bāo shì jiǎ de.	Esta bolsa é falsificada.		
+价格	substantivo	substantivo	preço	这里的价格很便宜。	Zhèli de jiàgé hěn piányi.	Os preços aqui são baratos.	🏷️	
+坚持	verbo	verbo	persistir, insistir	坚持每天学习，你一定会成功。	Jiānchí měitiān xuéxí, nǐ yídìng huì chénggōng.	Persista estudando todo dia e você vai ter sucesso.		
+减肥	verbo	verbo	emagrecer, fazer dieta	她正在减肥。	Tā zhèngzài jiǎnféi.	Ela está de dieta.		
+减少	verbo	verbo	reduzir, diminuir	我们要减少浪费。	Wǒmen yào jiǎnshǎo làngfèi.	Precisamos reduzir o desperdício.	📉	
+将来	tempo	tempo	futuro; no futuro	你将来想做什么？	Nǐ jiānglái xiǎng zuò shénme?	O que você quer fazer no futuro?		
+奖金	substantivo	substantivo	bônus, prêmio em dinheiro	年底公司发奖金。	Niándǐ gōngsī fā jiǎngjīn.	No fim do ano a empresa paga bônus.	💰	
+降低	verbo	verbo	baixar, reduzir	价格降低了。	Jiàgé jiàngdī le.	O preço baixou.		
+交	verbo	verbo	entregar; fazer (amigos); pagar	请明天交作业。	Qǐng míngtiān jiāo zuòyè.	Entreguem a lição amanhã.		
+交流	verbo	verbo	intercambiar, comunicar-se	我们用汉语交流。	Wǒmen yòng Hànyǔ jiāoliú.	Nos comunicamos em chinês.		
+交通	substantivo	substantivo	trânsito, transporte	这里交通很方便。	Zhèli jiāotōng hěn fāngbiàn.	O transporte aqui é muito prático.	🚦	
+骄傲	adjetivo	adjetivo	orgulhoso; arrogante	我为你感到骄傲。	Wǒ wèi nǐ gǎndào jiāo'ào.	Tenho orgulho de você.		
+饺子	substantivo	substantivo	jiaozi (pastel cozido)	春节我们包饺子。	Chūnjié wǒmen bāo jiǎozi.	Na Festa da Primavera fazemos jiaozi.	🥟	
+教授	substantivo	substantivo,verbo	professor universitário	他是大学教授。	Tā shì dàxué jiàoshòu.	Ele é professor universitário.		
+教育	verbo	verbo	educar; educação	父母要教育好孩子。	Fùmǔ yào jiàoyù hǎo háizi.	Os pais devem educar bem os filhos.		
+接受	verbo	verbo	aceitar	我接受你的道歉。	Wǒ jiēshòu nǐ de dàoqiàn.	Aceito o seu pedido de desculpas.		
+节约	verbo	verbo	economizar, poupar	我们要节约用水。	Wǒmen yào jiéyuē yòng shuǐ.	Devemos economizar água.	💧	
+结果	substantivo	substantivo,adverbio	resultado; afinal, no fim	比赛结果怎么样？	Bǐsài jiéguǒ zěnmeyàng?	Qual foi o resultado do jogo?		
+解释	verbo	verbo	explicar	请你解释一下。	Qǐng nǐ jiěshì yíxià.	Explique, por favor.		
+紧张	adjetivo	adjetivo	nervoso, tenso	考试前我很紧张。	Kǎoshì qián wǒ hěn jǐnzhāng.	Fico muito nervoso antes da prova.	😬	
+尽管	conjuncao	conjuncao,adverbio	embora; à vontade	尽管很累，他还是坚持工作。	Jǐnguǎn hěn lèi, tā háishi jiānchí gōngzuò.	Embora cansado, ele continua trabalhando.		
+进行	verbo	verbo	realizar, levar a cabo	会议正在进行。	Huìyì zhèngzài jìnxíng.	A reunião está em andamento.		
+禁止	verbo	verbo	proibir	禁止停车。	Jìnzhǐ tíngchē.	Proibido estacionar.	🚫	
+精彩	adjetivo	adjetivo	excelente, empolgante	这场比赛很精彩。	Zhè chǎng bǐsài hěn jīngcǎi.	Este jogo foi empolgante.	🤩	
+精神	substantivo	substantivo	espírito, ânimo	今天你很有精神。	Jīntiān nǐ hěn yǒu jīngshen.	Você está muito animado hoje.		
+经济	substantivo	substantivo	economia	中国经济发展得很快。	Zhōngguó jīngjì fāzhǎn de hěn kuài.	A economia chinesa cresce rápido.	📊	
+经历	verbo	verbo,substantivo	vivenciar; experiência	他经历了很多困难。	Tā jīnglìle hěn duō kùnnan.	Ele passou por muitas dificuldades.		
+经验	substantivo	substantivo,verbo	experiência (prática)	他工作经验很丰富。	Tā gōngzuò jīngyàn hěn fēngfù.	Ele tem muita experiência de trabalho.		
+京剧	substantivo	substantivo	ópera de Pequim	你看过京剧吗？	Nǐ kànguo Jīngjù ma?	Você já assistiu à ópera de Pequim?	🎭	
+警察	substantivo	substantivo	policial	有问题可以找警察。	Yǒu wèntí kěyǐ zhǎo jǐngchá.	Se tiver problema, procure a polícia.	👮	
+竟然	adverbio	adverbio	surpreendentemente, para minha surpresa	他竟然忘了我的生日。	Tā jìngrán wàngle wǒ de shēngrì.	Acredita que ele esqueceu meu aniversário?	😲	
+竞争	verbo	verbo	competir; competição	现在找工作竞争很大。	Xiànzài zhǎo gōngzuò jìngzhēng hěn dà.	Hoje a concorrência por emprego é grande.		
+镜子	substantivo	substantivo	espelho	她在照镜子。	Tā zài zhào jìngzi.	Ela está se olhando no espelho.	🪞	
+究竟	adverbio	adverbio,substantivo	afinal (em pergunta)	你究竟想说什么？	Nǐ jiūjìng xiǎng shuō shénme?	Afinal, o que você quer dizer?		
+举办	verbo	verbo	organizar, sediar	我们学校每年举办运动会。	Wǒmen xuéxiào měi nián jǔbàn yùndònghuì.	Nossa escola organiza uma competição esportiva todo ano.		
+拒绝	verbo	verbo	recusar	他拒绝了我的邀请。	Tā jùjuéle wǒ de yāoqǐng.	Ele recusou o meu convite.	🙅	
+距离	substantivo	substantivo,preposicao	distância	两个城市的距离很远。	Liǎng ge chéngshì de jùlí hěn yuǎn.	A distância entre as duas cidades é grande.	📏	
+开玩笑	verbo	verbo	brincar, fazer piada	别开玩笑了！	Bié kāi wánxiào le!	Pare de brincadeira!	😜	
+看法	substantivo	substantivo	opinião, ponto de vista	你对这件事有什么看法？	Nǐ duì zhè jiàn shì yǒu shénme kànfǎ?	Qual é a sua opinião sobre isso?		
+考虑	verbo	verbo	considerar, pensar sobre	让我考虑一下。	Ràng wǒ kǎolǜ yíxià.	Deixe-me pensar um pouco.	🤔	
+棵	medida	medida	classificador de árvores e plantas	院子里有两棵树。	Yuànzi li yǒu liǎng kē shù.	Há duas árvores no quintal.	🌳	
+科学	substantivo	substantivo,adjetivo	ciência; científico	他对科学很感兴趣。	Tā duì kēxué hěn gǎn xìngqù.	Ele se interessa muito por ciência.	🔬	
+咳嗽	verbo	verbo	tossir	他感冒了，一直咳嗽。	Tā gǎnmào le, yìzhí késou.	Ele está resfriado e não para de tossir.		
+可怜	verbo	verbo,adjetivo	coitado, digno de pena	这只小狗真可怜。	Zhè zhī xiǎo gǒu zhēn kělián.	Coitado deste cachorrinho.	🥺	
+可是	conjuncao	conjuncao,adverbio,verbo	mas, porém	我很想去，可是没有时间。	Wǒ hěn xiǎng qù, kěshì méiyǒu shíjiān.	Quero muito ir, mas não tenho tempo.		
+可惜	verbo	verbo,adjetivo	que pena; lamentável	真可惜，你没来。	Zhēn kěxī, nǐ méi lái.	Que pena que você não veio.		
+肯定	adverbio	adverbio,verbo,adjetivo	com certeza; afirmar	他肯定会来。	Tā kěndìng huì lái.	Ele vem com certeza.	👍	
+空气	substantivo	substantivo	ar	这里的空气很新鲜。	Zhèli de kōngqì hěn xīnxiān.	O ar aqui é bem fresco.		
+恐怕	adverbio	adverbio	receio que, temo que	恐怕他今天来不了了。	Kǒngpà tā jīntiān lái bu liǎo le.	Receio que ele não consiga vir hoje.		
+苦	adjetivo	adjetivo,verbo	amargo; sofrido	这个药很苦。	Zhège yào hěn kǔ.	Este remédio é muito amargo.		
+宽	adjetivo	adjetivo	largo	这条路很宽。	Zhè tiáo lù hěn kuān.	Esta rua é bem larga.		
+困	verbo	verbo,adjetivo	com sono	我困了，想睡觉。	Wǒ kùn le, xiǎng shuìjiào.	Estou com sono, quero dormir.	😪	
+困难	adjetivo	adjetivo	difícil; dificuldade	遇到困难不要怕。	Yùdào kùnnan búyào pà.	Não tenha medo das dificuldades.		
+扩大	verbo	verbo	ampliar, expandir	公司扩大了。	Gōngsī kuòdà le.	A empresa cresceu.		
+拉	verbo	verbo,adjetivo	puxar	请拉门。	Qǐng lā mén.	Puxe a porta.		
+垃圾桶	substantivo	substantivo	lixeira	请把垃圾扔进垃圾桶。	Qǐng bǎ lājī rēngjìn lājītǒng.	Jogue o lixo na lixeira.	🗑️	
+辣	adjetivo	adjetivo,verbo	apimentado	这个菜很辣。	Zhège cài hěn là.	Este prato é muito apimentado.	🌶️	
+来不及	verbo	verbo	não dar tempo	快点儿，来不及了！	Kuài diǎnr, láibují le!	Rápido, não vai dar tempo!		
+来得及	verbo	verbo	dar tempo	别着急，还来得及。	Bié zháojí, hái láidejí.	Calma, ainda dá tempo.		
+懒	adjetivo	adjetivo	preguiçoso	他太懒了，不爱运动。	Tā tài lǎn le, bú ài yùndòng.	Ele é preguiçoso demais, não gosta de exercício.	🦥	
+浪费	verbo	verbo	desperdiçar	别浪费时间。	Bié làngfèi shíjiān.	Não desperdice tempo.		
+浪漫	adjetivo	adjetivo	romântico	这个地方很浪漫。	Zhège dìfang hěn làngmàn.	Este lugar é muito romântico.	🌹	
+老虎	substantivo	substantivo	tigre	动物园里有老虎。	Dòngwùyuán li yǒu lǎohǔ.	Há tigres no zoológico.	🐅	
+冷静	adjetivo	adjetivo	calmo, sereno	遇到问题要冷静。	Yùdào wèntí yào lěngjìng.	Diante de um problema, mantenha a calma.		
+礼貌	adjetivo	adjetivo	educado; boas maneiras	这个孩子很有礼貌。	Zhège háizi hěn yǒu lǐmào.	Esta criança é muito educada.		
+理发	verbo	verbo	cortar o cabelo	我想去理发。	Wǒ xiǎng qù lǐfà.	Quero ir cortar o cabelo.	💈	
+理解	verbo	verbo	compreender	我理解你的意思。	Wǒ lǐjiě nǐ de yìsi.	Entendo o que você quer dizer.		
+理想	substantivo	substantivo,adjetivo	ideal, sonho; ideal (adj.)	我的理想是当老师。	Wǒ de lǐxiǎng shì dāng lǎoshī.	Meu sonho é ser professor.		
+厉害	adjetivo	adjetivo	incrível, fera; severo	你真厉害！	Nǐ zhēn lìhai!	Você é demais!		
+力气	substantivo	substantivo	força física	他力气很大。	Tā lìqi hěn dà.	Ele é muito forte.	💪	
+例如	verbo	verbo	por exemplo	我喜欢水果，例如苹果和香蕉。	Wǒ xǐhuan shuǐguǒ, lìrú píngguǒ hé xiāngjiāo.	Gosto de frutas, por exemplo maçã e banana.		
+俩	numeral	numeral	os dois, dois (coloquial)	我们俩是好朋友。	Wǒmen liǎ shì hǎo péngyou.	Nós dois somos bons amigos.		
+连	particula	particula,adverbio,verbo,substantivo	até (连…都/也 = até mesmo)	他连饭都没吃就走了。	Tā lián fàn dōu méi chī jiù zǒu le.	Ele foi embora sem nem comer.		
+联系	verbo	verbo	contatar; contato	我们保持联系吧。	Wǒmen bǎochí liánxì ba.	Vamos manter contato.	📞	
+凉快	adjetivo	adjetivo	fresco, agradável (temperatura)	晚上很凉快。	Wǎnshang hěn liángkuai.	À noite fica fresquinho.		
+亮	verbo	verbo,adjetivo	brilhante, claro; acender	天亮了。	Tiān liàng le.	Amanheceu.		
+聊天	verbo	verbo	conversar, bater papo	我们一边喝茶一边聊天。	Wǒmen yìbiān hē chá yìbiān liáotiān.	Batemos papo enquanto tomamos chá.	💬	
+另外	pronome	pronome,conjuncao,adverbio	outro; além disso	另外，我还想说一件事。	Lìngwài, wǒ hái xiǎng shuō yí jiàn shì.	Além disso, quero dizer mais uma coisa.		
+留	verbo	verbo	ficar, deixar	他给我留了一张纸条。	Tā gěi wǒ liúle yì zhāng zhǐtiáo.	Ele me deixou um bilhete.		
+留学	verbo	verbo	estudar no exterior	她在中国留学。	Tā zài Zhōngguó liúxué.	Ela estuda na China como intercambista.		
+流泪	verbo	verbo	derramar lágrimas	她感动得流泪了。	Tā gǎndòng de liúlèi le.	Ela se emocionou até chorar.	😢	
+流利	adjetivo	adjetivo	fluente	他的汉语说得很流利。	Tā de Hànyǔ shuō de hěn liúlì.	Ele fala chinês fluentemente.		
+流行	verbo	verbo	estar na moda; popular	这首歌现在很流行。	Zhè shǒu gē xiànzài hěn liúxíng.	Esta música está na moda.		
+乱	adverbio	adverbio,adjetivo,verbo	bagunçado; à toa	房间里很乱。	Fángjiān li hěn luàn.	O quarto está bagunçado.		
+律师	substantivo	substantivo	advogado	他是一名律师。	Tā shì yì míng lǜshī.	Ele é advogado.	⚖️	
+麻烦	adjetivo	adjetivo,verbo,substantivo	trabalhoso; incomodar	麻烦你帮我一下。	Máfan nǐ bāng wǒ yíxià.	Desculpe o incômodo, pode me ajudar?		
+马虎	adjetivo	adjetivo	descuidado, desleixado	做事不能马虎。	Zuò shì bù néng mǎhu.	Não se pode ser descuidado no trabalho.		
+满	adjetivo	adjetivo,verbo,adverbio	cheio; completar	教室里坐满了人。	Jiàoshì li zuòmǎnle rén.	A sala de aula está lotada.		
+毛巾	substantivo	substantivo	toalha	这条毛巾是新的。	Zhè tiáo máojīn shì xīn de.	Esta toalha é nova.		
+美丽	adjetivo	adjetivo	belo, lindo	这里的风景很美丽。	Zhèli de fēngjǐng hěn měilì.	A paisagem daqui é linda.		
+梦	substantivo	substantivo	sonho	昨天晚上我做了一个梦。	Zuótiān wǎnshang wǒ zuòle yí ge mèng.	Ontem à noite tive um sonho.	💭	
+密码	substantivo	substantivo	senha	请输入密码。	Qǐng shūrù mìmǎ.	Digite a senha.	🔒	
+免费	verbo	verbo	gratuito, de graça	这个公园免费。	Zhège gōngyuán miǎnfèi.	Este parque é gratuito.	🆓	
+民族	substantivo	substantivo	etnia, nação	中国有五十六个民族。	Zhōngguó yǒu wǔshíliù ge mínzú.	A China tem cinquenta e seis etnias.		
+母亲	substantivo	substantivo	mãe (formal)	母亲节快乐！	Mǔqīn Jié kuàilè!	Feliz Dia das Mães!	👩	
+目的	substantivo	substantivo	objetivo, finalidade	你来中国的目的是什么？	Nǐ lái Zhōngguó de mùdì shì shénme?	Qual é o objetivo da sua vinda à China?	🎯	
+耐心	adjetivo	adjetivo	paciente; paciência	老师很有耐心。	Lǎoshī hěn yǒu nàixīn.	O professor é muito paciente.		
+难道	adverbio	adverbio	será que? (pergunta retórica)	难道你不知道吗？	Nándào nǐ bù zhīdào ma?	Será que você não sabia?		
+难受	adjetivo	adjetivo	mal (físico ou emocional)	我头疼，很难受。	Wǒ tóu téng, hěn nánshòu.	Estou com dor de cabeça, me sinto mal.	🤢	
+内	localizador	localizador	dentro, interior	三天内完成。	Sān tiān nèi wánchéng.	Terminar em até três dias.		
+内容	substantivo	substantivo	conteúdo	这本书的内容很丰富。	Zhè běn shū de nèiróng hěn fēngfù.	Este livro tem um conteúdo rico.		
+能力	substantivo	substantivo	capacidade, habilidade	他有能力完成这个任务。	Tā yǒu nénglì wánchéng zhège rènwu.	Ele tem capacidade para cumprir esta tarefa.		
+年龄	substantivo	substantivo	idade	请写上你的年龄。	Qǐng xiěshang nǐ de niánlíng.	Escreva a sua idade.		
+农村	substantivo	substantivo	campo, zona rural	我爷爷住在农村。	Wǒ yéye zhù zài nóngcūn.	Meu avô mora no campo.	🏡	
+弄	verbo	verbo	fazer, mexer (coloquial)	谁把我的书弄脏了？	Shéi bǎ wǒ de shū nòngzāng le?	Quem sujou o meu livro?		
+暖和	adjetivo	adjetivo,verbo	quentinho, ameno	今天很暖和。	Jīntiān hěn nuǎnhuo.	Hoje está quentinho.		
+偶尔	adverbio	adverbio,adjetivo	de vez em quando	我偶尔喝咖啡。	Wǒ ǒu'ěr hē kāfēi.	De vez em quando tomo café.		
+排列	verbo	verbo	dispor, ordenar	请按照顺序排列。	Qǐng ànzhào shùnxù páiliè.	Organize na ordem, por favor.		
+判断	verbo	verbo,substantivo	julgar, avaliar; julgamento	请判断下面的句子对不对。	Qǐng pànduàn xiàmiàn de jùzi duì bu duì.	Diga se as frases abaixo estão certas.		
+陪	verbo	verbo	acompanhar	我陪你去医院。	Wǒ péi nǐ qù yīyuàn.	Vou com você ao hospital.		
+批评	verbo	verbo	criticar; crítica	老师批评了他。	Lǎoshī pīpíngle tā.	O professor o repreendeu.		
+皮肤	substantivo	substantivo	pele	她的皮肤很好。	Tā de pífū hěn hǎo.	Ela tem uma pele ótima.		
+脾气	substantivo	substantivo	temperamento, gênio	他脾气很好。	Tā píqi hěn hǎo.	Ele tem um ótimo gênio.		
+篇	medida	medida	classificador de textos e artigos	我写了一篇文章。	Wǒ xiěle yì piān wénzhāng.	Escrevi um artigo.	📄	
+骗	verbo	verbo	enganar	别骗我！	Bié piàn wǒ!	Não me engane!		
+乒乓球	substantivo	substantivo	tênis de mesa, pingue-pongue	我们去打乒乓球吧。	Wǒmen qù dǎ pīngpāngqiú ba.	Vamos jogar pingue-pongue.	🏓	
+平时	tempo	tempo	normalmente, no dia a dia	平时我七点起床。	Píngshí wǒ qī diǎn qǐchuáng.	Normalmente me levanto às sete.		
+瓶子	substantivo	substantivo	garrafa	瓶子里没有水了。	Píngzi li méiyǒu shuǐ le.	Acabou a água da garrafa.	🍾	
+破	verbo	verbo,adjetivo	quebrar, rasgar; quebrado	我的衣服破了。	Wǒ de yīfu pò le.	Minha roupa rasgou.		
+普遍	adjetivo	adjetivo	comum, generalizado	这种情况很普遍。	Zhè zhǒng qíngkuàng hěn pǔbiàn.	Essa situação é muito comum.		
+其次	conjuncao	conjuncao,pronome	em seguida, em segundo lugar	首先要努力，其次要有好方法。	Shǒuxiān yào nǔlì, qícì yào yǒu hǎo fāngfǎ.	Primeiro é preciso esforço; depois, um bom método.		
+其中	pronome	pronome	entre eles, dentre os quais	我们班有二十人，其中十个是女生。	Wǒmen bān yǒu èrshí rén, qízhōng shí ge shì nǚshēng.	Nossa turma tem vinte pessoas, das quais dez são meninas.		
+起飞	verbo	verbo	decolar	飞机马上就要起飞了。	Fēijī mǎshàng jiù yào qǐfēi le.	O avião vai decolar já.	🛫	
+起来	verbo	verbo	levantar-se; (após verbo) começar	快起来，要迟到了！	Kuài qǐlai, yào chídào le!	Levante-se logo, vamos nos atrasar!		
+气候	substantivo	substantivo	clima	这里的气候很好。	Zhèli de qìhòu hěn hǎo.	O clima aqui é ótimo.	🌤️	
+千万	numeral	numeral,tempo	sem falta, de jeito nenhum (em ordens); dez milhões	你千万别忘了。	Nǐ qiānwàn bié wàng le.	Não esqueça de jeito nenhum.		
+签证	substantivo	substantivo	visto	我的签证下来了。	Wǒ de qiānzhèng xiàlai le.	Meu visto saiu.	🛂	
+墙	substantivo	substantivo	parede, muro	墙上有一张照片。	Qiáng shang yǒu yì zhāng zhàopiàn.	Há uma foto na parede.	🧱	
+敲	verbo	verbo	bater (na porta), tocar	有人在敲门。	Yǒu rén zài qiāo mén.	Tem alguém batendo na porta.	🚪	
+桥	substantivo	substantivo	ponte	河上有一座桥。	Hé shang yǒu yí zuò qiáo.	Há uma ponte sobre o rio.	🌉	
+巧克力	substantivo	substantivo	chocolate	我很喜欢吃巧克力。	Wǒ hěn xǐhuan chī qiǎokèlì.	Gosto muito de chocolate.	🍫	
+亲戚	substantivo	substantivo	parente	春节我们去看亲戚。	Chūnjié wǒmen qù kàn qīnqi.	Na Festa da Primavera visitamos os parentes.		
+轻	adjetivo	adjetivo,verbo	leve	这个箱子很轻。	Zhège xiāngzi hěn qīng.	Esta caixa é bem leve.	🪶	
+轻松	adjetivo	adjetivo	relaxado, tranquilo	考完试我很轻松。	Kǎowán shì wǒ hěn qīngsōng.	Depois da prova fiquei aliviado.	😌	
+情况	substantivo	substantivo	situação, circunstância	现在情况怎么样？	Xiànzài qíngkuàng zěnmeyàng?	Como está a situação agora?		
+请假	verbo	verbo	pedir licença (do trabalho, da aula)	我生病了，想请两天假。	Wǒ shēngbìng le, xiǎng qǐng liǎng tiān jià.	Estou doente, quero pedir dois dias de licença.		
+请客	verbo	verbo	convidar, pagar a conta	今天我请客。	Jīntiān wǒ qǐngkè.	Hoje eu pago.		
+穷	adjetivo	adjetivo,adverbio	pobre	他小时候家里很穷。	Tā xiǎo shíhou jiāli hěn qióng.	Na infância dele a família era muito pobre.		
+区别	substantivo	substantivo,verbo	diferença; distinguir	这两个词有什么区别？	Zhè liǎng ge cí yǒu shénme qūbié?	Qual é a diferença entre estas duas palavras?		
+取	verbo	verbo	pegar, retirar	我去银行取钱。	Wǒ qù yínháng qǔ qián.	Vou ao banco sacar dinheiro.	🏧	
+全部	numeral	numeral	todo, a totalidade	我全部都听懂了。	Wǒ quánbù dōu tīngdǒng le.	Entendi tudo.		
+缺点	substantivo	substantivo	defeito, ponto fraco	每个人都有缺点。	Měi ge rén dōu yǒu quēdiǎn.	Todo mundo tem defeitos.		
+缺少	verbo	verbo	faltar, carecer de	我们缺少经验。	Wǒmen quēshǎo jīngyàn.	Falta-nos experiência.		
+却	adverbio	adverbio	porém, mas (contraste)	我很累，他却很精神。	Wǒ hěn lèi, tā què hěn jīngshen.	Estou cansado, mas ele está cheio de energia.		
+确实	adjetivo	adjetivo,adverbio	de fato, realmente	这个办法确实不错。	Zhège bànfǎ quèshí búcuò.	Esta solução é realmente boa.		
+群	medida	medida	grupo, bando (classificador)	一群孩子在公园里玩。	Yì qún háizi zài gōngyuán li wán.	Um grupo de crianças brinca no parque.		
+然而	conjuncao	conjuncao	no entanto, contudo	他很努力，然而没有成功。	Tā hěn nǔlì, rán'ér méiyǒu chénggōng.	Ele se esforçou muito; no entanto, não teve sucesso.		
+热闹	adjetivo	adjetivo	animado, movimentado	春节的时候街上很热闹。	Chūnjié de shíhou jiē shang hěn rènao.	Na Festa da Primavera as ruas ficam animadas.	🎊	
+人民币	substantivo	substantivo	renminbi (moeda chinesa)	这个多少人民币？	Zhège duōshao rénmínbì?	Quanto custa isto em renminbi?	💴	
+任何	pronome	pronome	qualquer	有任何问题都可以问我。	Yǒu rènhé wèntí dōu kěyǐ wèn wǒ.	Qualquer dúvida, pode me perguntar.		
+任务	substantivo	substantivo	tarefa, missão	这个任务很重要。	Zhège rènwu hěn zhòngyào.	Esta tarefa é muito importante.		
+扔	verbo	verbo	jogar, atirar; jogar fora	别把垃圾扔在地上。	Bié bǎ lājī rēng zài dì shang.	Não jogue lixo no chão.		
+仍然	adverbio	adverbio	ainda, continuar	他仍然住在那里。	Tā réngrán zhù zài nàli.	Ele ainda mora lá.		
+日记	substantivo	substantivo	diário	我每天写日记。	Wǒ měitiān xiě rìjì.	Escrevo no diário todo dia.	📔	
+入口	substantivo	substantivo,verbo	entrada	入口在哪儿？	Rùkǒu zài nǎr?	Onde fica a entrada?		
+软	adjetivo	adjetivo	macio, mole	这张床很软。	Zhè zhāng chuáng hěn ruǎn.	Esta cama é bem macia.		
+散步	verbo	verbo	passear, caminhar	晚饭后我们去散步。	Wǎnfàn hòu wǒmen qù sànbù.	Depois do jantar vamos caminhar.	🚶	
+森林	substantivo	substantivo	floresta	森林里有很多动物。	Sēnlín li yǒu hěn duō dòngwù.	Há muitos animais na floresta.	🌲	
+沙发	substantivo	substantivo	sofá	他坐在沙发上看电视。	Tā zuò zài shāfā shang kàn diànshì.	Ele está sentado no sofá vendo TV.	🛋️	
+商量	verbo	verbo	discutir, consultar	这件事我们商量一下。	Zhè jiàn shì wǒmen shāngliang yíxià.	Vamos conversar sobre isso.		
+伤心	adjetivo	adjetivo	triste, magoado	别伤心了。	Bié shāngxīn le.	Não fique triste.	💔	
+稍微	adverbio	adverbio	um pouco, levemente	请稍微等一下。	Qǐng shāowēi děng yíxià.	Espere um pouquinho, por favor.		
+社会	substantivo	substantivo	sociedade	社会发展得很快。	Shèhuì fāzhǎn de hěn kuài.	A sociedade se desenvolve rápido.		
+深	adjetivo	adjetivo,adverbio	profundo; escuro (cor)	这条河很深。	Zhè tiáo hé hěn shēn.	Este rio é muito fundo.		
+申请	verbo	verbo,substantivo	solicitar, candidatar-se	我申请了一所大学。	Wǒ shēnqǐngle yì suǒ dàxué.	Me candidatei a uma universidade.		
+甚至	adverbio	adverbio,conjuncao	até mesmo	他忙得甚至没时间吃饭。	Tā máng de shènzhì méi shíjiān chī fàn.	Ele está tão ocupado que nem tem tempo de comer.		
+生活	verbo	verbo	vida; viver	我习惯了这里的生活。	Wǒ xíguànle zhèli de shēnghuó.	Me acostumei com a vida aqui.		
+生命	substantivo	substantivo	vida (existência)	生命只有一次。	Shēngmìng zhǐ yǒu yí cì.	Só se vive uma vez.		
+省	substantivo	substantivo,verbo	província; economizar	你是哪个省的人？	Nǐ shì nǎge shěng de rén?	De que província você é?		
+剩	verbo	verbo	sobrar, restar	只剩下五分钟了。	Zhǐ shèng xià wǔ fēnzhōng le.	Só restam cinco minutos.		
+失败	verbo	verbo	fracassar; fracasso	失败是成功之母。	Shībài shì chénggōng zhī mǔ.	O fracasso é a mãe do sucesso.		
+失望	adjetivo	adjetivo	decepcionado	我对他很失望。	Wǒ duì tā hěn shīwàng.	Estou decepcionado com ele.	😞	
+师傅	substantivo	substantivo	mestre; senhor (para trabalhadores)	师傅，去火车站。	Shīfu, qù huǒchēzhàn.	Moço, para a estação de trem.		
+湿润	adjetivo	adjetivo,verbo	úmido	南方的气候比较湿润。	Nánfāng de qìhòu bǐjiào shīrùn.	O clima do Sul é bem úmido.		
+狮子	substantivo	substantivo	leão	动物园里有两只狮子。	Dòngwùyuán li yǒu liǎng zhī shīzi.	Há dois leões no zoológico.	🦁	
+十分	adverbio	adverbio	muito, extremamente	我十分感谢你。	Wǒ shífēn gǎnxiè nǐ.	Sou extremamente grato a você.		
+实际	substantivo	substantivo,adjetivo	realidade; real, prático	这个计划不太实际。	Zhège jìhuà bú tài shíjì.	Este plano não é muito realista.		
+实在	adverbio	adverbio,adjetivo	realmente, de verdade	我实在太累了。	Wǒ shízài tài lèi le.	Estou realmente exausto.		
+食品	substantivo	substantivo	alimento, produto alimentício	这家超市的食品很新鲜。	Zhè jiā chāoshì de shípǐn hěn xīnxiān.	Os alimentos deste supermercado são frescos.	🥫	
+使用	verbo	verbo	usar, utilizar	这个词怎么使用？	Zhège cí zěnme shǐyòng?	Como se usa esta palavra?		
+试	verbo	verbo	experimentar, provar	我可以试试这件衣服吗？	Wǒ kěyǐ shìshi zhè jiàn yīfu ma?	Posso experimentar esta roupa?		
+市场	substantivo	substantivo	mercado	我去市场买菜。	Wǒ qù shìchǎng mǎi cài.	Vou ao mercado comprar verduras.	🏪	
+世纪	substantivo	substantivo	século	现在是二十一世纪。	Xiànzài shì èrshíyī shìjì.	Estamos no século vinte e um.		
+适合	verbo	verbo	ser adequado a, combinar com	这个工作很适合你。	Zhège gōngzuò hěn shìhé nǐ.	Este trabalho combina muito com você.		
+适应	verbo	verbo	adaptar-se	我已经适应了这里的气候。	Wǒ yǐjīng shìyìngle zhèli de qìhòu.	Já me adaptei ao clima daqui.		
+收	verbo	verbo	receber; guardar	我收到了你的信。	Wǒ shōudàole nǐ de xìn.	Recebi sua carta.	📥	
+收入	substantivo	substantivo,verbo	renda, rendimento	他的收入很高。	Tā de shōurù hěn gāo.	Ele tem uma renda alta.		
+收拾	verbo	verbo	arrumar	快收拾一下房间。	Kuài shōushi yíxià fángjiān.	Arrume o quarto logo.		
+首都	substantivo	substantivo	capital (de país)	北京是中国的首都。	Běijīng shì Zhōngguó de shǒudū.	Pequim é a capital da China.		
+首先	adverbio	adverbio,conjuncao	em primeiro lugar	首先，我要感谢大家。	Shǒuxiān, wǒ yào gǎnxiè dàjiā.	Em primeiro lugar, quero agradecer a todos.		
+受不了	expressao	expressao	não aguentar	太热了，我受不了了。	Tài rè le, wǒ shòu bu liǎo le.	Está quente demais, não aguento mais.		
+受到	verbo	verbo	receber, sofrer (ação)	他受到了大家的欢迎。	Tā shòudàole dàjiā de huānyíng.	Ele foi bem recebido por todos.		
+售货员	substantivo	substantivo	vendedor (de loja)	售货员很热情。	Shòuhuòyuán hěn rèqíng.	O vendedor é muito simpático.		
+输	verbo	verbo	perder (jogo); inserir (dados)	我们输了比赛。	Wǒmen shūle bǐsài.	Perdemos o jogo.		
+熟悉	verbo	verbo,adjetivo	conhecer bem, estar familiarizado	我对这里很熟悉。	Wǒ duì zhèli hěn shúxī.	Conheço bem este lugar.		
+数量	substantivo	substantivo	quantidade	质量比数量更重要。	Zhìliàng bǐ shùliàng gèng zhòngyào.	Qualidade é mais importante que quantidade.		
+数字	substantivo	substantivo	número, dígito; digital	请写下这些数字。	Qǐng xiěxià zhèxiē shùzì.	Anote estes números.	🔢	
+帅	adjetivo	adjetivo,substantivo	bonito (homem), elegante	他长得很帅。	Tā zhǎng de hěn shuài.	Ele é muito bonito.	😎	
+顺便	adverbio	adverbio	de passagem, aproveitando	你去超市的时候顺便帮我买瓶水。	Nǐ qù chāoshì de shíhou shùnbiàn bāng wǒ mǎi píng shuǐ.	Já que vai ao supermercado, compre uma garrafa de água para mim.		
+顺利	adjetivo	adjetivo	sem problemas, tranquilo	祝你一路顺利！	Zhù nǐ yílù shùnlì!	Boa viagem!		
+顺序	substantivo	substantivo	ordem, sequência	请按顺序上车。	Qǐng àn shùnxù shàng chē.	Entrem no ônibus em ordem, por favor.		
+说明	verbo	verbo,substantivo	explicar; instruções	请看一下说明书。	Qǐng kàn yíxià shuōmíngshū.	Leia o manual de instruções.		
+硕士	substantivo	substantivo	mestre (título acadêmico)	她正在读硕士。	Tā zhèngzài dú shuòshì.	Ela está fazendo mestrado.	🎓	
+死	verbo	verbo,adjetivo,adverbio	morrer; (após adj.) demais	我的花死了。	Wǒ de huā sǐ le.	Minha flor morreu.		
+速度	substantivo	substantivo	velocidade	请降低速度。	Qǐng jiàngdī sùdù.	Reduza a velocidade, por favor.		
+塑料袋	substantivo	substantivo	sacola plástica	超市的塑料袋要钱。	Chāoshì de sùliàodài yào qián.	A sacola plástica do supermercado é cobrada.	🛍️	
+酸	adjetivo	adjetivo,substantivo	azedo; dolorido (músculo)	这个苹果有点儿酸。	Zhège píngguǒ yǒudiǎnr suān.	Esta maçã está um pouco azeda.	🍋	
+算	verbo	verbo,adverbio	considerar, contar como; calcular	这次不算。	Zhè cì bú suàn.	Esta vez não conta.		
+随便	adjetivo	adjetivo,verbo	à vontade, qualquer um	你随便坐。	Nǐ suíbiàn zuò.	Sente-se onde quiser.		
+随着	preposicao	preposicao	acompanhando, com (o passar de)	随着时间的过去，他慢慢习惯了。	Suízhe shíjiān de guòqù, tā mànmàn xíguàn le.	Com o passar do tempo, ele foi se acostumando.		
+孙子	substantivo	substantivo	neto	爷爷很爱他的孙子。	Yéye hěn ài tā de sūnzi.	O avô ama muito o neto.		
+所有	adjetivo	adjetivo,verbo	todos, todo	所有的人都来了。	Suǒyǒu de rén dōu lái le.	Todas as pessoas vieram.		
+抬	verbo	verbo	levantar, erguer; carregar (entre dois)	请抬头看黑板。	Qǐng tái tóu kàn hēibǎn.	Levantem a cabeça e olhem a lousa.		
+台	medida	medida,substantivo,adjetivo	classificador de máquinas e aparelhos	我买了一台电脑。	Wǒ mǎile yì tái diànnǎo.	Comprei um computador.		
+态度	substantivo	substantivo	atitude	他的工作态度很好。	Tā de gōngzuò tàidu hěn hǎo.	Ele tem uma ótima atitude no trabalho.		
+谈	verbo	verbo	conversar, falar sobre	我们谈谈吧。	Wǒmen tántan ba.	Vamos conversar.		
+弹	verbo	verbo	tocar (instrumento de cordas, piano)	她会弹钢琴。	Tā huì tán gāngqín.	Ela sabe tocar piano.	🎹	
+汤	substantivo	substantivo	sopa	这个汤很好喝。	Zhège tāng hěn hǎohē.	Esta sopa está gostosa.	🍲	
+躺	verbo	verbo	deitar-se	他躺在床上看书。	Tā tǎng zài chuáng shang kàn shū.	Ele está deitado na cama lendo.	🛌	
+趟	medida	medida,verbo	viagem, ida (classificador)	我去了一趟上海。	Wǒ qùle yí tàng Shànghǎi.	Fiz uma viagem a Xangai.		
+讨论	verbo	verbo	discutir, debater	我们讨论了这个问题。	Wǒmen tǎolùnle zhège wèntí.	Discutimos esta questão.		
+讨厌	verbo	verbo	detestar; chato	我讨厌下雨天。	Wǒ tǎoyàn xià yǔ tiān.	Detesto dia de chuva.	😒	
+特点	substantivo	substantivo	característica	这个城市有什么特点？	Zhège chéngshì yǒu shénme tèdiǎn?	Quais são as características desta cidade?		
+提供	verbo	verbo	fornecer, oferecer	宾馆提供免费早饭。	Bīnguǎn tígōng miǎnfèi zǎofàn.	O hotel oferece café da manhã gratuito.		
+提前	verbo	verbo	antecipar, adiantar	请提前十分钟到。	Qǐng tíqián shí fēnzhōng dào.	Chegue com dez minutos de antecedência.		
+提醒	verbo	verbo	lembrar (alguém), alertar	谢谢你提醒我。	Xièxie nǐ tíxǐng wǒ.	Obrigado por me lembrar.	🔔	
+填空	verbo	verbo	preencher lacunas	请用这些词填空。	Qǐng yòng zhèxiē cí tiánkòng.	Preencha as lacunas com estas palavras.		
+条件	substantivo	substantivo	condição	这里的生活条件很好。	Zhèli de shēnghuó tiáojiàn hěn hǎo.	As condições de vida aqui são boas.		
+停止	verbo	verbo	parar, cessar	雨停止了。	Yǔ tíngzhǐ le.	A chuva parou.	🛑	
+挺	adverbio	adverbio,verbo,medida	bem, bastante	这本书挺有意思的。	Zhè běn shū tǐng yǒu yìsi de.	Este livro é bem interessante.		
+通过	preposicao	preposicao,verbo	por meio de; passar (em prova)	我通过了考试。	Wǒ tōngguòle kǎoshì.	Passei na prova.	✅	
+通知	substantivo	substantivo,verbo	aviso; avisar	请通知大家明天开会。	Qǐng tōngzhī dàjiā míngtiān kāihuì.	Avise a todos que amanhã tem reunião.	📢	
+同情	verbo	verbo	ter compaixão, simpatizar	我很同情他。	Wǒ hěn tóngqíng tā.	Tenho muita pena dele.		
+推	verbo	verbo	empurrar	请推门。	Qǐng tuī mén.	Empurre a porta.		
+推迟	verbo	verbo	adiar	会议推迟到下周。	Huìyì tuīchí dào xià zhōu.	A reunião foi adiada para a semana que vem.		
+脱	verbo	verbo	tirar (roupa, sapato)	进门请脱鞋。	Jìn mén qǐng tuō xié.	Tire os sapatos ao entrar.		
+袜子	substantivo	substantivo	meia	这双袜子很便宜。	Zhè shuāng wàzi hěn piányi.	Este par de meias é barato.	🧦	
+完全	adjetivo	adjetivo	completamente; completo	我完全同意。	Wǒ wánquán tóngyì.	Concordo plenamente.		
+往	preposicao	preposicao,verbo	em direção a, para	一直往前走。	Yìzhí wǎng qián zǒu.	Siga sempre em frente.	➡️	
+往往	adverbio	adverbio	frequentemente, costuma	周末他往往在家。	Zhōumò tā wǎngwǎng zài jiā.	No fim de semana ele costuma ficar em casa.		
+网球	substantivo	substantivo	tênis	你会打网球吗？	Nǐ huì dǎ wǎngqiú ma?	Você sabe jogar tênis?	🎾	
+网站	substantivo	substantivo	site	这个网站很有用。	Zhège wǎngzhàn hěn yǒuyòng.	Este site é muito útil.	🌐	
+危险	adjetivo	adjetivo,substantivo	perigoso; perigo	这里很危险。	Zhèli hěn wēixiǎn.	Aqui é perigoso.	⚠️	
+味道	substantivo	substantivo	sabor, cheiro	这个菜味道很好。	Zhège cài wèidao hěn hǎo.	Este prato tem um sabor ótimo.		
+温度	substantivo	substantivo	temperatura	今天温度很高。	Jīntiān wēndù hěn gāo.	A temperatura hoje está alta.	🌡️	
+文章	substantivo	substantivo	texto, artigo	这篇文章写得很好。	Zhè piān wénzhāng xiě de hěn hǎo.	Este artigo está muito bem escrito.	📄	
+握手	verbo	verbo	apertar as mãos	他们握了握手。	Tāmen wòle wò shǒu.	Eles se cumprimentaram com um aperto de mão.	🤝	
+污染	verbo	verbo	poluir; poluição	这里的空气污染很严重。	Zhèli de kōngqì wūrǎn hěn yánzhòng.	A poluição do ar aqui é grave.	🏭	
+无	verbo	verbo	não ter, sem	我对此无话可说。	Wǒ duì cǐ wú huà kě shuō.	Não tenho nada a dizer sobre isso.		
+无聊	adjetivo	adjetivo	entediante; entediado	这个电影很无聊。	Zhège diànyǐng hěn wúliáo.	Este filme é muito chato.	🥱	
+无论	conjuncao	conjuncao	não importa (无论…都)	无论多难，我都要学好汉语。	Wúlùn duō nán, wǒ dōu yào xuéhǎo Hànyǔ.	Por mais difícil que seja, vou aprender bem o chinês.		
+误会	verbo	verbo	mal-entendido; entender mal	你误会我了。	Nǐ wùhuì wǒ le.	Você me entendeu mal.		
+西红柿	substantivo	substantivo	tomate	我会做西红柿鸡蛋。	Wǒ huì zuò xīhóngshì jīdàn.	Sei fazer ovo com tomate.	🍅	
+吸引	verbo	verbo	atrair	这本书很吸引人。	Zhè běn shū hěn xīyǐn rén.	Este livro prende a atenção.	🧲	
+洗衣机	substantivo	substantivo	máquina de lavar roupa	洗衣机坏了。	Xǐyījī huài le.	A máquina de lavar quebrou.		
+咸	adjetivo	adjetivo	salgado	这个菜太咸了。	Zhège cài tài xián le.	Este prato está salgado demais.	🧂	
+现代	tempo	tempo	moderno; era moderna	这是一座现代化的城市。	Zhè shì yí zuò xiàndàihuà de chéngshì.	Esta é uma cidade moderna.		
+羡慕	verbo	verbo	invejar (sem malícia), admirar	我很羡慕你。	Wǒ hěn xiànmù nǐ.	Tenho inveja de você (no bom sentido).		
+限制	verbo	verbo	limitar; limite	这里限制速度。	Zhèli xiànzhì sùdù.	Aqui a velocidade é limitada.		
+香	adjetivo	adjetivo,substantivo,verbo	cheiroso; saboroso	这花真香！	Zhè huā zhēn xiāng!	Esta flor é muito perfumada!	🌸	
+相反	verbo	verbo	contrário, oposto	他的看法跟我相反。	Tā de kànfǎ gēn wǒ xiāngfǎn.	A opinião dele é o oposto da minha.		
+详细	adjetivo	adjetivo	detalhado	请详细说明一下。	Qǐng xiángxì shuōmíng yíxià.	Explique em detalhes, por favor.		
+响	verbo	verbo,adjetivo,medida	soar, tocar	电话响了。	Diànhuà xiǎng le.	O telefone tocou.	🔔	
+消息	substantivo	substantivo	notícia, informação	我有一个好消息。	Wǒ yǒu yí ge hǎo xiāoxi.	Tenho uma boa notícia.		
+小说	substantivo	substantivo	romance (livro)	我在看一本中国小说。	Wǒ zài kàn yì běn Zhōngguó xiǎoshuō.	Estou lendo um romance chinês.	📚	
+笑话	substantivo	substantivo	piada; rir-se de	他讲了一个笑话。	Tā jiǎngle yí ge xiàohua.	Ele contou uma piada.	😂	
+效果	substantivo	substantivo	efeito, resultado	这个方法效果很好。	Zhège fāngfǎ xiàoguǒ hěn hǎo.	Este método dá ótimo resultado.		
+心情	substantivo	substantivo	humor, estado de espírito	今天我心情很好。	Jīntiān wǒ xīnqíng hěn hǎo.	Hoje estou de bom humor.		
+辛苦	adjetivo	adjetivo,verbo	cansativo, árduo; obrigado pelo esforço	你辛苦了！	Nǐ xīnkǔ le!	Obrigado pelo seu esforço!		
+信任	verbo	verbo	confiar; confiança	我信任他。	Wǒ xìnrèn tā.	Eu confio nele.		
+信心	substantivo	substantivo	confiança, autoconfiança	我对自己很有信心。	Wǒ duì zìjǐ hěn yǒu xìnxīn.	Tenho muita confiança em mim.		
+信用卡	substantivo	substantivo	cartão de crédito	可以用信用卡吗？	Kěyǐ yòng xìnyòngkǎ ma?	Aceita cartão de crédito?	💳	
+兴奋	verbo	verbo,adjetivo	empolgado, animado	孩子们兴奋得睡不着。	Háizimen xīngfèn de shuì bu zháo.	As crianças estão tão empolgadas que não conseguem dormir.	🤩	
+行	verbo	verbo,medida,adjetivo,substantivo	tudo bem, pode ser; capaz	行，就这么办。	Xíng, jiù zhème bàn.	Tudo bem, vamos fazer assim.	👌	
+醒	verbo	verbo	acordar	我早上六点就醒了。	Wǒ zǎoshang liù diǎn jiù xǐng le.	Acordei já às seis da manhã.		
+性别	substantivo	substantivo	sexo, gênero	请写上姓名和性别。	Qǐng xiěshang xìngmíng hé xìngbié.	Escreva o nome e o sexo.	⚧️	
+性格	substantivo	substantivo	personalidade	她性格很好。	Tā xìnggé hěn hǎo.	Ela tem ótima personalidade.		
+幸福	adjetivo	adjetivo,substantivo	feliz; felicidade	祝你们幸福！	Zhù nǐmen xìngfú!	Desejo felicidades a vocês!	😊	
+修	verbo	verbo	consertar; construir	我的自行车坏了，得修一下。	Wǒ de zìxíngchē huài le, děi xiū yíxià.	Minha bicicleta quebrou, preciso consertar.	🛠️	
+许多	numeral	numeral	muitos	这里有许多人。	Zhèli yǒu xǔduō rén.	Há muitas pessoas aqui.		
+血	substantivo	substantivo	sangue	他的手流血了。	Tā de shǒu liú xiě le.	A mão dele está sangrando.	🩸	
+压力	substantivo	substantivo	pressão	最近工作压力很大。	Zuìjìn gōngzuò yālì hěn dà.	Ultimamente a pressão no trabalho está grande.		
+牙膏	substantivo	substantivo	pasta de dente	牙膏用完了。	Yágāo yòngwán le.	A pasta de dente acabou.	🪥	
+亚洲	substantivo	substantivo	Ásia	中国在亚洲。	Zhōngguó zài Yàzhōu.	A China fica na Ásia.	🌏	
+呀	particula	particula	partícula de exclamação (variante de 啊)	快来呀！	Kuài lái ya!	Venha logo!		
+盐	substantivo	substantivo	sal	汤里放点儿盐。	Tāng li fàng diǎnr yán.	Ponha um pouco de sal na sopa.	🧂	
+严格	adjetivo	adjetivo,verbo	rigoroso, severo	我们的老师很严格。	Wǒmen de lǎoshī hěn yángé.	Nosso professor é muito rigoroso.		
+严重	adjetivo	adjetivo	grave, sério	他的病很严重。	Tā de bìng hěn yánzhòng.	A doença dele é grave.		
+研究生	substantivo	substantivo	pós-graduando	她是北京大学的研究生。	Tā shì Běijīng Dàxué de yánjiūshēng.	Ela é pós-graduanda da Universidade de Pequim.		
+演出	verbo	verbo	apresentar (espetáculo); espetáculo	今天晚上有演出。	Jīntiān wǎnshang yǒu yǎnchū.	Hoje à noite tem espetáculo.	🎭	
+演员	substantivo	substantivo	ator, atriz	他是一个有名的演员。	Tā shì yí ge yǒumíng de yǎnyuán.	Ele é um ator famoso.	🎬	
+阳光	substantivo	substantivo	luz do sol	今天阳光很好。	Jīntiān yángguāng hěn hǎo.	Hoje está fazendo um sol bonito.	🌞	
+养成	verbo	verbo	desenvolver (hábito)	要养成早睡早起的习惯。	Yào yǎngchéng zǎo shuì zǎo qǐ de xíguàn.	É bom criar o hábito de dormir e acordar cedo.		
+样子	substantivo	substantivo	aparência, jeito	他的样子很累。	Tā de yàngzi hěn lèi.	Ele parece muito cansado.		
+邀请	verbo	verbo	convidar; convite	谢谢你的邀请。	Xièxie nǐ de yāoqǐng.	Obrigado pelo convite.	💌	
+钥匙	substantivo	substantivo	chave	我找不到钥匙了。	Wǒ zhǎo bu dào yàoshi le.	Não consigo achar a chave.	🔑	
+也许	adverbio	adverbio	talvez	也许他已经走了。	Yěxǔ tā yǐjīng zǒu le.	Talvez ele já tenha ido.		
+页	medida	medida	página	请看第十页。	Qǐng kàn dì shí yè.	Vejam a página dez.	📄	
+叶子	substantivo	substantivo	folha (de planta)	秋天叶子变黄了。	Qiūtiān yèzi biàn huáng le.	No outono as folhas ficam amarelas.	🍃	
+一切	pronome	pronome	tudo	一切都会好的。	Yíqiè dōu huì hǎo de.	Tudo vai ficar bem.		
+以	preposicao	preposicao,conjuncao,adjetivo	com, por meio de; a fim de	他以第一名的成绩毕业了。	Tā yǐ dì yī míng de chéngjì bìyè le.	Ele se formou em primeiro lugar.		
+亿	numeral	numeral	cem milhões	中国有十四亿人。	Zhōngguó yǒu shísì yì rén.	A China tem um bilhão e quatrocentos milhões de habitantes.		
+意见	substantivo	substantivo	opinião; objeção	你有什么意见？	Nǐ yǒu shénme yìjiàn?	Qual é a sua opinião?		
+艺术	substantivo	substantivo	arte	她很喜欢艺术。	Tā hěn xǐhuan yìshù.	Ela gosta muito de arte.	🎨	
+因此	conjuncao	conjuncao	por isso, portanto	他生病了，因此没来上课。	Tā shēngbìng le, yīncǐ méi lái shàngkè.	Ele ficou doente; por isso, faltou à aula.		
+引起	verbo	verbo	causar, provocar	这件事引起了大家的注意。	Zhè jiàn shì yǐnqǐle dàjiā de zhùyì.	Isso chamou a atenção de todos.		
+饮料	substantivo	substantivo	bebida	你想喝什么饮料？	Nǐ xiǎng hē shénme yǐnliào?	Que bebida você quer?	🥤	
+印象	substantivo	substantivo	impressão	他给我留下了很深的印象。	Tā gěi wǒ liúxiàle hěn shēn de yìnxiàng.	Ele me causou uma impressão profunda.		
+赢	verbo	verbo	ganhar, vencer	我们赢了！	Wǒmen yíng le!	Ganhamos!	🏆	
+硬	adjetivo	adjetivo,adverbio	duro	这个面包太硬了。	Zhège miànbāo tài yìng le.	Este pão está duro demais.	🪨	
+勇敢	adjetivo	adjetivo	corajoso	他是一个勇敢的孩子。	Tā shì yí ge yǒnggǎn de háizi.	Ele é uma criança corajosa.	🦸	
+永远	adverbio	adverbio,adjetivo	para sempre	我永远不会忘记你。	Wǒ yǒngyuǎn bú huì wàngjì nǐ.	Nunca vou te esquecer.	♾️	
+优点	substantivo	substantivo	qualidade, ponto forte	他的优点是很认真。	Tā de yōudiǎn shì hěn rènzhēn.	O ponto forte dele é ser muito cuidadoso.		
+优秀	adjetivo	adjetivo	excelente, notável	她是一个优秀的学生。	Tā shì yí ge yōuxiù de xuésheng.	Ela é uma aluna excelente.	🌟	
+幽默	adjetivo	adjetivo	bem-humorado, engraçado	我们老师很幽默。	Wǒmen lǎoshī hěn yōumò.	Nosso professor é muito engraçado.		
+由	preposicao	preposicao,verbo	por, a cargo de; de	这件事由他负责。	Zhè jiàn shì yóu tā fùzé.	Ele é o responsável por isso.		
+由于	preposicao	preposicao,conjuncao	devido a, por causa de	由于下雨，比赛推迟了。	Yóuyú xià yǔ, bǐsài tuīchí le.	Devido à chuva, o jogo foi adiado.		
+尤其	adverbio	adverbio	especialmente	我喜欢水果，尤其是苹果。	Wǒ xǐhuan shuǐguǒ, yóuqí shì píngguǒ.	Gosto de frutas, especialmente maçã.		
+有趣	adjetivo	adjetivo	interessante, divertido	这个游戏很有趣。	Zhège yóuxì hěn yǒuqù.	Este jogo é muito divertido.		
+友好	adjetivo	adjetivo	amigável	这里的人很友好。	Zhèli de rén hěn yǒuhǎo.	As pessoas aqui são muito amigáveis.		
+友谊	substantivo	substantivo	amizade	我们的友谊很长久。	Wǒmen de yǒuyì hěn chángjiǔ.	Nossa amizade é duradoura.	🤝	
+愉快	adjetivo	adjetivo	alegre, agradável	祝你周末愉快！	Zhù nǐ zhōumò yúkuài!	Tenha um ótimo fim de semana!		
+于是	conjuncao	conjuncao	então, assim	天下雨了，于是我们回家了。	Tiān xià yǔ le, yúshì wǒmen huí jiā le.	Começou a chover, então voltamos para casa.		
+与	preposicao	preposicao,conjuncao	e, com (formal)	这是我与他的故事。	Zhè shì wǒ yǔ tā de gùshi.	Esta é a minha história com ele.		
+语法	substantivo	substantivo	gramática	汉语语法不太难。	Hànyǔ yǔfǎ bú tài nán.	A gramática do chinês não é tão difícil.		
+语言	substantivo	substantivo	língua, idioma	你会说几种语言？	Nǐ huì shuō jǐ zhǒng yǔyán?	Quantas línguas você fala?	🗣️	
+羽毛球	substantivo	substantivo	badminton	我们去打羽毛球吧。	Wǒmen qù dǎ yǔmáoqiú ba.	Vamos jogar badminton.	🏸	
+预习	verbo	verbo	estudar com antecedência (a matéria)	上课前要预习。	Shàngkè qián yào yùxí.	Antes da aula, estude a matéria.		
+圆	adjetivo	adjetivo,substantivo,verbo	redondo	今天的月亮很圆。	Jīntiān de yuèliang hěn yuán.	A lua está bem redonda hoje.	⭕	
+原来	adverbio	adverbio,adjetivo	originalmente; ah, então era isso	原来是你！	Yuánlái shì nǐ!	Ah, era você!		
+原谅	verbo	verbo	perdoar	请原谅我。	Qǐng yuánliàng wǒ.	Me perdoe, por favor.		
+原因	substantivo	substantivo	causa, motivo	你知道原因吗？	Nǐ zhīdào yuányīn ma?	Você sabe o motivo?		
+约会	verbo	verbo,substantivo	encontro (romântico); marcar encontro	今天晚上我有约会。	Jīntiān wǎnshang wǒ yǒu yuēhuì.	Hoje à noite tenho um encontro.	💑	
+阅读	verbo	verbo	ler; leitura	我每天阅读半小时。	Wǒ měitiān yuèdú bàn xiǎoshí.	Leio meia hora por dia.	📖	
+允许	verbo	verbo	permitir	这里不允许抽烟。	Zhèli bù yǔnxǔ chōuyān.	Aqui não é permitido fumar.		
+杂志	substantivo	substantivo	revista	我买了一本杂志。	Wǒ mǎile yì běn zázhì.	Comprei uma revista.		
+咱们	pronome	pronome	nós (incluindo o ouvinte)	咱们一起去吧。	Zánmen yìqǐ qù ba.	Vamos juntos.		
+暂时	adverbio	adverbio,adjetivo	temporariamente, por enquanto	我暂时住在朋友家。	Wǒ zànshí zhù zài péngyou jiā.	Por enquanto estou morando na casa de um amigo.		
+脏	adjetivo	adjetivo	sujo	你的衣服脏了。	Nǐ de yīfu zāng le.	Sua roupa está suja.		
+责任	substantivo	substantivo	responsabilidade	这是我的责任。	Zhè shì wǒ de zérèn.	A responsabilidade é minha.		
+增加	verbo	verbo	aumentar, acrescentar	学生的人数增加了。	Xuésheng de rénshù zēngjiā le.	O número de alunos aumentou.	📈	
+增长	verbo	verbo	crescer, aumentar	经济增长很快。	Jīngjì zēngzhǎng hěn kuài.	A economia cresce rápido.		
+窄	adjetivo	adjetivo	estreito	这条路太窄了。	Zhè tiáo lù tài zhǎi le.	Esta rua é estreita demais.		
+招聘	verbo	verbo	recrutar, contratar	这家公司正在招聘。	Zhè jiā gōngsī zhèngzài zhāopìn.	Esta empresa está contratando.		
+真正	adjetivo	adjetivo,adverbio	verdadeiro, genuíno	他是我真正的朋友。	Tā shì wǒ zhēnzhèng de péngyou.	Ele é um amigo de verdade.		
+整理	verbo	verbo	organizar, arrumar	我在整理房间。	Wǒ zài zhěnglǐ fángjiān.	Estou arrumando o quarto.		
+整齐	adjetivo	adjetivo	arrumado, em ordem	他的桌子很整齐。	Tā de zhuōzi hěn zhěngqí.	A mesa dele é bem arrumada.		
+正常	adjetivo	adjetivo	normal	这很正常。	Zhè hěn zhèngcháng.	Isso é bem normal.		
+正好	adjetivo	adjetivo	exatamente, por acaso na hora	你来得正好。	Nǐ lái de zhènghǎo.	Você chegou na hora certa.		
+正确	adjetivo	adjetivo	correto	你的答案是正确的。	Nǐ de dá'àn shì zhèngquè de.	Sua resposta está correta.	✅	
+正式	adjetivo	adjetivo	formal, oficial	明天正式开始上课。	Míngtiān zhèngshì kāishǐ shàngkè.	Amanhã as aulas começam oficialmente.		
+证明	verbo	verbo,substantivo	provar; comprovante	你能证明吗？	Nǐ néng zhèngmíng ma?	Você consegue provar?		
+之	particula	particula,pronome	partícula de ligação (literária, como 的)	三分之一	sān fēn zhī yī	um terço		
+支持	verbo	verbo	apoiar; apoio	我支持你。	Wǒ zhīchí nǐ.	Eu te apoio.		
+知识	substantivo	substantivo	conhecimento	读书可以增加知识。	Dú shū kěyǐ zēngjiā zhīshi.	Ler aumenta o conhecimento.	🧠	
+直接	adjetivo	adjetivo	direto	你直接去吧。	Nǐ zhíjiē qù ba.	Vá direto.		
+值得	verbo	verbo	valer a pena	这本书值得看。	Zhè běn shū zhíde kàn.	Este livro vale a pena ler.		
+职业	substantivo	substantivo	profissão	你的职业是什么？	Nǐ de zhíyè shì shénme?	Qual é a sua profissão?		
+植物	substantivo	substantivo	planta	我家有很多植物。	Wǒ jiā yǒu hěn duō zhíwù.	Tenho muitas plantas em casa.	🪴	
+指	verbo	verbo	apontar; dedo	他指着地图说。	Tā zhǐzhe dìtú shuō.	Ele falou apontando para o mapa.	👉	
+只好	adverbio	adverbio	não ter remédio senão	没有车了，我只好走回家。	Méiyǒu chē le, wǒ zhǐhǎo zǒu huí jiā.	Não havia mais ônibus, tive de voltar a pé.		
+只要	conjuncao	conjuncao	desde que, basta que	只要努力，就能学好。	Zhǐyào nǔlì, jiù néng xuéhǎo.	Basta se esforçar para aprender bem.		
+制造	verbo	verbo	fabricar, produzir	这台电脑是中国制造的。	Zhè tái diànnǎo shì Zhōngguó zhìzào de.	Este computador foi fabricado na China.	🏭	
+至少	adverbio	adverbio	pelo menos	至少要学两年。	Zhìshǎo yào xué liǎng nián.	É preciso estudar pelo menos dois anos.		
+质量	substantivo	substantivo	qualidade	这件衣服质量很好。	Zhè jiàn yīfu zhìliàng hěn hǎo.	Esta roupa tem ótima qualidade.		
+中文	substantivo	substantivo	chinês (língua)	你会说中文吗？	Nǐ huì shuō Zhōngwén ma?	Você fala chinês?	🇨🇳	
+重点	substantivo	substantivo,adverbio	ponto principal, prioridade	这是考试的重点。	Zhè shì kǎoshì de zhòngdiǎn.	Este é o ponto principal da prova.		
+重视	verbo	verbo	valorizar, dar importância	父母很重视孩子的教育。	Fùmǔ hěn zhòngshì háizi de jiàoyù.	Os pais dão muita importância à educação dos filhos.		
+周围	localizador	localizador	ao redor, em volta	学校周围有很多饭馆。	Xuéxiào zhōuwéi yǒu hěn duō fànguǎn.	Em volta da escola há muitos restaurantes.		
+猪	substantivo	substantivo	porco	我不吃猪肉。	Wǒ bù chī zhūròu.	Não como carne de porco.	🐖	
+逐渐	adverbio	adverbio	gradualmente	天气逐渐暖和了。	Tiānqì zhújiàn nuǎnhuo le.	O tempo foi esquentando aos poucos.		
+主动	adjetivo	adjetivo	por iniciativa própria	他主动帮我搬家。	Tā zhǔdòng bāng wǒ bānjiā.	Ele se ofereceu para me ajudar na mudança.		
+主意	substantivo	substantivo	ideia, plano	这是个好主意！	Zhè shì ge hǎo zhǔyi!	Que boa ideia!	💡	
+祝贺	verbo	verbo	parabenizar	祝贺你考上大学！	Zhùhè nǐ kǎoshang dàxué!	Parabéns por passar no vestibular!	🎉	
+著名	adjetivo	adjetivo	famoso, célebre	他是一位著名的作家。	Tā shì yí wèi zhùmíng de zuòjiā.	Ele é um escritor famoso.	⭐	
+专门	adverbio	adverbio,adjetivo	especialmente; especializado	这是专门为你做的。	Zhè shì zhuānmén wèi nǐ zuò de.	Isto foi feito especialmente para você.		
+专业	substantivo	substantivo	curso, área de especialização; profissional	你学什么专业？	Nǐ xué shénme zhuānyè?	Qual é o seu curso?		
+赚	verbo	verbo	ganhar (dinheiro)	他赚了很多钱。	Tā zhuànle hěn duō qián.	Ele ganhou muito dinheiro.	🤑	
+撞	verbo	verbo	bater, colidir	他的车撞到树上了。	Tā de chē zhuàng dào shù shang le.	O carro dele bateu numa árvore.	💥	
+准确	adjetivo	adjetivo	preciso, exato	这个时间很准确。	Zhège shíjiān hěn zhǔnquè.	Este horário é bem preciso.	🎯	
+准时	adjetivo	adjetivo	pontual	火车准时到了。	Huǒchē zhǔnshí dào le.	O trem chegou no horário.	⏱️	
+仔细	adjetivo	adjetivo	cuidadoso, atento	请仔细看看。	Qǐng zǐxì kànkan.	Olhe com atenção, por favor.	🔎	
+自然	substantivo	substantivo,adverbio,adjetivo	natureza; natural	我喜欢大自然。	Wǒ xǐhuan dà zìrán.	Gosto da natureza.	🌿	
+总结	verbo	verbo	resumir; resumo	请总结一下今天的内容。	Qǐng zǒngjié yíxià jīntiān de nèiróng.	Resuma o conteúdo de hoje, por favor.		
+租	verbo	verbo	alugar	我在学校附近租了一个房子。	Wǒ zài xuéxiào fùjìn zūle yí ge fángzi.	Aluguei uma casa perto da escola.	🔑	
+组成	verbo	verbo	compor, formar	我们班由二十个学生组成。	Wǒmen bān yóu èrshí ge xuésheng zǔchéng.	Nossa turma é formada por vinte alunos.		
+组织	substantivo	substantivo,verbo	organização; organizar	这次活动是学校组织的。	Zhè cì huódòng shì xuéxiào zǔzhī de.	Esta atividade foi organizada pela escola.		
+嘴	substantivo	substantivo	boca	张开嘴。	Zhāngkāi zuǐ.	Abra a boca.	👄	
+最好	adverbio	adverbio	é melhor; o melhor	你最好早点儿去。	Nǐ zuìhǎo zǎo diǎnr qù.	É melhor você ir mais cedo.		
+最后	localizador	localizador	por fim, último	最后，他还是同意了。	Zuìhòu, tā háishi tóngyì le.	No fim, ele acabou concordando.		
+尊重	verbo	verbo	respeitar; respeito	我们要尊重别人。	Wǒmen yào zūnzhòng biérén.	Devemos respeitar os outros.		
+做生意	verbo	verbo	fazer negócios	他在中国做生意。	Tā zài Zhōngguó zuò shēngyi.	Ele faz negócios na China.	💼	
+座	medida	medida	classificador de montanhas, prédios e pontes	这座山很高。	Zhè zuò shān hěn gāo.	Esta montanha é muito alta.	⛰️	
+座位	substantivo	substantivo	assento, lugar	这个座位有人吗？	Zhège zuòwèi yǒu rén ma?	Este lugar está ocupado?	💺	
+作者	substantivo	substantivo	autor	这本书的作者是谁？	Zhè běn shū de zuòzhě shì shéi?	Quem é o autor deste livro?	✍️	
