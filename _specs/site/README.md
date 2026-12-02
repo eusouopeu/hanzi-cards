@@ -2,7 +2,7 @@
 
 Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
 
-Situação (2 de dezembro de 2026): passos 1 a 3 prontos (esqueleto publicado pelo Actions; folhear os baralhos; Release `baralhos-hsk1-2` com mídia e página de downloads). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
+Situação (2 de dezembro de 2026): passos 1 a 4 prontos (esqueleto publicado pelo Actions; folhear e estudar os baralhos; Releases com mídia e página de downloads). O `index.html` da raiz saiu; o roteiro da apresentação continua no mesmo endereço, copiado de `arquivo/` no build.
 
 ## Decisões
 
@@ -23,7 +23,8 @@ site/                          projeto Astro (o único lugar com Node; instalar 
 │   │   ├── analises/index.astro           catálogo das análises
 │   │   ├── analises/[slug].astro          uma página por planilha
 │   │   ├── praticar/index.astro           escolha de baralho e modo
-│   │   ├── praticar/[baralho].astro       folhear ou sessão espaçada
+│   │   ├── praticar/[baralho]/index.astro folhear
+│   │   ├── praticar/[baralho]/estudar.astro sessão espaçada
 │   │   ├── baixar.astro                   .apkg por baralho, CSV, mídia, créditos
 │   │   └── sobre.astro                    fontes, licenças, como os dados são gerados
 │   ├── components/                        Grafico, Tabela, Matriz, Diagrama, Cartao, Filtros
@@ -61,7 +62,12 @@ Cada página mostra no rodapé a fonte, a planilha e o log de origem, e um botã
 - **Dados:** os mesmos TSV de `flashcards/csv/`, já com sub-baralho, etiquetas e posição de entrada; o site respeita a ordem dos cartões novos da spec de flashcards.
 - **Cartão:** mesmo layout do Anki (frente só hanzi; verso com imagem, pinyin, tradução, áudio e exemplos), inclusive o modo "só imagem".
 - **Folhear:** sem agendamento; filtros por sub-baralho (ou grupo inteiro, como todo o eixo 声旁), nível (HSK 1-3 marcados de início) e busca em hanzi, pinyin sem acento, tradução e etiquetas; opções de embaralhar, só imagem e som ao virar, guardadas no navegador. No celular os filtros começam recolhidos. Na máquina local, `public/midia` é um atalho para `flashcards/midia`; no site publicado a mídia chega com o Release (passo 3), e até lá imagem e áudio somem sem quebrar o cartão.
-- **Sessão espaçada:** FSRS com quatro botões (de novo, difícil, bom, fácil); HSK 4-6 ocultos por padrão, conforme [`../_comum/nivel-do-estudante.md`](../_comum/nivel-do-estudante.md). O progresso fica no navegador: limpar os dados do site apaga o histórico, por isso a página oferece exportar e importar o JSON. O histórico do site é separado do Anki.
+- **Sessão espaçada:** `ts-fsrs` (FSRS-7, retenção 0,9, passos de aprendizado 1 min e 10 min, reaprendizado 10 min, fuzz) com quatro botões (de novo, difícil, bom, fácil) e o intervalo de cada um acima dele; teclas 1 a 4, espaço mostra a resposta e marca bom.
+  - Fila por baralho: aprendizado vencido primeiro, depois revisões e novos intercalados; aprendizado que vence em até 20 minutos aparece quando não há outra coisa, como no Anki. Cartão errado volta na mesma sessão se vence em menos de uma hora.
+  - Novos por dia por baralho (padrão 20) e nível máximo (padrão HSK 3, conforme [`../_comum/nivel-do-estudante.md`](../_comum/nivel-do-estudante.md)) nos ajustes da sessão, valendo para todos os baralhos. Os dois cartões do mesmo caractere (义 e 音) não entram como novos no mesmo dia.
+  - Ordem dos novos = posição de entrada do TSV, a mesma do Anki.
+  - Progresso em `localStorage` (`xzw:srs:v1`): estado FSRS por cartão e lista de respostas (cartão, nota, momento), guardada para estatística e otimização futura dos parâmetros. Limpar os dados do site apaga o histórico, por isso `/praticar/` tem exportar, importar (substitui, com confirmação) e apagar. O histórico do site é separado do Anki.
+  - `/praticar/` mostra, por baralho, quantos cartões vencem hoje, quantos novos entram e quantos já foram vistos.
 
 ## Downloads
 

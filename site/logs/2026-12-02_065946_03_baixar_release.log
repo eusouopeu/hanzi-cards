@@ -1,0 +1,12 @@
+Script: site/scripts/03_baixar_release.py
+SHA-256 do script: a70bc5a92e8f4bd40edf595fe9d0cba20b93938de4f1beb5471e4dffb910a4b3
+Início: 2026-12-02 06:59:46
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+RELEASE  baralhos-hsk1-3  3 arquivos  2026-12-02T09:54:14Z
+RELEASE  baralhos-hsk1-2  3 arquivos  2026-12-02T09:50:24Z
+SAÍDA    site/public/dados/releases.json  sha256=7581eb68f9d21b64b9b90d80a2f12eaa47790152fa4991ff68fd27cb504933ac
+MÍDIA    public/midia é atalho local para /Users/pedro/Codigos/analise-dados/estudos-china-mandarim/flashcards/midia: mantido
+
+Fim: 2026-12-02 06:59:48

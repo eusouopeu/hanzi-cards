@@ -9,16 +9,15 @@ const fmt = new Intl.NumberFormat('pt-BR');
 <Base title="Praticar" description="Os baralhos de flashcards do 学中文 no navegador.">
   <h1><span class="zh">练习</span> Praticar</h1>
   <p class="sub lead">
-    Escolha um baralho para folhear os cartões: toque no cartão para virar, use as setas para andar.
-    A sessão com repetição espaçada chega no próximo passo.
+    <b>Estudar</b> abre a sessão de repetição espaçada (FSRS): revisões vencidas e alguns cartões novos por dia.
+    <b>Folhear</b> mostra todos os cartões, com filtros, sem marcar nada.
   </p>
 
   <ul class="cards">
     {baralhos.map((b) => {
       const { zh, pt } = partesNome(b.nome);
       return (
-        <li>
-          <a class="card" href={`${base}/praticar/${b.slug}/`}>
+        <li class="card" data-slug={b.slug}>
             <span class="zh-grande">{zh}</span>
             <span class="titulo">{pt}</span>
             <span class="sub">
@@ -29,19 +28,104 @@ const fmt = new Intl.NumberFormat('pt-BR');
                 <span class="nivel">HSK {n} · {fmt.format(q)}</span>
               ))}
             </span>
-          </a>
+            <span class="hoje sub" data-hoje>&nbsp;</span>
+            <span class="botoes">
+              <a class="botao primario" href={`${base}/praticar/${b.slug}/estudar/`}>Estudar</a>
+              <a class="botao" href={`${base}/praticar/${b.slug}/`}>Folhear</a>
+            </span>
         </li>
       );
     })}
   </ul>
+
+  <h2 id="progresso">Progresso</h2>
+  <p>
+    O histórico de estudo fica só neste navegador, separado do Anki. Limpar os dados do site apaga tudo, por isso
+    exporte uma cópia de vez em quando; importar a cópia em outro aparelho continua de onde parou.
+  </p>
+  <p class="sub" id="resumo">&nbsp;</p>
+  <div class="botoes">
+    <button type="button" class="botao" id="exportar">Exportar progresso</button>
+    <label class="botao">Importar progresso<input type="file" accept="application/json,.json" id="importar" hidden /></label>
+    <button type="button" class="botao perigo" id="zerar">Apagar progresso</button>
+  </div>
+  <p class="sub" id="aviso" role="status"></p>
 </Base>
+
+<script>
+  import { carregar, salvar, validar, contar, vazio, CHAVE } from '../../lib/srs';
+  import type { Baralho } from '../../lib/baralhos';
+
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const aviso = document.getElementById('aviso')!;
+  const n = (x: number) => x.toLocaleString('pt-BR');
+
+  async function atualizar() {
+    const p = carregar();
+    document.getElementById('resumo')!.textContent = p.revisoes.length
+      ? `${n(Object.keys(p.cartoes).length)} cartões já estudados, ${n(p.revisoes.length)} respostas no total.`
+      : 'Nenhum cartão estudado neste navegador ainda.';
+    for (const li of document.querySelectorAll<HTMLElement>('[data-slug]')) {
+      try {
+        const b: Baralho = await fetch(`${base}/dados/baralhos/${li.dataset.slug}.json`).then((r) => r.json());
+        const c = contar(b, p);
+        li.querySelector('[data-hoje]')!.textContent =
+          `Hoje: ${n(c.revisao)} para revisar, ${n(c.novos)} novos · ${n(c.vistos)} de ${n(c.total)} já vistos`;
+      } catch { /* sem contagem: o cartão continua funcionando */ }
+    }
+  }
+
+  document.getElementById('exportar')!.addEventListener('click', () => {
+    const p = carregar();
+    const blob = new Blob([JSON.stringify(p)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `xuezhongwen-progresso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    aviso.textContent = 'Progresso exportado.';
+  });
+
+  document.getElementById('importar')!.addEventListener('change', async (e) => {
+    const arq = (e.target as HTMLInputElement).files?.[0];
+    if (!arq) return;
+    try {
+      const p = validar(JSON.parse(await arq.text()));
+      const atual = carregar();
+      if (atual.revisoes.length && !confirm(
+        `Substituir o progresso deste navegador (${n(atual.revisoes.length)} respostas) pelo do arquivo (${n(p.revisoes.length)} respostas)?`)) return;
+      salvar(p);
+      aviso.textContent = `Progresso importado: ${n(p.revisoes.length)} respostas.`;
+      atualizar();
+    } catch (err) {
+      aviso.textContent = `Não foi possível importar: ${(err as Error).message}`;
+    } finally {
+      (e.target as HTMLInputElement).value = '';
+    }
+  });
+
+  document.getElementById('zerar')!.addEventListener('click', () => {
+    if (!confirm('Apagar todo o progresso de estudo deste navegador? Isso não pode ser desfeito; exporte antes se quiser guardar.')) return;
+    salvar(vazio());
+    localStorage.removeItem(CHAVE);
+    aviso.textContent = 'Progresso apagado.';
+    atualizar();
+  });
+
+  atualizar();
+</script>
 
 <style>
   .lead { font-size: 1.125rem; max-width: 60ch; }
   .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .card { display: flex; flex-direction: column; gap: 4px; height: 100%; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 20px; text-decoration: none; color: var(--text); transition: border-color 0.15s; }
-  .card:hover { border-color: var(--accent); }
+    border-radius: 12px; padding: 20px; color: var(--text); }
+  .hoje { font-size: 0.8125rem; margin-top: 8px; min-height: 2.6em; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .botao { font: inherit; font-size: 0.9375rem; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; cursor: pointer; min-height: 40px; }
+  .botao:hover { border-color: var(--accent); }
+  .botao.primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
   .titulo { font-size: 1.125rem; font-weight: 700; }
   .niveis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }

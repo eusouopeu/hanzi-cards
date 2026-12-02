@@ -1,7 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../lib/baralhos';
-import '../../styles/cartao.css';
+import Base from '../../../layouts/Base.astro';
+import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../../lib/baralhos';
+import Modos from '../../../components/Modos.astro';
+import '../../../styles/cartao.css';
 
 export function getStaticPaths() {
   return indiceBaralhos().map((b) => ({ params: { baralho: b.slug }, props: { b } }));
@@ -24,6 +25,7 @@ const niveis = Object.keys(b.niveis);
 <Base title={`${pt} · Praticar`} description={`Folhear o baralho ${b.nome}.`}>
   <p class="voltar"><a href={`${base}/praticar/`}>← Baralhos</a></p>
   <h1><span class="zh">{zh}</span> {pt}</h1>
+  <Modos slug={b.slug} atual="folhear" />
 
   <details class="painel" id="painel" open>
   <summary>Filtros e opções</summary>
@@ -80,8 +82,8 @@ const niveis = Object.keys(b.niveis);
 </Base>
 
 <script>
-  import type { Baralho, Cartao } from '../../lib/baralhos';
-  import { frente, verso, textoBusca, normalizar } from '../../lib/cartao';
+  import type { Baralho, Cartao } from '../../../lib/baralhos';
+  import { frente, verso, textoBusca, normalizar } from '../../../lib/cartao';
 
   const form = document.getElementById('filtros') as HTMLFormElement;
   const caixa = document.getElementById('caixa')!;

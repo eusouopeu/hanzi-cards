@@ -1,0 +1,227 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Modos from '../../../components/Modos.astro';
+import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../../lib/baralhos';
+import '../../../styles/cartao.css';
+
+export function getStaticPaths() {
+  return indiceBaralhos().map((b) => ({ params: { baralho: b.slug }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: ResumoBaralho };
+const { zh, pt } = partesNome(b.nome);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`Estudar ${pt}`} description={`Sessão de repetição espaçada do baralho ${b.nome}.`}>
+  <p class="voltar"><a href={`${base}/praticar/`}>← Baralhos</a></p>
+  <h1><span class="zh">{zh}</span> {pt}</h1>
+  <Modos slug={b.slug} atual="estudar" />
+
+  <section class="mesa" id="mesa" data-slug={b.slug}>
+    <ul class="placar" aria-label="Cartões restantes hoje">
+      <li><span class="n novo" id="n-novos">–</span> novos</li>
+      <li><span class="n aprend" id="n-aprendendo">–</span> aprendendo</li>
+      <li><span class="n rev" id="n-revisao">–</span> revisão</li>
+    </ul>
+
+    <div class="cartao-caixa" id="caixa" tabindex="0">
+      <div class="cartao" id="cartao"><p class="sub">Carregando…</p></div>
+    </div>
+
+    <div class="acoes" id="acoes-frente">
+      <button type="button" class="primario" id="mostrar">Mostrar resposta</button>
+    </div>
+    <div class="acoes notas" id="acoes-verso" hidden>
+      <button type="button" data-nota="1"><span class="int" data-int="1"></span>De novo</button>
+      <button type="button" data-nota="2"><span class="int" data-int="2"></span>Difícil</button>
+      <button type="button" data-nota="3" class="primario"><span class="int" data-int="3"></span>Bom</button>
+      <button type="button" data-nota="4"><span class="int" data-int="4"></span>Fácil</button>
+    </div>
+    <p class="atalhos sub">Espaço mostra a resposta e marca Bom · 1 a 4 escolhem</p>
+  </section>
+
+  <section class="fim" id="fim" hidden>
+    <p class="zh-grande">完成了！</p>
+    <p>Acabaram os cartões deste baralho por hoje.</p>
+    <p class="sub" id="fim-detalhe"></p>
+    <p><a href={`${base}/praticar/`}>Voltar aos baralhos</a> · <a href={`${base}/praticar/${b.slug}/`}>Folhear este baralho</a></p>
+  </section>
+
+  <details class="ajustes">
+    <summary>Ajustes da sessão</summary>
+    <form id="ajustes" onsubmit="return false">
+      <label>Cartões novos por dia (neste baralho)
+        <input type="number" name="novosPorDia" min="0" max="200" step="1" />
+      </label>
+      <label>Até o nível HSK
+        <select name="nivelMaximo">
+          {[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}
+        </select>
+      </label>
+      <p class="sub">Valem para todos os baralhos. O progresso fica só neste navegador: exporte uma cópia em
+        <a href={`${base}/praticar/#progresso`}>Praticar › Progresso</a>.</p>
+    </form>
+  </details>
+</Base>
+
+<script>
+  import type { Baralho, Cartao } from '../../../lib/baralhos';
+  import { frente, verso } from '../../../lib/cartao';
+  import { carregar, salvar, montarFila, proximo, previsao, responder, preparar, type Nota, type Fila } from '../../../lib/srs';
+
+  const mesa = document.getElementById('mesa')!;
+  const cartaoEl = document.getElementById('cartao')!;
+  const frenteBtns = document.getElementById('acoes-frente')!;
+  const versoBtns = document.getElementById('acoes-verso')!;
+  const fim = document.getElementById('fim')!;
+  const form = document.getElementById('ajustes') as HTMLFormElement;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const audio = new Audio();
+  const som = (() => { try { return JSON.parse(localStorage.getItem('xzw:folhear') ?? '{}').som !== false; } catch { return true; } })();
+  if ((() => { try { return JSON.parse(localStorage.getItem('xzw:folhear') ?? '{}').soImagem === true; } catch { return false; } })()) {
+    document.body.classList.add('so-imagem');
+  }
+
+  let baralho: Baralho;
+  let progresso = carregar();
+  let fila: Fila;
+  let atual: Cartao | null = null;
+  let virado = false;
+  let espera: number | undefined;
+  let feitosHoje = 0;
+
+  function tocar(src: string) { audio.src = src; audio.play().catch(() => {}); }
+
+  function placar() {
+    document.getElementById('n-novos')!.textContent = String(fila.novos.length);
+    document.getElementById('n-aprendendo')!.textContent = String(fila.aprendendo.length);
+    document.getElementById('n-revisao')!.textContent = String(fila.revisao.length);
+  }
+
+  function seguir() {
+    clearTimeout(espera);
+    placar();
+    atual = proximo(fila, progresso);
+    if (!atual) {
+      mesa.hidden = true;
+      fim.hidden = false;
+      document.getElementById('fim-detalhe')!.textContent = feitosHoje
+        ? `${feitosHoje} respostas nesta sessão.` : 'Nada vencido agora; volte mais tarde ou aumente os novos por dia.';
+      return;
+    }
+    mesa.hidden = false;
+    fim.hidden = true;
+    virado = false;
+    cartaoEl.innerHTML = frente(baralho.notas[atual.nota], atual);
+    frenteBtns.hidden = false;
+    versoBtns.hidden = true;
+  }
+
+  async function mostrar() {
+    if (!atual || virado) return;
+    virado = true;
+    cartaoEl.innerHTML = verso(baralho.notas[atual.nota], atual);
+    frenteBtns.hidden = true;
+    versoBtns.hidden = false;
+    const ints = await previsao(atual.id, progresso);
+    for (const el of versoBtns.querySelectorAll<HTMLElement>('[data-int]')) {
+      el.textContent = ints[Number(el.dataset.int) as Nota] ?? '';
+    }
+    if (som) {
+      const b = cartaoEl.querySelector<HTMLButtonElement>('.audio .som');
+      if (b) tocar(b.dataset.src!);
+    }
+  }
+
+  async function avaliar(nota: Nota) {
+    if (!atual || !virado) return;
+    const c = atual;
+    atual = null;
+    await responder(c, nota, progresso, fila);
+    feitosHoje++;
+    seguir();
+  }
+
+  cartaoEl.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.som');
+    if (b) { e.stopPropagation(); tocar(b.dataset.src!); }
+  });
+  document.getElementById('caixa')!.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('details, a, .som')) return;
+    mostrar();
+  });
+  document.getElementById('mostrar')!.addEventListener('click', mostrar);
+  versoBtns.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-nota]');
+    if (b) avaliar(Number(b.dataset.nota) as Nota);
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.target as HTMLElement).matches('input, select, textarea')) return;
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virado ? avaliar(3) : mostrar(); }
+    else if (virado && ['1', '2', '3', '4'].includes(e.key)) avaliar(Number(e.key) as Nota);
+  });
+
+  function lerAjustes() {
+    (form.elements.namedItem('novosPorDia') as HTMLInputElement).value = String(progresso.ajustes.novosPorDia);
+    (form.elements.namedItem('nivelMaximo') as HTMLSelectElement).value = String(progresso.ajustes.nivelMaximo);
+  }
+  form.addEventListener('change', () => {
+    const d = new FormData(form);
+    const n = Math.max(0, Math.min(200, Math.round(Number(d.get('novosPorDia')) || 0)));
+    progresso = carregar();
+    progresso.ajustes = { novosPorDia: n, nivelMaximo: Number(d.get('nivelMaximo')) };
+    salvar(progresso);
+    fila = montarFila(baralho, progresso);
+    seguir();
+  });
+
+  // Outra aba estudou ou importou progresso: recarrega a fila.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== 'xzw:srs:v1' || !baralho) return;
+    progresso = carregar();
+    fila = montarFila(baralho, progresso);
+    seguir();
+  });
+
+  lerAjustes();
+  Promise.all([
+    fetch(`${base}/dados/baralhos/${mesa.dataset.slug}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
+    preparar(),
+  ]).then(([b]) => {
+    baralho = b as Baralho;
+    fila = montarFila(baralho, progresso);
+    seguir();
+  }).catch(() => { cartaoEl.innerHTML = '<p class="sub">Não foi possível carregar o baralho.</p>'; });
+</script>
+
+<style>
+  .voltar { margin: 0 0 8px; font-size: 0.875rem; }
+  .mesa { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
+  .placar { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0 0 12px; font-size: 0.875rem; color: var(--text-sub); }
+  .n { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .novo { color: var(--purple-500); }
+  .aprend { color: var(--accent); }
+  .rev { color: var(--text); }
+  .cartao-caixa { width: 100%; max-width: 640px; min-height: 360px; padding: 24px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; }
+  .cartao-caixa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .acoes { display: flex; gap: 8px; margin-top: 16px; width: 100%; max-width: 640px; justify-content: center; }
+  .acoes[hidden] { display: none; }
+  .acoes { position: sticky; bottom: 0; padding: 12px 0; background: var(--bg); }
+  .acoes button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text); cursor: pointer; min-height: 44px; display: flex; flex-direction: column; align-items: center; flex: 1; max-width: 150px; }
+  .acoes button:hover { border-color: var(--accent); }
+  .acoes .primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  #acoes-frente button { max-width: 260px; }
+  .int { font-size: 0.75rem; opacity: 0.8; min-height: 1em; }
+  .atalhos { font-size: 0.75rem; margin-top: 8px; }
+  .fim { text-align: center; padding: 48px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-top: 24px; }
+  .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+  .ajustes { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .ajustes summary { cursor: pointer; color: var(--text-sub); font-size: 0.875rem; }
+  .ajustes form { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; align-items: flex-end; }
+  .ajustes label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
+  .ajustes input, .ajustes select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 120px; }
+  .ajustes p { flex-basis: 100%; margin: 0; font-size: 0.8125rem; }
+  @media (max-width: 600px) { .atalhos { display: none; } .acoes button { padding: 8px 6px; } }
+</style>
