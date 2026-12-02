@@ -1,0 +1,20 @@
+Script: flashcards/scripts/04_release.py
+SHA-256 do script: fe0cf566e61474fb87c9e07b4e7a9d13b677dbc450adbdecf92da85e00628776
+Início: 2026-12-02 07:48:11
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  flashcards/apkg/学中文_HSK1-5.apkg  sha256=3e222a8864506a2b4f29aa800f29c07d2f6d392d30d853b6f1d933455df40293
+ENTRADA  flashcards/creditos.md  sha256=41bd6859bcd21438a34663cb3dbd23ae52da055c7455bdfe75d540e51754deb5
+Mídia: 5325 arquivos em 学中文_midia_hsk1-5.zip
+SAÍDA    flashcards/apkg/学中文_midia_hsk1-5.zip  sha256=6c892da4736705134a79d17e1be24ece14b4a14f0c08486c1ec9a2dbfcb21bc8
+Release baralhos-hsk1-5 criado
+URL: https://github.com/eusouopeu/hanzi-cards/releases/tag/baralhos-hsk1-5
+  creditos.md  9192 bytes
+  xuezhongwen-hsk1-5.apkg  62270604 bytes
+  xuezhongwen-midia-hsk1-5.zip  55832979 bytes
+PUBLICADO xuezhongwen-hsk1-5.apkg  sha256=3e222a8864506a2b4f29aa800f29c07d2f6d392d30d853b6f1d933455df40293
+PUBLICADO xuezhongwen-midia-hsk1-5.zip  sha256=6c892da4736705134a79d17e1be24ece14b4a14f0c08486c1ec9a2dbfcb21bc8
+PUBLICADO creditos.md  sha256=41bd6859bcd21438a34663cb3dbd23ae52da055c7455bdfe75d540e51754deb5
+
+Fim: 2026-12-02 07:49:20
