@@ -1,0 +1,81 @@
+# Site de estudos (GitHub Pages)
+
+Site estático em `eusouopeu.github.io/estudos-china-mandarim/` para ver as análises em gráficos, tabelas, matrizes e diagramas, praticar os baralhos no navegador e baixar cada baralho separadamente. É vitrine dos produtos do hub: não gera dado próprio, só lê o que `analises/` e `flashcards/` já produzem.
+
+Situação (2 de dezembro de 2026): estrutura planejada, nada construído.
+
+## Decisões
+
+Tomadas em 2 de dezembro de 2026:
+
+- **Gerador:** Astro estático, com JavaScript só nas ilhas que precisam (gráficos interativos, prática). Publicação por GitHub Actions a cada push em `main`.
+- **Prática:** dois modos, folhear livre (filtros por baralho, nível e etiqueta) e sessão de repetição espaçada com progresso salvo no navegador, exportável e importável em JSON.
+- **Mídia e pacotes:** imagens, áudio e `.apkg` continuam fora do git. Cada leva vira um GitHub Release com os `.apkg` e um `.zip` de mídia; o workflow do site baixa o Release no build e serve a mídia junto com as páginas.
+
+## Estrutura do repositório
+
+```
+site/                          projeto Astro (o único lugar com Node; instalar com pnpm)
+├── astro.config.mjs           base: /estudos-china-mandarim/
+├── src/
+│   ├── pages/
+│   │   ├── index.astro                    início: o que tem, por onde começar, nível de referência
+│   │   ├── analises/index.astro           catálogo das análises
+│   │   ├── analises/[slug].astro          uma página por planilha
+│   │   ├── praticar/index.astro           escolha de baralho e modo
+│   │   ├── praticar/[baralho].astro       folhear ou sessão espaçada
+│   │   ├── baixar.astro                   .apkg por baralho, CSV, mídia, créditos
+│   │   └── sobre.astro                    fontes, licenças, como os dados são gerados
+│   ├── components/                        Grafico, Tabela, Matriz, Diagrama, Cartao, Filtros
+│   ├── lib/srs.ts                         agendador (FSRS) e persistência em localStorage
+│   └── styles/tokens.css                  cores e fonte de _specs/_comum/design-tokens.md
+└── public/dados/                          gerado no build, fora do git
+scripts/site/
+├── 01_exportar_analises.py    lê os .xlsx (valores recalculados) e grava JSON por análise
+└── 02_exportar_baralhos.py    lê flashcards/csv/*.tsv e grava JSON por baralho e sub-baralho
+.github/workflows/site.yml     Python, baixa o Release, roda os exportadores, build Astro, deploy Pages
+```
+
+Os exportadores seguem [`../_comum/dados-rastreaveis.md`](../_comum/dados-rastreaveis.md): log em `site/logs/`, e cada JSON leva script de origem, data e SHA-256 da planilha ou do TSV lido. Nenhum número é digitado no site.
+
+## Análises
+
+Uma página por planilha de `analises/planilhas/`, com a forma escolhida pelo tipo de dado (seguir a skill `dataviz`):
+
+| Planilha | Forma principal |
+|---|---|
+| `hsk_dados_consolidados` | tabela pesquisável e ordenável |
+| `radicais_por_nivel`, `roteiro_niveis` | barras empilhadas por nível HSK |
+| `conexoes_hsk1a6` | diagrama de rede caractere × palavra, com filtro de nível |
+| `grade_fonetica`, `colunas_radicais` | matriz fonético × semântico, casa clicável mostrando o caractere |
+| `silabas_e_familias`, `afixos` | árvore de famílias de palavras |
+| `radicais_consistencia` | tabela com destaque dos radicais que se confundem |
+
+Cada página mostra no rodapé a fonte, a planilha e o log de origem, e um botão para baixar o `.xlsx`. Texto em português com o termo chinês ao lado, como nos infográficos.
+
+## Prática
+
+- **Dados:** os mesmos TSV de `flashcards/csv/`, já com sub-baralho, etiquetas e posição de entrada; o site respeita a ordem dos cartões novos da spec de flashcards.
+- **Cartão:** mesmo layout do Anki (frente só hanzi; verso com imagem, pinyin, tradução, áudio e exemplos), inclusive o modo "só imagem".
+- **Folhear:** sem agendamento; filtros por baralho, sub-baralho, nível e etiqueta.
+- **Sessão espaçada:** FSRS com quatro botões (de novo, difícil, bom, fácil); HSK 4-6 ocultos por padrão, conforme [`../_comum/nivel-do-estudante.md`](../_comum/nivel-do-estudante.md). O progresso fica no navegador: limpar os dados do site apaga o histórico, por isso a página oferece exportar e importar o JSON. O histórico do site é separado do Anki.
+
+## Downloads
+
+- Um `.apkg` por baralho principal (Componentes, Caracteres, Palavras, Padrões, Gramática) além do pacote completo da leva. Exige que `03_pacote.py` passe a gerar um pacote por baralho; os IDs estáveis garantem que importar o completo depois de um parcial não duplica notas.
+- CSV de cada tipo de nota, `.zip` de mídia e `flashcards/creditos.md`.
+- Os links apontam para os arquivos do Release mais recente; a página lista também as levas anteriores.
+
+## Hospedagem e limites
+
+- Mídia da leva HSK 1: cerca de 58 MB. Projetando para HSK 1-6, algumas centenas de MB, dentro do limite de 1 GB do Pages; se passar, o áudio é servido direto do Release e só as imagens ficam no site.
+- O repositório é público, então o site também é. Nada de dado pessoal ou do estudante vai para o build.
+
+## Ordem de construção
+
+1. Workflow e esqueleto Astro com tokens, página inicial e `sobre`, publicado vazio.
+2. Exportador de baralhos e página de folhear o HSK 1.
+3. Release da leva HSK 1 com mídia e `.apkg`; página de downloads.
+4. Sessão espaçada com exportar e importar progresso.
+5. Exportador de análises e as páginas, começando pela tabela consolidada e pela matriz fonética.
+6. `.apkg` por baralho em `03_pacote.py`.

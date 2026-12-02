@@ -11,6 +11,7 @@ Repositório: `github.com/eusouopeu/estudos-china-mandarim` (público). Antes de
 | Qualquer coisa (regras que valem para todos) | [`_specs/_comum/`](_specs/_comum/) |
 | Flashcards, baralhos Anki, CSV, apkg | [`_specs/flashcards/`](_specs/flashcards/) |
 | Contagens, planilhas, gráficos, infográficos | [`_specs/analises/`](_specs/analises/) |
+| Site no GitHub Pages (análises, prática e downloads) | [`_specs/site/`](_specs/site/) |
 | Apresentação de 1º de dezembro de 2026 (encerrada) | [`_specs/apresentacao-261201/`](_specs/apresentacao-261201/) |
 
 Pedido de um tipo novo de produto: criar `_specs/<produto>/README.md` e uma linha nesta tabela antes de gerar.
