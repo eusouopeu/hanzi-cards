@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { indiceBaralhos, levasPublicadas, partesNome } from '../lib/baralhos';
-import { dataPorExtenso } from '../lib/hub';
+import SeletorNivel from '../components/SeletorNivel.astro';
+import Icone from '../components/Icone.astro';
+import { indiceBaralhos, levasPublicadas, partesNome, notasPorNivel } from '../lib/baralhos';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { repo, levas } = levasPublicadas();
 const atual = levas[0];
-const anteriores = levas.slice(1);
 const baralhos = indiceBaralhos();
 
 const fmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
@@ -14,120 +14,214 @@ function tamanho(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${fmt.format(bytes / 1024 / 1024)} MB`;
   return `${fmt.format(Math.max(1, Math.round(bytes / 1024)))} KB`;
 }
-function descricao(nome: string): { titulo: string; texto: string } {
-  if (nome.endsWith('.apkg')) return { titulo: 'Pacote do Anki', texto: 'Todos os baralhos da leva, com imagens e áudio. Abra no Anki (computador, AnkiDroid ou AnkiMobile).' };
-  if (nome.startsWith('xuezhongwen-midia-')) return { titulo: 'Mídia solta', texto: 'Imagens (WebP) e áudios (MP3) dos cartões, em .zip.' };
-  if (nome === 'creditos.md') return { titulo: 'Créditos', texto: 'Autoria e licença de cada imagem.' };
-  return { titulo: nome, texto: '' };
-}
-const ordem = (n: string) => (n.endsWith('.apkg') ? 0 : n.endsWith('.zip') ? 1 : 2);
-const data = (iso: string) => dataPorExtenso(iso.slice(0, 10));
 
-const TSV: Record<string, { arquivo: string; nota: string }> = {
-  componentes: { arquivo: 'radicais.tsv', nota: 'Radical' },
-  caracteres: { arquivo: 'caracteres.tsv', nota: 'Caractere' },
-  palavras: { arquivo: 'palavras.tsv', nota: 'Palavra' },
-  gramatica: { arquivo: 'gramatica.tsv', nota: 'Gramática' },
+// Pacotes por nível (xuezhongwen-hsk3.apkg) entram sozinhos quando o Release os trouxer; até lá, o pacote completo.
+const arquivos = atual?.arquivos ?? [];
+const porNivel = arquivos
+  .map((a) => ({ ...a, nivel: Number(a.nome.match(/hsk(\d)\.apkg$/)?.[1] ?? 0) }))
+  .filter((a) => a.nivel > 0)
+  .sort((a, b) => a.nivel - b.nivel);
+const completo = arquivos.find((a) => a.nome.endsWith('.apkg') && !/hsk\d\.apkg$/.test(a.nome));
+const midia = arquivos.find((a) => a.nome.endsWith('.zip'));
+const creditos = arquivos.find((a) => a.nome === 'creditos.md');
+
+const TSV: Record<string, string> = {
+  componentes: 'radicais.tsv',
+  caracteres: 'caracteres.tsv',
+  palavras: 'palavras.tsv',
+  gramatica: 'gramatica.tsv',
 };
+const linhas = baralhos.filter((b) => TSV[b.slug]).map((b) => ({
+  slug: b.slug,
+  pt: partesNome(b.nome).pt,
+  arquivo: TSV[b.slug],
+  porNivel: notasPorNivel(b.slug),
+}));
+const notasNivel: Record<string, number> = {};
+for (const l of linhas) for (const [n, q] of Object.entries(l.porNivel)) if (n !== '0') notasNivel[n] = (notasNivel[n] ?? 0) + q;
+const somar = (p: Record<string, number>) => Object.values(p).reduce((t, q) => t + q, 0);
+const n = (x: number) => x.toLocaleString('pt-BR');
 ---
-<Base title="Baixar" description="Baralhos do 学中文 para o Anki, CSV e mídia.">
-  <h1><span class="zh">下载</span> Baixar</h1>
-  <p class="sub lead">Os baralhos para estudar no Anki e os dados de que eles são feitos.</p>
+<Base title="Baixar" description="Os baralhos para estudar no Anki e os dados de que eles são feitos.">
+  <p class="trilha"><a href={`${base}/`}>Início</a> › Baixar</p>
+  <div class="cabeca">
+    <div>
+      <h1>Baixar flashcards</h1>
+      <p class="lead">Os baralhos para estudar no Anki e os dados de que eles são feitos.</p>
+    </div>
+    <SeletorNivel contagens={notasNivel} unidade="notas" class="seletor-baixar" />
+  </div>
 
-  <h2>Pacote do Anki</h2>
+  <h2>Pacotes do Anki</h2>
   {atual ? (
     <>
-      <p class="sub">{atual.nome} · publicado em {data(atual.publicado_em)}</p>
-      <ul class="arquivos">
-        {[...atual.arquivos].sort((a, b) => ordem(a.nome) - ordem(b.nome)).map((a, i) => {
-          const d = descricao(a.nome);
-          return (
-            <li class={i === 0 ? 'arquivo principal' : 'arquivo'}>
-              <div>
-                <p class="titulo">{d.titulo}</p>
-                <p class="sub">{d.texto}</p>
-              </div>
-              <a class="botao" href={a.url} download>
-                Baixar <span class="tam">{a.nome.split('.').pop()} · {tamanho(a.bytes)}</span>
-              </a>
-            </li>
-          );
-        })}
+      <ul class="pacotes">
+        {porNivel.length > 0 ? porNivel.map((a) => (
+          <li class="card pacote" data-nivel-pacote={a.nivel}>
+            <span class="pacote-nivel">HSK {a.nivel}</span>
+            <span class="sub">{n(notasNivel[String(a.nivel)] ?? 0)} notas · {tamanho(a.bytes)}</span>
+            <a class="botao primario" href={a.url} download><Icone nome="baixar" /> Baixar .apkg</a>
+          </li>
+        )) : completo && (
+          <li class="card pacote unico">
+            <div>
+              <span class="pacote-nivel">HSK 1 a 6</span>
+              <p class="sub">Todos os baralhos e níveis num só pacote, com imagens e áudio. Os pacotes por nível ainda não
+                foram publicados; os níveis marcados acima valem para os TSV.</p>
+            </div>
+            <a class="botao primario" href={completo.url} download><Icone nome="baixar" /> Baixar .apkg <span class="tam">{tamanho(completo.bytes)}</span></a>
+          </li>
+        )}
       </ul>
-      <p class="sub nota">
-        Um .apkg por baralho (só Caracteres, só Palavras…) ainda não existe: por enquanto o pacote traz todos.
+      <p class="extras sub">
+        {midia && <a href={midia.url} download>Imagens e áudios soltos (.zip, {tamanho(midia.bytes)})</a>}
+        {midia && creditos && ' · '}
+        {creditos && <a href={creditos.url} download>Créditos das imagens</a>}
       </p>
     </>
   ) : (
-    <p>Nenhuma leva publicada ainda. Veja os <a href={`https://github.com/${repo}/releases`}>Releases do repositório</a>.</p>
+    <p>Nenhum pacote publicado ainda. Veja os <a href={`https://github.com/${repo}/releases`}>Releases do repositório</a>.</p>
   )}
 
   <h2>Como importar</h2>
   <ol class="passos">
-    <li>No Anki, <b>Arquivo › Importar</b> e escolha o .apkg. No celular, basta abrir o arquivo com o AnkiDroid ou o AnkiMobile.</li>
-    <li>Importar uma leva nova por cima da anterior atualiza as notas e mantém o histórico de revisão.</li>
+    <li>No Anki, <b>Arquivo › Importar</b> e escolha o .apkg. No celular, abra o arquivo com o AnkiDroid ou o AnkiMobile.</li>
     <li>
       Para os cartões novos seguirem a ordem planejada (componente antes do caractere, caractere antes da palavra), use na
       predefinição do baralho <b>Ordem de coleta: posição crescente</b>.
     </li>
-    <li>HSK 4 em diante vem suspenso; reative quando chegar lá.</li>
   </ol>
 
-  <h2>Dados dos baralhos (TSV)</h2>
-  <p class="sub">
-    Uma linha por nota, com os campos do Anki, o sub-baralho, as etiquetas e a posição de entrada. São a fonte da verdade
-    do pacote; servem para planilha ou outro programa de cartões.
-  </p>
+  <h2>Baralhos em TSV</h2>
+  <p class="sub">Uma linha por nota, com os campos do Anki, para planilha ou outro programa de cartões. O arquivo sai só com os níveis marcados.</p>
   <div class="tabela">
     <table>
-      <thead><tr><th>Baralho</th><th>Tipo de nota</th><th class="num">Notas</th><th>Arquivo</th></tr></thead>
+      <thead><tr><th>Baralho</th><th class="num">Notas</th><th><span class="sr">Arquivo</span></th></tr></thead>
       <tbody>
-        {baralhos.filter((b) => TSV[b.slug]).map((b) => {
-          const { zh, pt } = partesNome(b.nome);
-          return (
-            <tr>
-              <td><span class="zh">{zh}</span> {pt}</td>
-              <td>{TSV[b.slug].nota}</td>
-              <td class="num">{b.notas.toLocaleString('pt-BR')}</td>
-              <td><a href={`${base}/dados/csv/${TSV[b.slug].arquivo}`} download>{TSV[b.slug].arquivo}</a></td>
-            </tr>
-          );
-        })}
+        {linhas.map((l) => (
+          <tr data-tsv={l.arquivo} data-por-nivel={JSON.stringify(l.porNivel)}>
+            <td>{l.pt}</td>
+            <td class="num" data-notas>{n(somar(l.porNivel))}</td>
+            <td class="acao"><button type="button" class="botao contorno" data-baixar-tsv><Icone nome="baixar" /> TSV</button></td>
+          </tr>
+        ))}
       </tbody>
+      <tfoot>
+        <tr><td>Total</td><td class="num" id="total-notas">{n(linhas.reduce((t, l) => t + somar(l.porNivel), 0))}</td><td></td></tr>
+      </tfoot>
     </table>
   </div>
-
-  {anteriores.length > 0 && (
-    <>
-      <h2>Levas anteriores</h2>
-      <ul>
-        {anteriores.map((l) => (
-          <li><a href={l.url}>{l.nome}</a> <span class="sub">({data(l.publicado_em)})</span></li>
-        ))}
-      </ul>
-    </>
-  )}
+  <p class="sub aviso" id="aviso-tsv" role="status"></p>
 </Base>
 
+<script>
+  import { lerNiveis, aoMudarNiveis } from '../lib/niveis';
+
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const n = (x: number) => x.toLocaleString('pt-BR');
+  const linhas = [...document.querySelectorAll<HTMLTableRowElement>('[data-tsv]')];
+
+  // Notas sem nível (chave "0") entram sempre, como na prática.
+  const contar = (p: Record<string, number>, s: Set<number>) =>
+    Object.entries(p).reduce((t, [k, q]) => t + (k === '0' || s.has(Number(k)) ? q : 0), 0);
+
+  function atualizar() {
+    const s = lerNiveis();
+    let total = 0;
+    for (const tr of linhas) {
+      const q = contar(JSON.parse(tr.dataset.porNivel!), s);
+      total += q;
+      tr.querySelector('[data-notas]')!.textContent = n(q);
+    }
+    document.getElementById('total-notas')!.textContent = n(total);
+  }
+
+  /** Filtra o TSV no navegador: mantém comentários e cabeçalho, e as linhas com hsk::N de um nível marcado. */
+  async function baixarTsv(arquivo: string) {
+    const s = lerNiveis();
+    const texto = await fetch(`${base}/dados/csv/${arquivo}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text(); });
+    const out: string[] = [];
+    let col = -1;
+    for (const l of texto.split('\n')) {
+      if (!l || l.startsWith('#')) { if (l) out.push(l); continue; }
+      if (col < 0) { col = l.split('\t').indexOf('tags'); out.push(l); continue; }
+      const m = [...(l.split('\t')[col] ?? '').matchAll(/(?:^|\s)hsk::(\d)/g)].map((x) => Number(x[1]));
+      if (!m.length || m.some((k) => s.has(k))) out.push(l);
+    }
+    const blob = new Blob([out.join('\n') + '\n'], { type: 'text/tab-separated-values;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = s.size === 6 ? arquivo : arquivo.replace('.tsv', `-hsk${[...s].sort().join('')}.tsv`);
+    a.click();
+    URL.revokeObjectURL(a.href);
+    return out.filter((l) => !l.startsWith('#')).length - 1;
+  }
+
+  const aviso = document.getElementById('aviso-tsv')!;
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-baixar-tsv]');
+    if (!b) return;
+    const tr = b.closest<HTMLTableRowElement>('[data-tsv]')!;
+    b.disabled = true;
+    try {
+      const q = await baixarTsv(tr.dataset.tsv!);
+      aviso.textContent = `${tr.dataset.tsv}: ${n(q)} notas, HSK ${[...lerNiveis()].sort().join(', ')}.`;
+    } catch {
+      aviso.textContent = 'Não foi possível gerar o arquivo. Tente de novo.';
+    } finally {
+      b.disabled = false;
+    }
+  });
+
+  aoMudarNiveis(atualizar);
+  atualizar();
+</script>
+
 <style>
-  .lead { font-size: 1.125rem; }
-  .arquivos { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; }
-  .arquivo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  .arquivo.principal { border-color: var(--accent); }
-  .arquivo p { margin: 0; }
-  .titulo { font-weight: 700; }
-  .botao { flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; padding: 8px 18px; border-radius: 10px;
-    text-decoration: none; border: 1px solid var(--accent); color: var(--accent); font-weight: 700; min-width: 120px; }
-  .principal .botao { background: var(--accent); color: var(--on-accent); }
-  .tam { font-size: 0.75rem; font-weight: 400; opacity: 0.85; }
-  .nota { font-size: 0.875rem; margin-top: 10px; }
-  .passos li { margin-bottom: 6px; }
-  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
-  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-  th { background: var(--accent-soft); }
-  tbody tr:last-child td { border-bottom: 0; }
+  .cabeca { display: grid; grid-template-columns: 1fr minmax(280px, 380px); gap: 24px 40px; align-items: end; }
+  .cabeca h1 { margin: 0; }
+  .lead { margin: 12px 0 0; }
+
+  .pacotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pacote { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .pacote.unico { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
+  .pacote.unico p { margin: 8px 0 0; max-width: 60ch; }
+  .pacote[hidden] { display: none; }
+  .pacote-nivel { font-size: 1.25rem; font-weight: 700; }
+  .pacote .botao { gap: 8px; flex-shrink: 0; }
+  .tam { font-weight: 400; opacity: 0.85; font-size: 0.875rem; }
+  .extras { margin-top: 12px; font-size: 0.875rem; }
+  .passos { padding-left: 20px; max-width: 70ch; }
+  .passos li { margin-bottom: 8px; }
+
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); max-width: 640px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  th { font-size: 0.875rem; color: var(--text-sub); font-weight: 700; }
+  tfoot td { font-weight: 700; border-bottom: 0; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  @media (max-width: 600px) { .arquivo { flex-direction: column; align-items: stretch; } }
+  .acao { text-align: right; width: 1%; white-space: nowrap; }
+  .acao .botao { gap: 6px; padding-block: 6px; }
+  .aviso { font-size: 0.875rem; margin-top: 8px; min-height: 1.5em; }
+
+  @media (max-width: 960px) {
+    .cabeca { grid-template-columns: 1fr; }
+    .pacotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .pacotes { grid-template-columns: 1fr; }
+    .pacote.unico { flex-direction: column; align-items: stretch; }
+    th, td { padding: 10px 12px; }
+  }
 </style>
+
+<script>
+  // Pacotes por nível: some o card dos níveis desmarcados.
+  import { lerNiveis, aoMudarNiveis } from '../lib/niveis';
+  function filtrar() {
+    const s = lerNiveis();
+    for (const li of document.querySelectorAll<HTMLElement>('[data-nivel-pacote]')) li.hidden = !s.has(Number(li.dataset.nivelPacote));
+  }
+  aoMudarNiveis(filtrar);
+  filtrar();
+</script>

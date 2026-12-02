@@ -1,101 +1,127 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { indiceBaralhos, partesNome } from '../../lib/baralhos';
+import SeletorNivel from '../../components/SeletorNivel.astro';
+import Icone from '../../components/Icone.astro';
+import { indiceBaralhos, partesNome, amostra } from '../../lib/baralhos';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const baralhos = indiceBaralhos();
 const fmt = new Intl.NumberFormat('pt-BR');
+const cartoesPorNivel: Record<string, number> = {};
+for (const b of baralhos) for (const [n, q] of Object.entries(b.niveis)) cartoesPorNivel[n] = (cartoesPorNivel[n] ?? 0) + q;
 ---
-<Base title="Praticar" description="Os baralhos de flashcards do 学中文 no navegador.">
-  <h1><span class="zh">练习</span> Praticar</h1>
-  <p class="sub lead">
-    <b>Estudar</b> abre a sessão de repetição espaçada (FSRS): revisões vencidas e alguns cartões novos por dia.
-    <b>Folhear</b> mostra todos os cartões, com filtros, sem marcar nada.
-  </p>
+<Base title="Praticar" description="Os baralhos de flashcards no navegador, para folhear ou estudar com repetição espaçada.">
+  <p class="trilha"><a href={`${base}/`}>Início</a> › Praticar</p>
+  <div class="cabeca">
+    <div class="titulo-linha">
+      <h1>Praticar</h1>
+      <a class="botao-icone glossario" href={`${base}/praticar/glossario/`} aria-label="Glossário" title="Glossário">
+        <Icone nome="bookmark" />
+      </a>
+    </div>
+    <SeletorNivel contagens={cartoesPorNivel} class="seletor-praticar" />
+    <dl class="hoje" aria-label="Hoje, nos níveis marcados">
+      <div><dt>para revisar</dt><dd id="t-revisao">–</dd></div>
+      <div><dt>novos hoje</dt><dd id="t-novos">–</dd></div>
+      <div><dt>já vistos</dt><dd id="t-vistos">–</dd></div>
+    </dl>
+  </div>
 
-  <ul class="cards">
+  <h2>Baralhos</h2>
+  <ul class="baralhos">
     {baralhos.map((b) => {
-      const { zh, pt } = partesNome(b.nome);
+      const { pt } = partesNome(b.nome);
       return (
-        <li class="card" data-slug={b.slug}>
-            <span class="zh-grande">{zh}</span>
-            <span class="titulo">{pt}</span>
-            <span class="sub">
-              {fmt.format(b.cartoes)} cartões{b.cartoes !== b.notas && ` de ${fmt.format(b.notas)} notas`}
-            </span>
-            <span class="niveis">
-              {Object.entries(b.niveis).map(([n, q]) => (
-                <span class="nivel">HSK {n} · {fmt.format(q)}</span>
-              ))}
-            </span>
-            <span class="hoje sub" data-hoje>&nbsp;</span>
-            <span class="botoes">
-              <a class="botao primario" href={`${base}/praticar/${b.slug}/estudar/`}>Estudar</a>
-              <a class="botao" href={`${base}/praticar/${b.slug}/`}>Folhear</a>
-            </span>
+        <li class="card baralho" data-slug={b.slug} data-niveis={JSON.stringify(b.niveis)}>
+          <div class="amostra" aria-hidden="true">
+            {amostra(b.slug).map((a) => (
+              <span class="peca"><span class="peca-hz">{a.hanzi}</span><span class="peca-py">{a.pinyin}</span></span>
+            ))}
+          </div>
+          <h3>{pt}</h3>
+          <p class="sub conta"><span data-cartoes>{fmt.format(b.cartoes)}</span> cartões</p>
+          <p class="dia"><b>Hoje</b> <span data-hoje>&nbsp;</span></p>
+          <div class="botoes">
+            <a class="botao primario" href={`${base}/praticar/${b.slug}/estudar/`}>Estudar</a>
+            <a class="botao" href={`${base}/praticar/${b.slug}/`}>Folhear</a>
+          </div>
         </li>
       );
     })}
   </ul>
 
-  <h2 id="progresso">Progresso</h2>
-  <p>
-    O histórico de estudo fica só neste navegador, separado do Anki. Limpar os dados do site apaga tudo, por isso
-    exporte uma cópia de vez em quando; importar a cópia em outro aparelho continua de onde parou.
-  </p>
-  <p class="sub" id="resumo">&nbsp;</p>
-  <div class="botoes">
-    <button type="button" class="botao" id="exportar">Exportar progresso</button>
-    <label class="botao">Importar progresso<input type="file" accept="application/json,.json" id="importar" hidden /></label>
-    <button type="button" class="botao perigo" id="zerar">Apagar progresso</button>
-  </div>
-  <p class="sub" id="aviso" role="status"></p>
+  <section class="card progresso" id="progresso">
+    <h2>Progresso</h2>
+    <p class="sub">
+      O histórico de estudo fica só neste navegador, separado do Anki. Limpar os dados do site apaga tudo, por isso
+      exporte uma cópia de vez em quando.
+    </p>
+    <div class="botoes-progresso">
+      <button type="button" class="botao" id="exportar">Exportar</button>
+      <label class="botao">Importar<input type="file" accept="application/json,.json" id="importar" hidden /></label>
+      <button type="button" class="botao texto" id="zerar">Apagar progresso</button>
+    </div>
+    <p class="sub aviso" id="aviso" role="status"></p>
+  </section>
 </Base>
 
 <script>
   import { carregar, salvar, validar, contar, vazio, CHAVE } from '../../lib/srs';
+  import { lerNiveis, aoMudarNiveis } from '../../lib/niveis';
+  import { lerGlossario, salvarGlossario } from '../../lib/glossario';
   import type { Baralho } from '../../lib/baralhos';
 
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const aviso = document.getElementById('aviso')!;
   const n = (x: number) => x.toLocaleString('pt-BR');
+  const cache = new Map<string, Promise<Baralho>>();
+  const baixar = (slug: string) => {
+    if (!cache.has(slug)) cache.set(slug, fetch(`${base}/dados/baralhos/${slug}.json`).then((r) => r.json()));
+    return cache.get(slug)!;
+  };
 
   async function atualizar() {
     const p = carregar();
-    document.getElementById('resumo')!.textContent = p.revisoes.length
-      ? `${n(Object.keys(p.cartoes).length)} cartões já estudados, ${n(p.revisoes.length)} respostas no total.`
-      : 'Nenhum cartão estudado neste navegador ainda.';
-    for (const li of document.querySelectorAll<HTMLElement>('[data-slug]')) {
+    const niveis = lerNiveis();
+    let rev = 0, nov = 0, vis = 0;
+    await Promise.all([...document.querySelectorAll<HTMLElement>('[data-slug]')].map(async (li) => {
+      const porNivel = JSON.parse(li.dataset.niveis!) as Record<string, number>;
+      li.querySelector('[data-cartoes]')!.textContent = n([...niveis].reduce((t, k) => t + (porNivel[k] ?? 0), 0));
       try {
-        const b: Baralho = await fetch(`${base}/dados/baralhos/${li.dataset.slug}.json`).then((r) => r.json());
-        const c = contar(b, p);
-        li.querySelector('[data-hoje]')!.textContent =
-          `Hoje: ${n(c.revisao)} para revisar, ${n(c.novos)} novos · ${n(c.vistos)} de ${n(c.total)} já vistos`;
-      } catch { /* sem contagem: o cartão continua funcionando */ }
-    }
+        const c = contar(await baixar(li.dataset.slug!), p, niveis);
+        rev += c.revisao; nov += c.novos; vis += c.vistos;
+        li.querySelector('[data-hoje]')!.textContent = `${n(c.revisao)} revisão · ${n(c.novos)} novos`;
+      } catch { /* sem contagem: o card continua funcionando */ }
+    }));
+    document.getElementById('t-revisao')!.textContent = n(rev);
+    document.getElementById('t-novos')!.textContent = n(nov);
+    document.getElementById('t-vistos')!.textContent = n(vis);
   }
 
   document.getElementById('exportar')!.addEventListener('click', () => {
-    const p = carregar();
-    const blob = new Blob([JSON.stringify(p)], { type: 'application/json' });
+    const dado = { ...carregar(), glossario: lerGlossario() };
+    const blob = new Blob([JSON.stringify(dado)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `xuezhongwen-progresso-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `hanzicards-progresso-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    aviso.textContent = 'Progresso exportado.';
+    aviso.textContent = 'Progresso exportado, com o glossário.';
   });
 
   document.getElementById('importar')!.addEventListener('change', async (e) => {
     const arq = (e.target as HTMLInputElement).files?.[0];
     if (!arq) return;
     try {
-      const p = validar(JSON.parse(await arq.text()));
+      const bruto = JSON.parse(await arq.text());
+      const { glossario, ...resto } = bruto ?? {};
+      const p = validar(resto);
       const atual = carregar();
       if (atual.revisoes.length && !confirm(
         `Substituir o progresso deste navegador (${n(atual.revisoes.length)} respostas) pelo do arquivo (${n(p.revisoes.length)} respostas)?`)) return;
       salvar(p);
-      aviso.textContent = `Progresso importado: ${n(p.revisoes.length)} respostas.`;
+      if (Array.isArray(glossario)) salvarGlossario(glossario);
+      aviso.textContent = `Progresso importado: ${n(p.revisoes.length)} respostas${Array.isArray(glossario) ? ` e ${n(glossario.length)} cartões no glossário` : ''}.`;
       atualizar();
     } catch (err) {
       aviso.textContent = `Não foi possível importar: ${(err as Error).message}`;
@@ -105,29 +131,51 @@ const fmt = new Intl.NumberFormat('pt-BR');
   });
 
   document.getElementById('zerar')!.addEventListener('click', () => {
-    if (!confirm('Apagar todo o progresso de estudo deste navegador? Isso não pode ser desfeito; exporte antes se quiser guardar.')) return;
+    if (!confirm('Apagar todo o progresso de estudo deste navegador? Isso não pode ser desfeito; exporte antes se quiser guardar. O glossário continua.')) return;
     salvar(vazio());
     localStorage.removeItem(CHAVE);
     aviso.textContent = 'Progresso apagado.';
     atualizar();
   });
 
+  aoMudarNiveis(() => atualizar());
   atualizar();
 </script>
 
 <style>
-  .lead { font-size: 1.125rem; max-width: 60ch; }
-  .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .card { display: flex; flex-direction: column; gap: 4px; height: 100%; background: var(--card); border: 1px solid var(--line);
-    border-radius: 12px; padding: 20px; color: var(--text); }
-  .hoje { font-size: 0.8125rem; margin-top: 8px; min-height: 2.6em; }
-  .botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .botao { font: inherit; font-size: 0.9375rem; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; cursor: pointer; min-height: 40px; }
-  .botao:hover { border-color: var(--accent); }
-  .botao.primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
-  .titulo { font-size: 1.125rem; font-weight: 700; }
-  .niveis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .nivel { font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .cabeca { display: grid; grid-template-columns: auto minmax(280px, 380px) auto; gap: 24px 40px; align-items: end; justify-content: space-between; }
+  .titulo-linha { display: flex; align-items: center; gap: 12px; }
+  .titulo-linha h1 { margin: 0; }
+  .hoje { display: grid; grid-template-columns: repeat(3, auto); gap: 24px; margin: 0; text-align: center; }
+  .hoje dt { font-size: 0.875rem; color: var(--text-sub); }
+  .hoje dd { margin: 0; font-size: 1.25rem; font-weight: 700; }
+
+  .baralhos { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .baralho { padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+  .amostra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .peca { display: flex; flex-direction: column; align-items: center; padding: 6px 0 4px; border: 1px solid var(--line); border-radius: 12px; }
+  .peca-hz { font-size: 1.75rem; line-height: 1.2; }
+  .peca-py { font-size: 0.6875rem; color: var(--text-sub); }
+  .baralho h3 { font-size: 1.5rem; margin: 0; }
+  .conta { font-size: 0.875rem; margin: 0 0 8px; }
+  .dia { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8125rem; color: var(--accent); margin: 0 0 12px; }
+  .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+
+  .progresso { margin-top: 32px; padding: 24px; }
+  .progresso h2 { margin: 0 0 8px; }
+  .progresso .sub { max-width: 70ch; }
+  .botoes-progresso { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+  .aviso { margin: 8px 0 0; font-size: 0.875rem; }
+
+  @media (max-width: 960px) {
+    .cabeca { grid-template-columns: 1fr; align-items: stretch; }
+    .titulo-linha { justify-content: space-between; }
+    .hoje { grid-template-columns: repeat(3, 1fr); }
+    .baralhos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .baralhos { grid-template-columns: 1fr; }
+    .botoes-progresso { display: grid; grid-template-columns: 1fr 1fr; }
+    .botoes-progresso .texto { grid-column: 1 / -1; }
+  }
 </style>

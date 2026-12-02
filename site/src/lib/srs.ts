@@ -18,7 +18,6 @@ type CartaoFsrs = Record<string, unknown> & { dueAt: Date | string; lastReviewAt
 
 export interface Ajustes {
   novosPorDia: number;
-  nivelMaximo: number;
 }
 
 export interface Progresso {
@@ -30,7 +29,7 @@ export interface Progresso {
   revisoes: [string, Nota, number][];
 }
 
-const AJUSTES_PADRAO: Ajustes = { novosPorDia: 20, nivelMaximo: 3 };
+const AJUSTES_PADRAO: Ajustes = { novosPorDia: 20 };
 
 export function vazio(): Progresso {
   return { versao: VERSAO, ajustes: { ...AJUSTES_PADRAO }, cartoes: {}, revisoes: [] };
@@ -89,8 +88,9 @@ export interface Fila {
   novos: Cartao[];
 }
 
-/** Monta a fila de um baralho. Irmãos (义 e 音 do mesmo caractere) não entram como novos no mesmo dia. */
-export function montarFila(b: Baralho, p: Progresso, agora = Date.now()): Fila {
+/** Monta a fila de um baralho com os níveis escolhidos no seletor.
+ *  Irmãos (义 e 音 do mesmo caractere) não entram como novos no mesmo dia. */
+export function montarFila(b: Baralho, p: Progresso, niveis: Set<number>, agora = Date.now()): Fila {
   const hoje = inicioDoDia(agora);
   const notasHoje = new Set<string>();
   const ids = new Set(b.cartoes.map((c) => c.id));
@@ -105,8 +105,8 @@ export function montarFila(b: Baralho, p: Progresso, agora = Date.now()): Fila {
   const fila: Fila = { revisao: [], aprendendo: [], novos: [] };
   const vagas = Math.max(0, p.ajustes.novosPorDia - novosHoje);
   for (const c of b.cartoes) {
-    const nivel = b.notas[c.nota].nivel ?? 0;
-    if (nivel > p.ajustes.nivelMaximo) continue;
+    const nivel = b.notas[c.nota].nivel;
+    if (nivel !== null && !niveis.has(nivel)) continue;
     const estado = p.cartoes[c.id];
     if (!estado) {
       if (fila.novos.length < vagas && !notasHoje.has(c.nota)) {
@@ -183,8 +183,9 @@ export async function responder(c: Cartao, nota: Nota, p: Progresso, fila: Fila,
 }
 
 /** Contagens para o painel: quantos vencidos e novos disponíveis hoje. */
-export function contar(b: Baralho, p: Progresso) {
-  const f = montarFila(b, p);
-  const vistos = b.cartoes.filter((c) => p.cartoes[c.id]).length;
-  return { revisao: f.revisao.length + f.aprendendo.length, novos: f.novos.length, vistos, total: b.cartoes.length };
+export function contar(b: Baralho, p: Progresso, niveis: Set<number>) {
+  const f = montarFila(b, p, niveis);
+  const doNivel = b.cartoes.filter((c) => { const n = b.notas[c.nota].nivel; return n === null || niveis.has(n); });
+  const vistos = doNivel.filter((c) => p.cartoes[c.id]).length;
+  return { revisao: f.revisao.length + f.aprendendo.length, novos: f.novos.length, vistos, total: doNivel.length };
 }

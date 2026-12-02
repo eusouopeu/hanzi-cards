@@ -47,6 +47,39 @@ export function indiceBaralhos(): ResumoBaralho[] {
   return (JSON.parse(readFileSync(caminho, 'utf-8')) as { baralhos: ResumoBaralho[] }).baralhos;
 }
 
+function lerBaralho(slug: string): Baralho {
+  return JSON.parse(readFileSync(resolve(process.cwd(), `public/dados/baralhos/${slug}.json`), 'utf-8'));
+}
+
+const limpar = (s = '') => s.replace(/<[^>]+>|\[sound:[^\]]+\]/g, '').trim();
+
+/** Os primeiros cartões do baralho, na ordem planejada, para a amostra do card em Praticar. */
+export function amostra(slug: string, quantos = 3): { hanzi: string; pinyin: string }[] {
+  const b = lerBaralho(slug);
+  const vistas = new Set<string>();
+  const out: { hanzi: string; pinyin: string }[] = [];
+  for (const c of [...b.cartoes].sort((x, y) => x.due - y.due)) {
+    if (vistas.has(c.nota)) continue;
+    vistas.add(c.nota);
+    const k = b.notas[c.nota].campos;
+    const hanzi = limpar(k.Hanzi || k.Radical || k.Chave || '');
+    if (!hanzi || hanzi.length > 2) continue;
+    out.push({ hanzi, pinyin: limpar(k.Pinyin || k.Nome).split(/[,，]/)[0] });
+    if (out.length === quantos) break;
+  }
+  return out;
+}
+
+/** Notas por nível HSK, para as contagens da página Baixar. */
+export function notasPorNivel(slug: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const n of Object.values(lerBaralho(slug).notas)) {
+    const k = String(n.nivel ?? 0);
+    out[k] = (out[k] ?? 0) + 1;
+  }
+  return out;
+}
+
 /** "2 汉字 · Caracteres" -> { zh: "汉字", pt: "Caracteres" } */
 export function partesNome(nome: string): { zh: string; pt: string } {
   const [, resto] = nome.split(/^\d+ /);

@@ -2,6 +2,7 @@
 :root {
   --purple-50: #FAF5FF;
   --purple-100: #F3E8FF;
+  --purple-200: #E9D5FF;
   --purple-300: #D8B4FE;
   --purple-400: #C084FC;
   --purple-500: #A855F7;
@@ -20,27 +21,49 @@
   /* Papéis usados pelas páginas */
   --bg: var(--purple-50);
   --card: var(--surface-card);
+  --soft: var(--surface-soft);
   --text: var(--ink);
   --text-sub: var(--muted);
   --accent: var(--purple-700);
   --accent-soft: var(--purple-100);
+  --accent-line: var(--purple-300);
   --on-accent: #FFFFFF;
   --line: var(--border);
+  --sombra: 0 8px 24px rgba(89, 33, 140, 0.14);
 
   --font: 'Noto Sans SC', system-ui, 'PingFang SC', sans-serif;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-/* Modo escuro: fora da paleta dos slides; mantém o roxo como destaque. */
+/* Modo escuro: fora da paleta dos slides; mantém o roxo como destaque.
+   Vale quando o sistema pede escuro (sem escolha no botão) ou quando o botão escolheu escuro. */
+:root[data-tema='escuro'] {
+  --bg: #14111A;
+  --card: #1E1A26;
+  --soft: #191521;
+  --text: #ECE9F1;
+  --text-sub: #A1A1AA;
+  --accent: var(--purple-400);
+  --accent-soft: #2A2236;
+  --accent-line: #4C3A66;
+  --on-accent: #14111A;
+  --line: #2F2A38;
+  --sombra: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema='claro']) {
     --bg: #14111A;
     --card: #1E1A26;
+    --soft: #191521;
     --text: #ECE9F1;
     --text-sub: #A1A1AA;
     --accent: var(--purple-400);
     --accent-soft: #2A2236;
+    --accent-line: #4C3A66;
     --on-accent: #14111A;
     --line: #2F2A38;
+    --sombra: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
   }
 }

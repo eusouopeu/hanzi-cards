@@ -3,22 +3,21 @@ import '@fontsource/noto-sans-sc/400.css';
 import '@fontsource/noto-sans-sc/700.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import Icone from '../components/Icone.astro';
 
 interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Estudos de mandarim e da China: análises, flashcards e downloads.' } = Astro.props;
+const { title, description = 'Estudos de mandarim: análises do vocabulário do HSK, flashcards e downloads.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
-  { href: `${base}/`, label: '首页', pt: 'Início' },
-  { href: `${base}/analises/`, label: '分析', pt: 'Análises' },
-  { href: `${base}/praticar/`, label: '练习', pt: 'Praticar' },
-  { href: `${base}/baixar/`, label: '下载', pt: 'Baixar' },
-  { href: `${base}/sobre/`, label: '关于', pt: 'Sobre' },
-];
+  { href: `${base}/`, rotulo: 'Análises', icone: 'analises', ativo: (p: string) => p === base || p.startsWith(`${base}/analises`) },
+  { href: `${base}/praticar/`, rotulo: 'Praticar', icone: 'praticar', ativo: (p: string) => p.startsWith(`${base}/praticar`) },
+  { href: `${base}/baixar/`, rotulo: 'Baixar', icone: 'baixar', ativo: (p: string) => p.startsWith(`${base}/baixar`) },
+  { href: `${base}/sobre/`, rotulo: 'Sobre', icone: 'sobre', ativo: (p: string) => p.startsWith(`${base}/sobre`) },
+] as const;
 const path = Astro.url.pathname.replace(/\/$/, '');
-const ativo = (href: string) => { const h = href.replace(/\/$/, ''); return h === base ? path === base : path.startsWith(h); };
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -27,40 +26,95 @@ const ativo = (href: string) => { const h = href.replace(/\/$/, ''); return h ==
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <title>{title === '学中文' ? title : `${title} · 学中文`}</title>
+    <title>{`${title} · HanziCards`}</title>
+    <script is:inline>
+      // Tema escolhido no botão; sem escolha, segue o sistema. Roda antes da pintura para não piscar.
+      try { const t = localStorage.getItem('xzw:tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+    </script>
   </head>
   <body>
     <header class="topo">
       <div class="container topo-linha">
-        <a class="marca" href={`${base}/`}>学中文</a>
-        <nav aria-label="Principal">
+        <a class="marca" href={`${base}/`}>HanziCards</a>
+        <nav class="nav-topo" aria-label="Principal">
           {nav.map((item) => (
-            <a href={item.href} aria-current={ativo(item.href) ? 'page' : undefined}>
-              <span class="zh">{item.label}</span> {item.pt}
-            </a>
+            <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined}>{item.rotulo}</a>
           ))}
         </nav>
+        <button type="button" class="botao-icone tema" id="tema" aria-label="Alternar tema claro e escuro">
+          <span class="lua"><Icone nome="lua" /></span>
+          <span class="sol"><Icone nome="sol" /></span>
+        </button>
       </div>
     </header>
     <main class="container">
       <slot />
     </main>
-    <footer class="container rodape">
-      <p class="sub">
-        Dados, scripts e specs em
-        <a href="https://github.com/eusouopeu/hanzi-cards">github.com/eusouopeu/hanzi-cards</a>.
-      </p>
+    <footer class="rodape">
+      <div class="container rodape-linha">
+        <a class="marca" href={`${base}/`}>HanziCards</a>
+        <p class="sub">
+          Dados, scripts e specs em{' '}
+          <a href="https://github.com/eusouopeu/hanzi-cards">github.com/eusouopeu/hanzi-cards</a>
+        </p>
+      </div>
     </footer>
+    <nav class="nav-baixo" aria-label="Principal">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined} aria-label={item.rotulo} title={item.rotulo}>
+          <Icone nome={item.icone} />
+        </a>
+      ))}
+    </nav>
+    <script>
+      const raiz = document.documentElement;
+      const escuroSistema = matchMedia('(prefers-color-scheme: dark)');
+      const escuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : escuroSistema.matches;
+      document.getElementById('tema')!.addEventListener('click', () => {
+        const novo = escuro() ? 'claro' : 'escuro';
+        raiz.dataset.tema = novo;
+        try { localStorage.setItem('xzw:tema', novo); } catch { /* sem armazenamento: vale só nesta página */ }
+      });
+    </script>
   </body>
 </html>
 
 <style>
-  .topo { border-bottom: 1px solid var(--line); background: var(--card); }
-  .topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
-  .marca { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--accent); }
-  nav { display: flex; gap: 16px; }
-  nav a { text-decoration: none; color: var(--text-sub); padding: 4px 0; border-bottom: 2px solid transparent; }
-  nav a[aria-current='page'] { color: var(--accent); border-bottom-color: var(--accent); }
-  main { padding-top: 40px; padding-bottom: 40px; }
-  .rodape { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 32px; font-size: 0.875rem; }
+  .topo-linha { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+  .marca { font-weight: 700; font-size: 1.5rem; text-decoration: none; color: var(--accent); letter-spacing: -0.01em; }
+  .nav-topo { display: flex; gap: 4px; margin-left: auto; }
+  .nav-topo a { text-decoration: none; color: var(--text-sub); padding: 6px 14px; border-radius: 999px; font-size: 0.9375rem; }
+  .nav-topo a:hover { color: var(--text); }
+  .nav-topo a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
+  .tema .sol { display: none; }
+  :global(:root[data-tema='escuro']) .tema .lua { display: none; }
+  :global(:root[data-tema='escuro']) .tema .sol { display: inline-flex; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-tema='claro'])) .tema .lua { display: none; }
+    :global(:root:not([data-tema='claro'])) .tema .sol { display: inline-flex; }
+  }
+  .tema span { display: inline-flex; }
+
+  main { padding-top: 32px; padding-bottom: 72px; }
+  .rodape { border-top: 1px solid var(--line); }
+  .rodape-linha { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 32px; }
+  .rodape .marca { font-size: 1rem; }
+  .rodape p { margin: 0; font-size: 0.875rem; }
+
+  /* Barra inferior flutuante: só no celular, no lugar do menu de cima. */
+  .nav-baixo { display: none; }
+  @media (max-width: 720px) {
+    .topo-linha { min-height: 60px; }
+    .nav-topo { display: none; }
+    .tema { margin-left: auto; }
+    main { padding-top: 20px; padding-bottom: 48px; }
+    .rodape-linha { padding-bottom: 112px; }
+    .nav-baixo {
+      display: flex; gap: 4px; padding: 6px; position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--sombra);
+    }
+    .nav-baixo a { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 44px; border-radius: 999px; color: var(--text-sub); }
+    .nav-baixo a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
+    .nav-baixo a[aria-current='page'] :global(.icone) { stroke-width: 2; }
+  }
 </style>

@@ -1,0 +1,65 @@
+---
+// Seletor de níveis HSK (seleção independente). Com "contagens", mostra quantos cartões os níveis marcados somam.
+interface Props { contagens?: Record<string, number>; unidade?: string; class?: string }
+const { contagens, unidade = 'no total', class: classe } = Astro.props;
+---
+<div class:list={['seletor', classe]} data-seletor data-contagens={contagens ? JSON.stringify(contagens) : undefined}>
+  <div class="seletor-topo">
+    <span class="rotulo" id="seletor-rotulo">HSK</span>
+    {contagens && <span class="total"><b data-total>–</b> <span class="sub">{unidade}</span></span>}
+  </div>
+  <div class="niveis" role="group" aria-labelledby="seletor-rotulo">
+    {[1, 2, 3, 4, 5, 6].map((n) => (
+      <button type="button" data-nivel={n} aria-pressed="true" aria-label={`HSK ${n}`}>{n}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { lerNiveis, salvarNiveis, aoMudarNiveis } from '../lib/niveis';
+
+  const fmt = new Intl.NumberFormat('pt-BR');
+  function pintar(s: Set<number>) {
+    for (const raiz of document.querySelectorAll<HTMLElement>('[data-seletor]')) {
+      for (const b of raiz.querySelectorAll<HTMLButtonElement>('[data-nivel]')) {
+        const on = s.has(Number(b.dataset.nivel));
+        b.setAttribute('aria-pressed', String(on));
+        b.disabled = on && s.size === 1;
+        b.title = b.disabled ? 'Pelo menos um nível fica marcado' : '';
+      }
+      const total = raiz.querySelector('[data-total]');
+      if (total && raiz.dataset.contagens) {
+        const c = JSON.parse(raiz.dataset.contagens) as Record<string, number>;
+        total.textContent = fmt.format([...s].reduce((t, n) => t + (c[n] ?? 0), 0));
+      }
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-seletor] [data-nivel]');
+    if (!b) return;
+    const s = lerNiveis();
+    const n = Number(b.dataset.nivel);
+    if (s.has(n)) { if (s.size > 1) s.delete(n); } else s.add(n);
+    salvarNiveis(s);
+  });
+  aoMudarNiveis(pintar);
+  pintar(lerNiveis());
+</script>
+
+<style>
+  .seletor { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .seletor-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .rotulo { font-weight: 700; }
+  .total { font-size: 0.875rem; white-space: nowrap; }
+  .niveis { display: flex; gap: 6px; }
+  .niveis button {
+    font: inherit; font-weight: 700; font-size: 0.9375rem; min-width: 44px; height: 36px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--accent-line); background: var(--card); color: var(--accent); transition: background 0.15s, border-color 0.15s;
+  }
+  .niveis button:hover { border-color: var(--accent); }
+  .niveis button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .niveis button:disabled { cursor: not-allowed; }
+  @media (max-width: 720px) {
+    .niveis button { flex: 1; min-width: 0; padding: 0; }
+  }
+</style>

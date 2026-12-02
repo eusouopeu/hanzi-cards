@@ -1,34 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import { fontesBrutas, dataPorExtenso } from '../lib/hub';
+import { fontesBrutas } from '../lib/hub';
 
-const fontes = fontesBrutas();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Fontes agrupadas por repositório do GitHub, com nome legível; a lista vem de _dados/brutos/MANIFESTO.json.
+const NOMES: Record<string, { nome: string; descricao: string }> = {
+  'drkameleon/complete-hsk-vocabulary': { nome: 'Lista HSK 2.0 e 3.0', descricao: 'Vocabulário completo do HSK, com o nível de cada palavra nas duas versões do exame.' },
+  'clem109/hsk-vocabulary': { nome: 'Palavras do HSK 2.0 por nível', descricao: 'As listas de palavras dos níveis 1 a 6.' },
+  'skishore/makemeahanzi': { nome: 'Make Me a Hanzi', descricao: 'Etimologia, radicais, decomposição e traços de cada caractere.' },
+  'shengdoushi/common-standard-chinese-characters-table': { nome: '通用规范汉字表', descricao: 'Tabela oficial de caracteres de uso comum (2013), nível 1.' },
+};
+const grupos = new Map<string, { repo: string; licenca: string }>();
+for (const f of fontesBrutas()) {
+  const repo = f.url.split('/').slice(3, 5).join('/');
+  if (!grupos.has(repo)) grupos.set(repo, { repo, licenca: f.licenca.replace(/\s*\(ver repositório\)/, '') });
+}
+const fontes = [...grupos.values()].map((g) => ({ ...g, ...(NOMES[g.repo] ?? { nome: g.repo, descricao: '' }) }));
 ---
-<Base title="Sobre" description="Fontes, licenças e como os dados do site são gerados.">
-  <h1><span class="zh">关于</span> Sobre</h1>
-  <p class="sub lead">Como o conteúdo do site é produzido e de onde vêm os dados.</p>
+<Base title="Sobre" description="De onde vêm os dados, as imagens e o áudio do site.">
+  <p class="trilha"><a href={`${base}/`}>Início</a> › Sobre</p>
+  <h1>Sobre</h1>
+  <p class="lead">De onde vêm os dados, as imagens e o áudio do site.</p>
 
-  <h2>Como os dados são gerados</h2>
-  <p>
-    Cada número, tabela e cartão sai de um script numerado do repositório, que grava um log com as fontes lidas e o
-    SHA-256 de cada uma. As análises viram planilhas com fórmulas; os flashcards, arquivos TSV que geram o pacote do
-    Anki. O site só lê esses arquivos no momento da publicação: nada é digitado à mão.
-  </p>
-
-  <h2>Fontes brutas</h2>
-  <p class="sub">Lista lida de <code>_dados/brutos/MANIFESTO.json</code>.</p>
+  <h2>Fontes</h2>
   <div class="tabela">
     <table>
-      <thead>
-        <tr><th>Fonte</th><th>Descrição</th><th>Licença</th><th>Baixada em</th></tr>
-      </thead>
+      <thead><tr><th>Fonte</th><th>Descrição</th><th>Licença</th></tr></thead>
       <tbody>
         {fontes.map((f) => (
           <tr>
-            <td><a href={f.url}>{f.arquivo}</a></td>
+            <td><a href={`https://github.com/${f.repo}`}>{f.nome}</a></td>
             <td>{f.descricao}</td>
             <td>{f.licenca}</td>
-            <td class="data">{dataPorExtenso(f.baixado_em)}</td>
           </tr>
         ))}
       </tbody>
@@ -36,19 +39,19 @@ const fontes = fontesBrutas();
   </div>
 
   <h2>Imagens e áudio</h2>
-  <p>
-    Imagens só com licença livre (Wikimedia Commons, OpenMoji) e crédito no arquivo de créditos de cada produto.
-    O áudio dos cartões é gerado por síntese de voz neural.
+  <p class="texto">
+    Imagens só com licença livre (Wikimedia Commons, OpenMoji), com o crédito de cada uma no arquivo de créditos que
+    acompanha o pacote. O áudio dos cartões é gerado por síntese de voz neural.
   </p>
 </Base>
 
 <style>
-  .lead { font-size: 1.125rem; }
-  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-  table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
-  th { font-weight: 700; background: var(--accent-soft); }
+  .lead { margin-top: 12px; }
+  .texto { max-width: 70ch; }
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  th { font-size: 0.875rem; color: var(--text-sub); font-weight: 700; }
   tbody tr:last-child td { border-bottom: 0; }
-  td.data { white-space: nowrap; }
-  code { font-size: 0.875em; }
+  td:first-child { white-space: nowrap; font-weight: 700; }
 </style>

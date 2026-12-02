@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Modos from '../../components/Modos.astro';
+import Icone from '../../components/Icone.astro';
+import '../../styles/pratica.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Glossário" description="Os cartões que você salvou, de todos os baralhos.">
+  <p class="trilha"><a href={`${base}/praticar/`}>Praticar</a> › Glossário</p>
+  <div class="cabeca-pratica">
+    <h1>Glossário</h1>
+    <Modos atual="glossario" />
+  </div>
+  <p class="lead">Os cartões que você salvou, de todos os baralhos.</p>
+
+  <ul class="lista" id="lista" aria-live="polite"></ul>
+  <div class="vazio card" id="vazio" hidden>
+    <span class="vazio-icone"><Icone nome="bookmark" /></span>
+    <p>Nenhum cartão salvo ainda. Em Folhear ou Estudar, toque no marcador do cartão para guardá-lo aqui.</p>
+    <a class="botao primario" href={`${base}/praticar/`}>Ir para os baralhos</a>
+  </div>
+  <template id="marcador"><Icone nome="bookmark" cheio /></template>
+</Base>
+
+<script>
+  import { lerGlossario, salvarGlossario, aoMudarGlossario, type ItemGlossario } from '../../lib/glossario';
+  import { hrefNota } from '../../lib/ligar';
+
+  const lista = document.getElementById('lista')!;
+  const vazio = document.getElementById('vazio')!;
+  const marcador = (document.getElementById('marcador') as HTMLTemplateElement).content;
+  const nomeBaralho = (b: string) => b.split(' · ')[1] ?? b.replace(/^\d+ /, '');
+
+  function linha(it: ItemGlossario) {
+    const li = document.createElement('li');
+    li.className = 'item';
+    const a = document.createElement('a');
+    a.className = 'item-link';
+    a.href = hrefNota(it.slug, it.nota);
+    const topo = document.createElement('span');
+    topo.className = 'item-topo';
+    const hz = Object.assign(document.createElement('span'), { className: 'item-hz', textContent: it.hanzi });
+    hz.lang = 'zh-Hans';
+    const py = Object.assign(document.createElement('span'), { className: 'item-py', textContent: it.pinyin });
+    const chip = Object.assign(document.createElement('span'), { className: 'selo', textContent: nomeBaralho(it.baralho) });
+    topo.append(hz, py, chip);
+    const tr = Object.assign(document.createElement('span'), { className: 'item-tr sub', textContent: it.traducao });
+    a.append(topo, tr);
+    const rem = document.createElement('button');
+    rem.type = 'button';
+    rem.className = 'botao-icone remover';
+    rem.setAttribute('aria-label', `Remover ${it.hanzi} do glossário`);
+    rem.title = 'Remover do glossário';
+    rem.append(marcador.cloneNode(true));
+    rem.addEventListener('click', () => salvarGlossario(lerGlossario().filter((x) => x.nota !== it.nota)));
+    li.append(a, rem);
+    return li;
+  }
+
+  function pintar() {
+    const itens = lerGlossario().sort((x, y) => y.salvo - x.salvo);
+    lista.replaceChildren(...itens.map(linha));
+    vazio.hidden = itens.length > 0;
+    lista.hidden = itens.length === 0;
+  }
+
+  aoMudarGlossario(pintar);
+  pintar();
+</script>
+
+<style>
+  .lead { margin-top: 16px; }
+  .lista { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; max-width: 760px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  :global(.item) { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-top: 1px solid var(--line); }
+  :global(.item:first-child) { border-top: 0; }
+  :global(.item-link) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }
+  :global(.item-link:hover .item-hz) { color: var(--accent); }
+  :global(.item-topo) { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  :global(.item-hz) { font-size: 1.75rem; line-height: 1.2; }
+  :global(.item-py) { color: var(--purple-500); font-weight: 700; }
+  :global(.item-topo .selo) { margin-left: auto; }
+  :global(.item-tr) { font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.remover) { color: var(--accent); }
+  :global(.remover .icone) { fill: currentColor; }
+  .vazio { margin-top: 24px; padding: 32px 24px; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .vazio[hidden], .lista[hidden] { display: none; }
+  .vazio p { margin: 0; }
+  .vazio-icone { color: var(--accent); }
+</style>

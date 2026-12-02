@@ -1,21 +1,40 @@
 ---
-// Abas entre folhear e estudar um baralho.
-interface Props { slug: string; atual: 'folhear' | 'estudar' }
+// Abas da prática: folhear e estudar um baralho, e o glossário (de todos os baralhos).
+// Sem "slug" (no glossário), Folhear e Estudar levam ao último baralho aberto neste navegador.
+interface Props { slug?: string; atual: 'folhear' | 'estudar' | 'glossario' }
 const { slug, atual } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const s = slug ?? 'caracteres';
 const abas = [
-  { id: 'estudar', rotulo: 'Estudar', href: `${base}/praticar/${slug}/estudar/` },
-  { id: 'folhear', rotulo: 'Folhear', href: `${base}/praticar/${slug}/` },
+  { id: 'folhear', rotulo: 'Folhear', href: `${base}/praticar/${s}/` },
+  { id: 'estudar', rotulo: 'Estudar', href: `${base}/praticar/${s}/estudar/` },
+  { id: 'glossario', rotulo: 'Glossário', href: `${base}/praticar/glossario/` },
 ];
 ---
-<nav class="modos" aria-label="Modo">
+<nav class="modos" aria-label="Modo" data-modos data-slug={slug}>
   {abas.map((a) => (
-    <a href={a.href} aria-current={a.id === atual ? 'page' : undefined}>{a.rotulo}</a>
+    <a href={a.href} data-aba={a.id} aria-current={a.id === atual ? 'page' : undefined}>{a.rotulo}</a>
   ))}
 </nav>
 
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-modos]');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  try {
+    if (nav?.dataset.slug) localStorage.setItem('xzw:ultimo', nav.dataset.slug);
+    else if (nav) {
+      const ultimo = localStorage.getItem('xzw:ultimo');
+      if (ultimo && /^[a-z-]+$/.test(ultimo)) {
+        nav.querySelector<HTMLAnchorElement>('[data-aba=folhear]')!.href = `${base}/praticar/${ultimo}/`;
+        nav.querySelector<HTMLAnchorElement>('[data-aba=estudar]')!.href = `${base}/praticar/${ultimo}/estudar/`;
+      }
+    }
+  } catch { /* sem armazenamento: ficam os links padrão */ }
+</script>
+
 <style>
-  .modos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); margin: 8px 0 0; }
-  .modos a { padding: 6px 16px; border-radius: 8px; text-decoration: none; color: var(--text-sub); font-size: 0.9375rem; }
-  .modos a[aria-current='page'] { background: var(--accent); color: var(--on-accent); }
+  .modos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .modos a { padding: 6px 16px; border-radius: 999px; text-decoration: none; color: var(--text-sub); font-size: 0.9375rem; }
+  .modos a:hover { color: var(--text); }
+  .modos a[aria-current='page'] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 </style>

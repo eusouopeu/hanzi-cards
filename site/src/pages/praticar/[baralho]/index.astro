@@ -2,14 +2,17 @@
 import Base from '../../../layouts/Base.astro';
 import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../../lib/baralhos';
 import Modos from '../../../components/Modos.astro';
+import SeletorNivel from '../../../components/SeletorNivel.astro';
+import Icone from '../../../components/Icone.astro';
 import '../../../styles/cartao.css';
+import '../../../styles/pratica.css';
 
 export function getStaticPaths() {
   return indiceBaralhos().map((b) => ({ params: { baralho: b.slug }, props: { b } }));
 }
 
 const { b } = Astro.props as { b: ResumoBaralho };
-const { zh, pt } = partesNome(b.nome);
+const { pt } = partesNome(b.nome);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Sub-baralhos agrupados pelo primeiro nível ("部首 · Por radical::口 口字旁" fica no grupo "部首 · Por radical").
@@ -20,16 +23,18 @@ for (const s of b.subbaralhos) {
   lista.push({ valor: s.nome, rotulo: resto.length ? resto.join(' › ') : s.nome, cartoes: s.cartoes });
   grupos.set(resto.length ? grupo : '', lista);
 }
-const niveis = Object.keys(b.niveis);
 ---
 <Base title={`${pt} · Praticar`} description={`Folhear o baralho ${b.nome}.`}>
-  <p class="voltar"><a href={`${base}/praticar/`}>← Baralhos</a></p>
-  <h1><span class="zh">{zh}</span> {pt}</h1>
-  <Modos slug={b.slug} atual="folhear" />
+  <p class="trilha"><a href={`${base}/praticar/`}>Praticar</a> › {pt}</p>
+  <div class="cabeca-pratica">
+    <h1>{pt}</h1>
+    <Modos slug={b.slug} atual="folhear" />
+  </div>
 
   <details class="painel" id="painel" open>
   <summary>Filtros e opções</summary>
-  <form class="filtros" id="filtros" data-slug={b.slug} onsubmit="return false">
+  <SeletorNivel class="seletor-filtros" />
+  <form class="filtros" id="filtros" data-slug={b.slug} data-nome={b.nome} onsubmit="return false">
     <label class="campo">
       <span>Sub-baralho</span>
       <select name="sub">
@@ -49,14 +54,6 @@ const niveis = Object.keys(b.niveis);
       <input name="q" type="search" placeholder="hanzi, pinyin ou tradução" autocomplete="off" />
     </label>
     <fieldset class="campo">
-      <legend>Nível</legend>
-      <div class="chips">
-        {niveis.map((n) => (
-          <label class="chip"><input type="checkbox" name="nivel" value={n} checked={Number(n) <= 3} /> HSK {n}</label>
-        ))}
-      </div>
-    </fieldset>
-    <fieldset class="campo">
       <legend>Opções</legend>
       <div class="chips">
         <label class="chip"><input type="checkbox" name="aleatorio" /> Embaralhar</label>
@@ -70,6 +67,9 @@ const niveis = Object.keys(b.niveis);
   <section class="mesa" aria-live="polite">
     <p class="contador sub" id="contador">Carregando…</p>
     <div class="cartao-caixa" id="caixa" tabindex="0" role="button" aria-label="Virar cartão">
+      <button type="button" class="salvar" id="salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário">
+        <Icone nome="bookmark" />
+      </button>
       <div class="cartao" id="cartao"></div>
     </div>
     <div class="acoes">
@@ -77,13 +77,16 @@ const niveis = Object.keys(b.niveis);
       <button type="button" id="virar" class="primario">Virar</button>
       <button type="button" id="proximo" aria-label="Próximo cartão"><span class="rot">Próximo </span>→</button>
     </div>
-    <p class="atalhos sub">Espaço vira · ← → andam</p>
+    <p class="atalhos sub">Espaço vira o cartão · ← → trocam de cartão</p>
   </section>
 </Base>
 
 <script>
   import type { Baralho, Cartao } from '../../../lib/baralhos';
   import { frente, verso, textoBusca, normalizar } from '../../../lib/cartao';
+  import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
+  import { carregarLigacoes, ligar } from '../../../lib/ligar';
+  import { itemDaNota, alternarGlossario, noGlossario, aoMudarGlossario } from '../../../lib/glossario';
 
   const form = document.getElementById('filtros') as HTMLFormElement;
   const caixa = document.getElementById('caixa')!;
@@ -129,12 +132,12 @@ const niveis = Object.keys(b.niveis);
     const d = new FormData(form);
     const sub = String(d.get('sub') ?? '');
     const q = normalizar(String(d.get('q') ?? ''));
-    const niveis = new Set(d.getAll('nivel').map(String));
+    const niveis = lerNiveis();
     document.body.classList.toggle('so-imagem', d.has('soImagem'));
     lista = baralho.cartoes.filter((c) => {
       const n = baralho.notas[c.nota];
       if (sub && !(sub.endsWith('::') ? c.sub.startsWith(sub) : c.sub === sub)) return false;
-      if (!niveis.has(String(n.nivel))) return false;
+      if (n.nivel !== null && !niveis.has(n.nivel)) return false;
       if (q && !busca.get(c.nota)!.includes(q)) return false;
       return true;
     });
@@ -153,8 +156,10 @@ const niveis = Object.keys(b.niveis);
     const c = lista[pos];
     const n = baralho.notas[c.nota];
     cartaoEl.innerHTML = virado ? verso(n, c) : frente(n, c);
+    if (virado) carregarLigacoes().then((m) => { if (lista[pos] === c && virado) ligar(cartaoEl, m, c.nota); });
+    pintarSalvar();
     const tipo = c.cartao === 'Reconhecer' || c.cartao === 'Lacuna' ? '' : ` · ${c.cartao}`;
-    contador.textContent = `${pos + 1} de ${lista.length}${tipo} · ${c.sub.replaceAll('::', ' › ')}`;
+    contador.textContent = `${pos + 1} / ${lista.length}${tipo} · ${c.sub.replaceAll('::', ' › ')}`;
     document.getElementById('virar')!.textContent = virado ? 'Ver frente' : 'Virar';
     if (virado && new FormData(form).has('som')) {
       const primeiro = cartaoEl.querySelector<HTMLButtonElement>('.audio .som');
@@ -168,12 +173,48 @@ const niveis = Object.keys(b.niveis);
     mostrar(false);
   }
 
+  function pintarSalvar() {
+    const c = lista[pos];
+    const on = !!c && noGlossario(c.nota);
+    const b = document.getElementById('salvar')!;
+    b.hidden = !c;
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', on ? 'Remover do glossário' : 'Salvar no glossário');
+    b.title = b.getAttribute('aria-label')!;
+  }
+  document.getElementById('salvar')!.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const c = lista[pos];
+    if (!c) return;
+    alternarGlossario(itemDaNota(baralho.slug, form.dataset.nome!, c.nota, baralho.notas[c.nota]));
+  });
+  aoMudarGlossario(pintarSalvar);
+
+  /** Mostra o cartão de uma nota; se os filtros o escondem, mostra o baralho inteiro a partir dele. */
+  function irPara(nota: string) {
+    let i = lista.findIndex((c) => c.nota === nota);
+    if (i < 0) {
+      lista = [...baralho.cartoes];
+      i = lista.findIndex((c) => c.nota === nota);
+      if (i < 0) return false;
+    }
+    pos = i;
+    mostrar(false);
+    return true;
+  }
+
   cartaoEl.addEventListener('click', (e) => {
     const som = (e.target as HTMLElement).closest<HTMLButtonElement>('.som');
-    if (som) { e.stopPropagation(); tocar(som.dataset.src!); }
+    if (som) { e.stopPropagation(); tocar(som.dataset.src!); return; }
+    const lig = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.lig');
+    if (lig && lig.dataset.slug === baralho.slug) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (irPara(lig.dataset.nota!)) history.pushState(null, '', lig.href);
+    }
   });
   caixa.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('details, a')) return;
+    if ((e.target as HTMLElement).closest('details, a, button')) return;
     mostrar(!virado);
   });
   document.getElementById('virar')!.addEventListener('click', () => mostrar(!virado));
@@ -193,6 +234,7 @@ const niveis = Object.keys(b.niveis);
     if (nome === 'soImagem') { document.body.classList.toggle('so-imagem', new FormData(form).has('soImagem')); return; }
     filtrar();
   });
+  aoMudarNiveis(() => { if (baralho) filtrar(); });
 
   // No celular os filtros começam recolhidos, para o cartão aparecer sem rolar.
   if (matchMedia('(max-width: 600px)').matches) (document.getElementById('painel') as HTMLDetailsElement).open = false;
@@ -203,15 +245,17 @@ const niveis = Object.keys(b.niveis);
       baralho = b;
       busca = new Map(Object.entries(b.notas).map(([id, n]) => [id, textoBusca(n)]));
       filtrar();
+      const nota = new URLSearchParams(location.search).get('nota');
+      if (nota) irPara(nota);
     })
     .catch(() => { contador.textContent = 'Não foi possível carregar o baralho.'; });
 </script>
 
 <style>
-  .voltar { margin: 0 0 8px; font-size: 0.875rem; }
-  .painel { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .painel { margin: 24px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .painel summary { cursor: pointer; padding: 12px 16px; font-size: 0.875rem; color: var(--text-sub); }
   .painel[open] summary { padding-bottom: 0; }
+  :global(.seletor-filtros) { padding: 16px 16px 0; max-width: 420px; }
   .filtros { display: grid; gap: 12px 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 16px; }
   .campo { display: flex; flex-direction: column; gap: 4px; border: 0; padding: 0; margin: 0; min-width: 0; }
   .campo > span, .campo legend { font-size: 0.8125rem; color: var(--text-sub); padding: 0; margin-bottom: 4px; }
@@ -224,15 +268,11 @@ const niveis = Object.keys(b.niveis);
   .chip input { accent-color: var(--accent); margin: 0; }
   .mesa { display: flex; flex-direction: column; align-items: center; }
   .contador { margin: 0 0 8px; font-size: 0.875rem; text-align: center; }
-  .cartao-caixa { width: 100%; max-width: 640px; min-height: 360px; padding: 24px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
-  .cartao-caixa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .acoes { display: flex; gap: 8px; margin-top: 16px; }
   .acoes button { font: inherit; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--card);
     color: var(--text); cursor: pointer; min-width: 44px; min-height: 44px; }
   .acoes button:hover { border-color: var(--accent); }
   .acoes .primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); min-width: 120px; }
-  @media (max-width: 600px) { .acoes .rot { display: none; } .atalhos { display: none; } }
-  .atalhos { font-size: 0.75rem; margin-top: 8px; }
+  @media (max-width: 600px) { .acoes .rot { display: none; } }
   :global(.vazio) { color: var(--text-sub); }
 </style>

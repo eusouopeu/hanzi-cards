@@ -1,50 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
+import { indiceAnalises, num } from '../lib/analises';
+import { gruposDoCatalogo } from '../lib/catalogo';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const secoes: { zh: string; pt: string; texto: string; href?: string }[] = [
-  { zh: '分析', pt: 'Análises', texto: 'Gráficos, tabelas e matrizes sobre o vocabulário do HSK 1-6: radicais, componentes fonéticos, famílias de palavras e afixos.', href: `${base}/analises/` },
-  { zh: '练习', pt: 'Praticar', texto: 'Os baralhos de flashcards no navegador, para folhear ou estudar com repetição espaçada.', href: `${base}/praticar/` },
-  { zh: '下载', pt: 'Baixar', texto: 'Os baralhos em .apkg para o Anki, os dados de origem em TSV e a mídia dos cartões.', href: `${base}/baixar/` },
-];
+const grupos = gruposDoCatalogo();
+// Totais lidos das abas da planilha consolidada (linhas menos o cabeçalho).
+const consolidada = indiceAnalises().find((a) => a.slug === 'tipos-de-caracteres');
+const linhas = (aba: string) => (consolidada?.abas.find((x) => x.nome === aba)?.linhas ?? 1) - 1;
+const numeros = [
+  { rotulo: 'Palavras', valor: linhas('Palavras'), nota: 'HSK 2.0, níveis 1 a 6' },
+  { rotulo: 'Caracteres', valor: linhas('Caracteres'), nota: 'nas palavras do HSK 1-6' },
+].filter((n) => n.valor > 0);
 ---
-<Base title="学中文">
-  <h1>学中文</h1>
-  <p class="sub lead">Estudos de mandarim e da China. Tudo aqui sai dos dados e scripts do repositório, com fonte rastreável.</p>
+<Base title="Análises" description="Gráficos e tabelas sobre o vocabulário e os caracteres do HSK 1-6.">
+  <p class="trilha">Início</p>
+  <h1>Análises</h1>
+  <p class="lead">Contagens sobre o vocabulário e os caracteres do HSK 2.0, níveis 1 a 6.</p>
 
-  <h2>O que tem aqui</h2>
-  <ul class="cards">
-    {secoes.map((s) => (
-      <li class="card">
-        <p class="titulo"><span class="zh">{s.zh}</span> {s.href ? <a href={s.href}>{s.pt}</a> : s.pt}</p>
-        <p class="sub">{s.texto}</p>
-        {s.href ? <a class="selo" href={s.href}>{s.zh === '下载' ? 'Baixar os baralhos' : s.zh === '分析' ? 'Ver as análises' : 'Folhear os baralhos'}</a> : <p class="selo">Em construção</p>}
-      </li>
-    ))}
-  </ul>
+  {numeros.length > 0 && (
+    <dl class="numeros">
+      {numeros.map((n) => (
+        <div class="card numero">
+          <dt>{n.rotulo}</dt>
+          <dd><span class="valor">{num(n.valor)}</span><span class="sub">{n.nota}</span></dd>
+        </div>
+      ))}
+    </dl>
+  )}
 
-  <h2>Nível de referência</h2>
-  <p>
-    Os conteúdos usam a lista do HSK 2.0 (níveis 1 a 6, 5.000 palavras). HSK 1 a 3 contam como vocabulário em estudo;
-    HSK 4 em diante, como novo.
-  </p>
-
-  <h2>Arquivo</h2>
-  <ul>
-    <li>
-      <a href={`${base}/arquivo/apresentacao-261201/pagina/`}>Roteiro da apresentação 学中文，难不难？</a>
-      <span class="sub">(1º de dezembro de 2026)</span>
-    </li>
-  </ul>
+  {grupos.map((g) => (
+    <section>
+      <h2>{g.nome}</h2>
+      <ul class="cards">
+        {g.itens.map((a) => (
+          <li class="card item">
+            <h3><a href={`${base}/analises/${a.slug}/`}>{a.titulo}</a></h3>
+            <p class="sub">{a.descricao}</p>
+            <span class="abrir" aria-hidden="true">Abrir →</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Base>
 
 <style>
-  .lead { font-size: 1.125rem; max-width: 60ch; }
-  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
-  .titulo { font-size: 1.125rem; margin-bottom: 8px; }
-  .titulo .zh { color: var(--accent); }
-  .card .sub { flex: 1; }
-  a.selo { text-decoration: none; }
-  .selo { align-self: flex-start; margin: 8px 0 0; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .numeros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; }
+  .numero { padding: 16px 20px; margin: 0; }
+  .numero dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-sub); }
+  .numero dd { margin: 0; display: flex; flex-direction: column; }
+  .valor { font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+  .numero .sub { font-size: 0.8125rem; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .item { position: relative; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s; }
+  .item:hover { border-color: var(--accent); }
+  .item h3 a { color: var(--text); text-decoration: none; }
+  .item h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+  .item h3 a:focus-visible { outline: none; }
+  .item:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .item .sub { font-size: 0.9375rem; flex: 1; margin: 0 0 8px; }
+  .abrir { color: var(--accent); font-size: 0.9375rem; }
+  @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .valor { font-size: 1.875rem; } }
 </style>

@@ -1,23 +1,28 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Modos from '../../../components/Modos.astro';
+import SeletorNivel from '../../../components/SeletorNivel.astro';
+import Icone from '../../../components/Icone.astro';
 import { indiceBaralhos, partesNome, type ResumoBaralho } from '../../../lib/baralhos';
 import '../../../styles/cartao.css';
+import '../../../styles/pratica.css';
 
 export function getStaticPaths() {
   return indiceBaralhos().map((b) => ({ params: { baralho: b.slug }, props: { b } }));
 }
 
 const { b } = Astro.props as { b: ResumoBaralho };
-const { zh, pt } = partesNome(b.nome);
+const { pt } = partesNome(b.nome);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title={`Estudar ${pt}`} description={`Sessão de repetição espaçada do baralho ${b.nome}.`}>
-  <p class="voltar"><a href={`${base}/praticar/`}>← Baralhos</a></p>
-  <h1><span class="zh">{zh}</span> {pt}</h1>
-  <Modos slug={b.slug} atual="estudar" />
+  <p class="trilha"><a href={`${base}/praticar/`}>Praticar</a> › {pt}</p>
+  <div class="cabeca-pratica">
+    <h1>{pt}</h1>
+    <Modos slug={b.slug} atual="estudar" />
+  </div>
 
-  <section class="mesa" id="mesa" data-slug={b.slug}>
+  <section class="mesa" id="mesa" data-slug={b.slug} data-nome={b.nome}>
     <ul class="placar" aria-label="Cartões restantes hoje">
       <li><span class="n novo" id="n-novos">–</span> novos</li>
       <li><span class="n aprend" id="n-aprendendo">–</span> aprendendo</li>
@@ -25,6 +30,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </ul>
 
     <div class="cartao-caixa" id="caixa" tabindex="0">
+      <button type="button" class="salvar" id="salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário" hidden>
+        <Icone nome="bookmark" />
+      </button>
       <div class="cartao" id="cartao"><p class="sub">Carregando…</p></div>
     </div>
 
@@ -40,6 +48,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <p class="atalhos sub">Espaço mostra a resposta e marca Bom · 1 a 4 escolhem</p>
   </section>
 
+  <dialog class="folha" id="folha" aria-labelledby="folha-hanzi">
+    <div class="folha-corpo">
+      <div class="folha-topo">
+        <span class="folha-hanzi" id="folha-hanzi"></span>
+        <div>
+          <p class="folha-pinyin" id="folha-pinyin"></p>
+          <p class="folha-trad" id="folha-trad"></p>
+        </div>
+      </div>
+      <p class="folha-meta sub" id="folha-meta"></p>
+      <div class="folha-acoes">
+        <button type="button" class="botao" id="folha-fechar">Voltar ao estudo</button>
+        <a class="botao primario" id="folha-abrir" href="#">Abrir no Folhear</a>
+      </div>
+    </div>
+  </dialog>
+
   <section class="fim" id="fim" hidden>
     <p class="zh-grande">完成了！</p>
     <p>Acabaram os cartões deste baralho por hoje.</p>
@@ -53,11 +78,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <label>Cartões novos por dia (neste baralho)
         <input type="number" name="novosPorDia" min="0" max="200" step="1" />
       </label>
-      <label>Até o nível HSK
-        <select name="nivelMaximo">
-          {[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}
-        </select>
-      </label>
+      <SeletorNivel class="seletor-ajustes" />
       <p class="sub">Valem para todos os baralhos. O progresso fica só neste navegador: exporte uma cópia em
         <a href={`${base}/praticar/#progresso`}>Praticar › Progresso</a>.</p>
     </form>
@@ -68,6 +89,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   import type { Baralho, Cartao } from '../../../lib/baralhos';
   import { frente, verso } from '../../../lib/cartao';
   import { carregar, salvar, montarFila, proximo, previsao, responder, preparar, type Nota, type Fila } from '../../../lib/srs';
+  import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
+  import { carregarLigacoes, ligar, destinoDoLink, hrefNota } from '../../../lib/ligar';
+  import { itemDaNota, alternarGlossario, noGlossario, aoMudarGlossario } from '../../../lib/glossario';
 
   const mesa = document.getElementById('mesa')!;
   const cartaoEl = document.getElementById('cartao')!;
@@ -113,6 +137,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     fim.hidden = true;
     virado = false;
     cartaoEl.innerHTML = frente(baralho.notas[atual.nota], atual);
+    pintarSalvar();
     frenteBtns.hidden = false;
     versoBtns.hidden = true;
   }
@@ -120,7 +145,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   async function mostrar() {
     if (!atual || virado) return;
     virado = true;
-    cartaoEl.innerHTML = verso(baralho.notas[atual.nota], atual);
+    const c = atual;
+    cartaoEl.innerHTML = verso(baralho.notas[c.nota], c);
+    carregarLigacoes().then((m) => { if (atual === c && virado) ligar(cartaoEl, m, c.nota); });
     frenteBtns.hidden = true;
     versoBtns.hidden = false;
     const ints = await previsao(atual.id, progresso);
@@ -142,12 +169,43 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     seguir();
   }
 
+  function pintarSalvar() {
+    const on = !!atual && noGlossario(atual.nota);
+    salvarBtn.hidden = !atual;
+    salvarBtn.setAttribute('aria-pressed', String(on));
+    salvarBtn.setAttribute('aria-label', on ? 'Remover do glossário' : 'Salvar no glossário');
+    salvarBtn.title = salvarBtn.getAttribute('aria-label')!;
+  }
+  const salvarBtn = document.getElementById('salvar') as HTMLButtonElement;
+  salvarBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (atual) alternarGlossario(itemDaNota(baralho.slug, mesa.dataset.nome!, atual.nota, baralho.notas[atual.nota]));
+  });
+  aoMudarGlossario(pintarSalvar);
+
+  // Cartão ligado: abre numa folha por cima, sem perder a sessão.
+  const folha = document.getElementById('folha') as HTMLDialogElement;
+  const NOMES: Record<string, string> = { componentes: 'Componentes', caracteres: 'Caracteres', palavras: 'Palavras', gramatica: 'Gramática' };
+  function abrirFolha(a: HTMLAnchorElement) {
+    const d = destinoDoLink(a);
+    document.getElementById('folha-hanzi')!.textContent = d.texto;
+    document.getElementById('folha-pinyin')!.textContent = d.pinyin;
+    document.getElementById('folha-trad')!.textContent = d.traducao;
+    document.getElementById('folha-meta')!.textContent = [NOMES[d.slug] ?? d.slug, d.nivel ? `HSK ${d.nivel}` : ''].filter(Boolean).join(' · ');
+    (document.getElementById('folha-abrir') as HTMLAnchorElement).href = hrefNota(d.slug, d.nota);
+    folha.showModal();
+  }
+  document.getElementById('folha-fechar')!.addEventListener('click', () => folha.close());
+  folha.addEventListener('click', (e) => { if (e.target === folha) folha.close(); });
+
   cartaoEl.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.som');
-    if (b) { e.stopPropagation(); tocar(b.dataset.src!); }
+    if (b) { e.stopPropagation(); tocar(b.dataset.src!); return; }
+    const lig = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.lig');
+    if (lig) { e.preventDefault(); e.stopPropagation(); abrirFolha(lig); }
   });
   document.getElementById('caixa')!.addEventListener('click', (e) => {
-    if ((e.target as HTMLElement).closest('details, a, .som')) return;
+    if ((e.target as HTMLElement).closest('details, a, button')) return;
     mostrar();
   });
   document.getElementById('mostrar')!.addEventListener('click', mostrar);
@@ -156,22 +214,26 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     if (b) avaliar(Number(b.dataset.nota) as Nota);
   });
   document.addEventListener('keydown', (e) => {
-    if ((e.target as HTMLElement).matches('input, select, textarea')) return;
+    if ((e.target as HTMLElement).matches('input, select, textarea, button') || folha.open) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); virado ? avaliar(3) : mostrar(); }
     else if (virado && ['1', '2', '3', '4'].includes(e.key)) avaliar(Number(e.key) as Nota);
   });
 
   function lerAjustes() {
     (form.elements.namedItem('novosPorDia') as HTMLInputElement).value = String(progresso.ajustes.novosPorDia);
-    (form.elements.namedItem('nivelMaximo') as HTMLSelectElement).value = String(progresso.ajustes.nivelMaximo);
   }
   form.addEventListener('change', () => {
     const d = new FormData(form);
     const n = Math.max(0, Math.min(200, Math.round(Number(d.get('novosPorDia')) || 0)));
     progresso = carregar();
-    progresso.ajustes = { novosPorDia: n, nivelMaximo: Number(d.get('nivelMaximo')) };
+    progresso.ajustes = { novosPorDia: n };
     salvar(progresso);
-    fila = montarFila(baralho, progresso);
+    fila = montarFila(baralho, progresso, lerNiveis());
+    seguir();
+  });
+  aoMudarNiveis(() => {
+    if (!baralho) return;
+    fila = montarFila(baralho, progresso, lerNiveis());
     seguir();
   });
 
@@ -179,7 +241,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   window.addEventListener('storage', (e) => {
     if (e.key !== 'xzw:srs:v1' || !baralho) return;
     progresso = carregar();
-    fila = montarFila(baralho, progresso);
+    fila = montarFila(baralho, progresso, lerNiveis());
     seguir();
   });
 
@@ -189,22 +251,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     preparar(),
   ]).then(([b]) => {
     baralho = b as Baralho;
-    fila = montarFila(baralho, progresso);
+    fila = montarFila(baralho, progresso, lerNiveis());
     seguir();
   }).catch(() => { cartaoEl.innerHTML = '<p class="sub">Não foi possível carregar o baralho.</p>'; });
 </script>
 
 <style>
-  .voltar { margin: 0 0 8px; font-size: 0.875rem; }
   .mesa { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
   .placar { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0 0 12px; font-size: 0.875rem; color: var(--text-sub); }
   .n { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 2px; }
   .novo { color: var(--purple-500); }
   .aprend { color: var(--accent); }
   .rev { color: var(--text); }
-  .cartao-caixa { width: 100%; max-width: 640px; min-height: 360px; padding: 24px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; display: flex; flex-direction: column; justify-content: center; cursor: pointer; }
-  .cartao-caixa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .acoes { display: flex; gap: 8px; margin-top: 16px; width: 100%; max-width: 640px; justify-content: center; }
   .acoes[hidden] { display: none; }
   .acoes { position: sticky; bottom: 0; padding: 12px 0; background: var(--bg); }
@@ -214,7 +272,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .acoes .primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   #acoes-frente button { max-width: 260px; }
   .int { font-size: 0.75rem; opacity: 0.8; min-height: 1em; }
-  .atalhos { font-size: 0.75rem; margin-top: 8px; }
   .fim { text-align: center; padding: 48px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-top: 24px; }
   .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
   .ajustes { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
@@ -223,5 +280,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ajustes label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }
   .ajustes input, .ajustes select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 120px; }
   .ajustes p { flex-basis: 100%; margin: 0; font-size: 0.8125rem; }
-  @media (max-width: 600px) { .atalhos { display: none; } .acoes button { padding: 8px 6px; } }
+  .ajustes :global(.seletor-ajustes) { flex-basis: 100%; max-width: 420px; }
+  @media (max-width: 600px) { .acoes button { padding: 8px 6px; } }
 </style>

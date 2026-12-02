@@ -1,0 +1,36 @@
+/* Peças comuns de Folhear e Estudar: caixa do cartão, bookmark, links entre cartões e folha do cartão ligado. */
+.cabeca-pratica { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.cabeca-pratica h1 { margin: 0; }
+
+.cartao-caixa {
+  position: relative; width: 100%; max-width: 640px; min-height: 380px; padding: 56px 28px 28px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 24px; display: flex; flex-direction: column; justify-content: center; cursor: pointer;
+}
+.cartao-caixa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.salvar {
+  position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--accent); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.salvar:hover { background: var(--accent-soft); }
+.salvar[aria-pressed='true'] .icone { fill: currentColor; }
+
+.cartao a.lig { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cartao a.lig:hover { text-decoration-thickness: 2px; }
+
+/* Folha do cartão ligado (Estudar): embaixo no celular, centralizada no computador. */
+.folha { border: 0; padding: 0; background: transparent; max-width: 520px; width: calc(100% - 32px); color: var(--text); }
+.folha::backdrop { background: rgba(17, 24, 39, 0.45); }
+.folha-corpo { background: var(--card); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--sombra); }
+.folha-topo { display: flex; align-items: center; gap: 16px; }
+.folha-hanzi { font-size: 4rem; line-height: 1; }
+.folha-pinyin { color: var(--accent); font-size: 1.375rem; font-weight: 700; margin: 0; }
+.folha-trad { font-weight: 700; font-size: 1.125rem; margin: 0; }
+.folha-meta { font-size: 0.875rem; margin: 0; }
+.folha-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) {
+  .folha[open] { margin: auto 0 0; width: 100%; max-width: none; }
+  .folha-corpo { border-radius: 24px 24px 0 0; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+}
+
+.atalhos { font-size: 0.75rem; margin-top: 8px; }
+@media (max-width: 600px) { .atalhos { display: none; } }
