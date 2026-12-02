@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { fontesBrutas, dataPorExtenso } from '../lib/hub';
+
+const fontes = fontesBrutas();
+---
+<Base title="Sobre" description="Fontes, licenças e como os dados do site são gerados.">
+  <h1><span class="zh">关于</span> Sobre</h1>
+  <p class="sub lead">Como o conteúdo do site é produzido e de onde vêm os dados.</p>
+
+  <h2>Como os dados são gerados</h2>
+  <p>
+    Cada número, tabela e cartão sai de um script numerado do repositório, que grava um log com as fontes lidas e o
+    SHA-256 de cada uma. As análises viram planilhas com fórmulas; os flashcards, arquivos TSV que geram o pacote do
+    Anki. O site só lê esses arquivos no momento da publicação: nada é digitado à mão.
+  </p>
+
+  <h2>Fontes brutas</h2>
+  <p class="sub">Lista lida de <code>_dados/brutos/MANIFESTO.json</code>.</p>
+  <div class="tabela">
+    <table>
+      <thead>
+        <tr><th>Fonte</th><th>Descrição</th><th>Licença</th><th>Baixada em</th></tr>
+      </thead>
+      <tbody>
+        {fontes.map((f) => (
+          <tr>
+            <td><a href={f.url}>{f.arquivo}</a></td>
+            <td>{f.descricao}</td>
+            <td>{f.licenca}</td>
+            <td class="data">{dataPorExtenso(f.baixado_em)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Imagens e áudio</h2>
+  <p>
+    Imagens só com licença livre (Wikimedia Commons, OpenMoji) e crédito no arquivo de créditos de cada produto.
+    O áudio dos cartões é gerado por síntese de voz neural.
+  </p>
+</Base>
+
+<style>
+  .lead { font-size: 1.125rem; }
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; background: var(--accent-soft); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.data { white-space: nowrap; }
+  code { font-size: 0.875em; }
+</style>

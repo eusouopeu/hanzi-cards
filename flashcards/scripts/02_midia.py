@@ -38,7 +38,7 @@ import edge_tts
 from PIL import Image
 
 from comum_fc import (CURADORIA, DERIVADOS, FC, FONTES_MIDIA, MIDIA, NIVEIS, Log, escrever_tsv,
-                      ler_tsv, sha256, tom_da_silaba)
+                      ler_tsv, sem_cloze, sha256, tom_da_silaba)
 
 VOZES = ["zh-CN-XiaoxiaoNeural", "zh-CN-YunxiNeural"]
 LARGURA = 400
@@ -160,6 +160,11 @@ def main():
         tarefas.append((texto, arq))
         linhas.append({"tipo": "palavra", "item": p["chave"], "campo": "audio", "leitura": p["pinyin"], "arquivo": arq,
                        "rotulo": "" if texto == p["hanzi"] else (f"som de {texto}" if len(texto) == 1 else f"em {texto}")})
+    gramatica = [g for g in ler_tsv(CURADORIA / "gramatica_pt.tsv") if g["nivel"] in NIVEIS]
+    for g in gramatica:  # gramática: a frase inteira, sem a lacuna
+        arq = f"g_{g['id']}.mp3"
+        tarefas.append((sem_cloze(g["texto"]), arq))
+        linhas.append({"tipo": "gramatica", "item": g["id"], "campo": "audio", "leitura": g["pinyin"], "arquivo": arq})
     for r in radicais:
         arq = f"r_{hexnome(r)}.mp3"
         tarefas.append((cur_r[r]["nome"], arq))

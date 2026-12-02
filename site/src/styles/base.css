@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.25; color: var(--text); }
+h1 { font-size: 2rem; margin: 0 0 8px; }
+h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+p { margin: 0 0 12px; }
+.sub { color: var(--text-sub); }
+.zh { font-weight: 700; }

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const secoes = [
+  { zh: '分析', pt: 'Análises', texto: 'Gráficos, tabelas e matrizes sobre o vocabulário do HSK 1-6: radicais, componentes fonéticos, famílias de palavras e afixos.' },
+  { zh: '练习', pt: 'Praticar', texto: 'Os baralhos de flashcards no navegador, para folhear ou estudar com repetição espaçada.' },
+  { zh: '下载', pt: 'Baixar', texto: 'Cada baralho em .apkg para o Anki, os CSV de origem e as planilhas das análises.' },
+];
+---
+<Base title="学中文">
+  <h1>学中文</h1>
+  <p class="sub lead">Estudos de mandarim e da China. Tudo aqui sai dos dados e scripts do repositório, com fonte rastreável.</p>
+
+  <h2>O que vai ter aqui</h2>
+  <ul class="cards">
+    {secoes.map((s) => (
+      <li class="card">
+        <p class="titulo"><span class="zh">{s.zh}</span> {s.pt}</p>
+        <p class="sub">{s.texto}</p>
+        <p class="selo">Em construção</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Nível de referência</h2>
+  <p>
+    Os conteúdos usam a lista do HSK 2.0 (níveis 1 a 6, 5.000 palavras). HSK 1 a 3 contam como vocabulário em estudo;
+    HSK 4 em diante, como novo.
+  </p>
+
+  <h2>Arquivo</h2>
+  <ul>
+    <li>
+      <a href={`${base}/arquivo/apresentacao-261201/pagina/`}>Roteiro da apresentação 学中文，难不难？</a>
+      <span class="sub">(1º de dezembro de 2026)</span>
+    </li>
+  </ul>
+</Base>
+
+<style>
+  .lead { font-size: 1.125rem; max-width: 60ch; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; }
+  .titulo { font-size: 1.125rem; margin-bottom: 8px; }
+  .titulo .zh { color: var(--accent); }
+  .card .sub { flex: 1; }
+  .selo { align-self: flex-start; margin: 8px 0 0; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+</style>

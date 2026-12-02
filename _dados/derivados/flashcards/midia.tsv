@@ -1076,6 +1076,68 @@ palavra	自行车	audio	zì xíng chē	w_81ea_884c_8f66.mp3
 palavra	走	audio	zǒu	w_8d70.mp3	
 palavra	最	audio	zuì	w_6700.mp3	
 palavra	左边	audio	zuǒ bian	w_5de6_8fb9.mp3	
+gramatica	shi	audio	Wǒ shì xuésheng.	g_shi.mp3	
+gramatica	you	audio	Wǒ yǒu sān ge péngyou.	g_you.mp3	
+gramatica	hen	audio	Tā hěn piàoliang.	g_hen.mp3	
+gramatica	de-posse	audio	Zhè shì wǒ de shū.	g_de-posse.mp3	
+gramatica	ma	audio	Nǐ shì Zhōngguórén ma?	g_ma.mp3	
+gramatica	ne	audio	Wǒ hěn hǎo, nǐ ne?	g_ne.mp3	
+gramatica	shenme	audio	Nǐ jiào shénme míngzi?	g_shenme.mp3	
+gramatica	shei	audio	Tā shì shéi?	g_shei.mp3	
+gramatica	nar	audio	Nǐ qù nǎr?	g_nar.mp3	
+gramatica	ji	audio	Nǐ yǒu jǐ ge Zhōngguó péngyou?	g_ji.mp3	
+gramatica	duoshao	audio	Zhège bēizi duōshao qián?	g_duoshao.mp3	
+gramatica	duo-adj	audio	Nǐ nǚ'ér jīnnián duō dà le?	g_duo-adj.mp3	
+gramatica	zenmeyang	audio	Jīntiān tiānqì zěnmeyàng?	g_zenmeyang.mp3	
+gramatica	zenme	audio	Zhège zì zěnme dú?	g_zenme.mp3	
+gramatica	bu	audio	Wǒ bù hē chá.	g_bu.mp3	
+gramatica	mei	audio	Wǒ méi mǎi píngguǒ.	g_mei.mp3	
+gramatica	zai-lugar	audio	Wǒ zài jiā.	g_zai-lugar.mp3	
+gramatica	zai-acao	audio	Wǒ zài xuéxiào chī fàn.	g_zai-acao.mp3	
+gramatica	zher	audio	Wǒ de shū zài zhèr.	g_zher.mp3	
+gramatica	xingqi	audio	Jīntiān xīngqī jǐ?	g_xingqi.mp3	
+gramatica	dian-fen	audio	Xiànzài bā diǎn èrshí fēn.	g_dian-fen.mp3	
+gramatica	liangci	audio	Wǒ yǒu sān běn shū.	g_liangci.mp3	
+gramatica	tai-le	audio	Jīntiān tài rè le.	g_tai-le.mp3	
+gramatica	le-mudanca	audio	Xià yǔ le.	g_le-mudanca.mp3	
+gramatica	le-conclusao	audio	Wǒ mǎile sān běn shū.	g_le-conclusao.mp3	
+gramatica	hui	audio	Wǒ huì shuō Hànyǔ.	g_hui.mp3	
+gramatica	neng	audio	Nǐ míngtiān néng lái ma?	g_neng.mp3	
+gramatica	xiang	audio	Wǒ xiǎng qù Zhōngguó.	g_xiang.mp3	
+gramatica	dou	audio	Wǒmen dōu shì xuésheng.	g_dou.mp3	
+gramatica	he	audio	Wǒ hé māma qù shāngdiàn.	g_he.mp3	
+gramatica	qing	audio	Qǐng zuò.	g_qing.mp3	
+gramatica	bi	audio	Wǒ bǐ mèimei dà sān suì.	g_bi.mp3	
+gramatica	zui	audio	Zhège zuì piányi.	g_zui.mp3	
+gramatica	zhe	audio	Tā chuānzhe hóng yīfu.	g_zhe.mp3	
+gramatica	zhengzai	audio	Tā zhèngzài kàn diànshì ne.	g_zhengzai.mp3	
+gramatica	yao-le	audio	Huǒchē yào kāi le.	g_yao-le.mp3	
+gramatica	yijing	audio	Wǒ yǐjīng chī fàn le.	g_yijing.mp3	
+gramatica	de-grau	audio	Tā Hànyǔ shuō de hěn hǎo.	g_de-grau.mp3	
+gramatica	yinwei-suoyi	audio	Yīnwèi wǒ shēngbìng le, suǒyǐ méi qù shàngbān.	g_yinwei-suoyi.mp3	
+gramatica	danshi	audio	Zhè jiàn yīfu hěn piàoliang, dànshì tài guì le.	g_danshi.mp3	
+gramatica	ye	audio	Wǒ yě shì lǎoshī.	g_ye.mp3	
+gramatica	hai	audio	Tā hái zài shuìjiào.	g_hai.mp3	
+gramatica	zai-de-novo	audio	Wǒmen chīle fàn zài qù.	g_zai-de-novo.mp3	
+gramatica	jiu	audio	Tā liù diǎn jiù qǐchuáng le.	g_jiu.mp3	
+gramatica	yiqi	audio	Wǒ hé péngyou yìqǐ qù kàn diànyǐng.	g_yiqi.mp3	
+gramatica	keyi	audio	Wǒ kěyǐ jìnlai ma?	g_keyi.mp3	
+gramatica	yao	audio	Míngtiān wǒ yào shàngbān.	g_yao.mp3	
+gramatica	keneng	audio	Míngtiān kěnéng xià yǔ.	g_keneng.mp3	
+gramatica	bie	audio	Bié kàn diànshì le, qù shuìjiào ba.	g_bie.mp3	
+gramatica	ba	audio	Wǒmen zuò chūzūchē ba.	g_ba.mp3	
+gramatica	rang	audio	Lǎoshī ràng wǒmen dú zhè běn shū.	g_rang.mp3	
+gramatica	yixia	audio	Wǒmen xiūxi yíxià ba.	g_yixia.mp3	
+gramatica	gei	audio	Wǒ gěi māma dǎ diànhuà.	g_gei.mp3	
+gramatica	cong-dao	audio	Cóng wǒ jiā dào xuéxiào yào shí fēnzhōng.	g_cong-dao.mp3	
+gramatica	li	audio	Jīchǎng lí zhèr yuǎn ma?	g_li.mp3	
+gramatica	xiang-direcao	audio	Xiàng qián zǒu, jiù dào le.	g_xiang-direcao.mp3	
+gramatica	shi-de	audio	Wǒ shì zuò fēijī lái de.	g_shi-de.mp3	
+gramatica	hao	audio	Jīntiān jǐ yuè jǐ hào?	g_hao.mp3	
+gramatica	ci	audio	Zhège diànyǐng wǒ kànle sān cì.	g_ci.mp3	
+gramatica	di	audio	Zhè shì wǒ dì-yī cì lái Zhōngguó.	g_di.mp3	
+gramatica	liang	audio	Wǒ yào liǎng bēi kāfēi.	g_liang.mp3	
+gramatica	mei-dou	audio	Wǒ měitiān dōu pǎobù.	g_mei-dou.mp3	
 radical	⺮	audio	竹字头	r_2eae.mp3	竹字头
 radical	⺼	audio	肉月旁	r_2ebc.mp3	肉月旁
 radical	一	audio	横	r_4e00.mp3	横

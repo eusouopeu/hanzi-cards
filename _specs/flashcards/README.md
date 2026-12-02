@@ -2,7 +2,7 @@
 
 Baralhos para **estudar chinês** (HSK 1-6), não sobre a apresentação. Usam os dados de `_dados/brutos/` e de `analises/planilhas/` para decidir conteúdo, detalhamento e ordem.
 
-Situação (2 de dezembro de 2026): levas HSK 1 e HSK 2 geradas (radicais, caracteres e palavras), num pacote só. Gramática, padrões, componentes fonéticos e grades entram nas próximas levas.
+Situação (2 de dezembro de 2026): levas HSK 1 e HSK 2 geradas (radicais, caracteres, palavras e gramática), num pacote só. Padrões, componentes fonéticos e grades entram nas próximas levas.
 
 ## Baralhos
 
@@ -47,6 +47,7 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
 | Palavra | hanzi, pinyin, tons, tradução PT, imagem, áudio, classe, exemplo (hanzi, pinyin, PT), caracteres, tradicional, nível HSK 3.0, frequência; inglês guardado na nota, sem aparecer no cartão (`hsk20_nivel*`, `complete_hsk_vocabulary`, curadoria) | Reconhecer |
 | Caractere | hanzi, leituras, tradução PT, imagem, áudio por leitura, tipo, radical (部首), componente semântico, fonético, decomposição, traços, palavras, frequência (pista etimológica e inglês ficam guardados na nota, sem aparecer no cartão) (Make Me a Hanzi, listas HSK, curadoria) | 义 Sentido (eixo do radical); 音 Som (eixo do fonético) |
 | Radical | forma, nome (三点水), pinyin, tradução PT, imagem, áudio do nome, nº de caracteres no HSK 1-6, exemplos (Make Me a Hanzi, curadoria) | Reconhecer |
+| Gramática | frase com lacuna (cloze), pinyin, tradução PT, áudio da frase inteira, estrutura, explicação PT, função, segundo exemplo sem áudio (curadoria `gramatica_pt.tsv`, com seleção e nível pelos pontos do programa oficial do HSK 2.0, de 2015) | Lacuna (um cartão por nota; estruturas em par, como 因为…所以…, escondem as duas partes juntas) |
 | Grade | fonético × semântico → caractere (`grade_fonetica.xlsx`, `colunas_radicais.xlsx`) | Cloze por casa (levas futuras) |
 
 ## Ordem dos cartões novos
@@ -83,6 +84,6 @@ Toda frente é só hanzi: sem áudio e sem português na frente. Cartões de ouv
 
 ## Decisões
 
-Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1. Na leva HSK 2: homógrafos (得 de / děi, 还 hái / huán, 长 cháng / zhǎng) viram notas separadas, com chave "hanzi pinyin" a partir da segunda ocorrência; quando a síntese lê o hanzi sozinho com a leitura errada, a curadoria dá outro texto com o mesmo som (还 huán → 环) e o cartão mostra o rótulo; erros de pinyin da lista de origem são corrigidos em `01_dados.py` e registrados no log (打篮球 vinha como "dá").
+Tomadas em 2 de dezembro de 2026: classe principal com todas as classes em etiqueta; "outros" para radicais e fonéticos com menos de cinco caracteres; sub-baralho "sem fonético"; faixas de frequência de 10 em 10; frequência da palavra pela média dos caracteres; prefixo `hanzi::`; caractere com uma nota e dois cartões (义 e 音); tradução PT escrita por IA e marcada para revisão; áudio com `edge-tts`; só cartão de reconhecimento; primeira leva só HSK 1. Na leva de gramática: 15 sub-baralhos por função, numerados para ficar na ordem de estudo; etiquetas `hsk::N`, `funcao::X` e `hanzi::` dos caracteres escondidos; cada frase e cada exemplo usam só caracteres do nível da estrutura ou abaixo (o script para se não); o cartão entra junto com o último caractere da frase, com o mesmo `due`, sem mudar a posição dos outros cartões; 过 (experiência) fica para a leva HSK 3, porque o caractere é do nível 3 na lista HSK 2.0. Na leva HSK 2: homógrafos (得 de / děi, 还 hái / huán, 长 cháng / zhǎng) viram notas separadas, com chave "hanzi pinyin" a partir da segunda ocorrência; quando a síntese lê o hanzi sozinho com a leitura errada, a curadoria dá outro texto com o mesmo som (还 huán → 环) e o cartão mostra o rótulo; erros de pinyin da lista de origem são corrigidos em `01_dados.py` e registrados no log (打篮球 vinha como "dá").
 
 Nenhuma decisão pendente.

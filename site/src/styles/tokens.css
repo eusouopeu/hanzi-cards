@@ -1,0 +1,44 @@
+/* Cores e fonte de _specs/_comum/design-tokens.md. Valor novo só com motivo. */
+:root {
+  --purple-50: #FAF5FF;
+  --purple-100: #F3E8FF;
+  --purple-300: #D8B4FE;
+  --purple-400: #C084FC;
+  --purple-500: #A855F7;
+  --purple-700: #7E22CE;
+  --purple-800: #6B21A8;
+  --surface-card: #FFFFFF;
+  --surface-tile: #F3F4F6;
+  --surface-soft: #F9FAFB;
+  --border: #E5E7EB;
+  --ink: #111827;
+  --ink-strong: #1F2937;
+  --muted: #6B7280;
+  --muted-2: #4B5563;
+  --gray-400: #9CA3AF;
+
+  /* Papéis usados pelas páginas */
+  --bg: var(--purple-50);
+  --card: var(--surface-card);
+  --text: var(--ink);
+  --text-sub: var(--muted);
+  --accent: var(--purple-700);
+  --accent-soft: var(--purple-100);
+  --line: var(--border);
+
+  --font: 'Noto Sans SC', system-ui, 'PingFang SC', sans-serif;
+  color-scheme: light dark;
+}
+
+/* Modo escuro: fora da paleta dos slides; mantém o roxo como destaque. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14111A;
+    --card: #1E1A26;
+    --text: #ECE9F1;
+    --text-sub: #A1A1AA;
+    --accent: var(--purple-400);
+    --accent-soft: #2A2236;
+    --line: #2F2A38;
+  }
+}

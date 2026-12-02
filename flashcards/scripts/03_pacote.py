@@ -25,7 +25,8 @@ import html
 
 import genanki
 
-from comum_fc import IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, escrever_tsv, ler_tsv
+from comum_fc import (IDC, APKG, CSV, CURADORIA, DERIVADOS, MIDIA, NIVEIS, PACOTE, Log, escrever_tsv, ler_tsv,
+                      sem_cloze)
 
 MINIMO_SUBBARALHO = 5
 RAIZ_DECK = "学中文"
@@ -33,6 +34,14 @@ D_RAD = f"{RAIZ_DECK}::1 偏旁 · Componentes::部首 · Radicais"
 D_CAR_R = f"{RAIZ_DECK}::2 汉字 · Caracteres::部首 · Por radical"
 D_CAR_F = f"{RAIZ_DECK}::2 汉字 · Caracteres::声旁 · Por fonético"
 D_PAL = f"{RAIZ_DECK}::3 词汇 · Palavras"
+D_GRAM = f"{RAIZ_DECK}::5 语法 · Gramática"
+FUNCOES = {  # sub-baralhos de gramática, na ordem em que o Anki os mostra (número no início)
+    "basicas": "01 基本句 · Frases básicas", "perguntas": "02 疑问 · Perguntas", "negacao": "03 否定 · Negação",
+    "lugar": "04 处所 · Lugar", "tempo": "05 时间 · Hora e data", "quantidade": "06 数量 · Números e quantidade",
+    "aspecto": "07 时态 · Aspecto", "grau": "08 程度 · Grau", "comparacao": "09 比较 · Comparação",
+    "modais": "10 能愿动词 · Verbos modais", "adverbios": "11 副词 · Advérbios", "conexao": "12 连接 · Conexão",
+    "preposicoes": "13 介词 · Preposições", "pedidos": "14 祈使 · Pedidos e sugestões", "enfase": "15 强调 · Ênfase",
+}
 OUTROS = "其他 · Outros"
 SEM_FON = "无声旁 · Sem fonético"
 CLASSES = {
@@ -68,6 +77,10 @@ CSS = """
 .nightMode .bloco b { color: #D8B4FE; }
 .ex-hz { font-size: 24px; }
 .ex-py, .meta { color: #6B7280; font-size: 16px; }
+.frase { font-size: 40px; line-height: 1.4; margin: 16px 0 6px; }
+.cloze { color: #7E22CE; font-weight: bold; }
+.nightMode .cloze { color: #D8B4FE; }
+.frase-py { font-size: 22px; color: #6B7280; margin-top: 4px; }
 .revisar { color: #9CA3AF; font-size: 13px; margin-top: 10px; }
 
 /* MODO SÓ IMAGEM: para esconder a tradução nos cartões que têm imagem de sentido,
@@ -161,6 +174,24 @@ class NotaMultiDeck(genanki.Note):
             genanki.Card.write_to_db = original
 
 
+M_GRAMATICA = genanki.Model(
+    1739200104, "学中文 Gramática",
+    fields=[{"name": n} for n in ["Texto", "Pinyin", "Traducao", "Audio", "Estrutura", "Explicacao", "Funcao",
+                                   "Exemplo", "ExemploPinyin", "ExemploTraducao", "Id", "Revisar"]],
+    templates=[{
+        "name": "Lacuna",
+        "qfmt": '<div class="frase">{{cloze:Texto}}</div>',
+        "afmt": '<div class="frase">{{cloze:Texto}}</div><hr id="answer">'
+                '<div class="frase-py">{{Pinyin}}</div><div class="traducao">{{Traducao}}</div>'
+                '<div class="audio">{{Audio}}</div>'
+                '<div class="bloco"><b>Estrutura:</b> {{Estrutura}}<br>{{Explicacao}}</div>'
+                '{{#Exemplo}}<div class="bloco"><div class="ex-hz">{{Exemplo}}</div>'
+                '<div class="ex-py">{{ExemploPinyin}}</div><div>{{ExemploTraducao}}</div></div>{{/Exemplo}}'
+                '<div class="meta">{{Funcao}}</div>'
+                '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
+    }], css=CSS, model_type=genanki.Model.CLOZE)
+
+
 def img(arq):
     return f'<img src="{arq}">' if arq else ""
 
@@ -180,6 +211,9 @@ def main():
     cp = {r["hanzi"]: r for r in ler_tsv(cur["palavras"])}
     cc = {r["hanzi"]: r for r in ler_tsv(cur["caracteres"])}
     cr = {r["radical"]: r for r in ler_tsv(cur["radicais"])}
+    cur_g = CURADORIA / "gramatica_pt.tsv"
+    log.entrada(cur_g)
+    gramatica = [g for g in ler_tsv(cur_g) if g["nivel"] in NIVEIS]
     midia = {}
     for m in ler_tsv(ent["midia"]):
         midia.setdefault((m["tipo"], m["item"], m["campo"]), []).append(m)
@@ -298,10 +332,29 @@ def main():
                          "Revisar": REVISAR, "deck": f"{D_PAL}::{CLASSES[k['classe']]}", "tags": " ".join(tags),
                          "Chave": ch, "due": due[("palavra", ch)]})
 
+    # Gramática: entra junto com o último caractere da frase (due igual ao dele), sem empurrar
+    # a posição dos demais cartões. Frase com caractere acima do nível da estrutura para o script.
+    linhas_g = []
+    nivel_car = {c["hanzi"]: int(c["nivel"]) for c in todos_c}
+    for g in gramatica:
+        frase = sem_cloze(g["texto"])
+        acima = [x for x in sem_cloze(g["texto"]) + g["exemplo"] if x in car_de and nivel_car[x] > int(g["nivel"])]
+        if acima:
+            raise SystemExit(f"ERRO: gramática {g['id']} usa caractere acima do nível {g['nivel']}: {acima}")
+        respostas = "".join(m for m in __import__("re").findall(r"\{\{c\d+::(.*?)(?:::[^}]*)?\}\}", g["texto"]))
+        tags = [f"hsk::{g['nivel']}", f"funcao::{g['funcao']}"] + [f"hanzi::{x}" for x in dict.fromkeys(respostas) if x in car_de]
+        linhas_g.append({"Texto": g["texto"], "Pinyin": g["pinyin"], "Traducao": g["pt"],
+                         "Audio": audio("gramatica", g["id"]), "Estrutura": g["estrutura"],
+                         "Explicacao": g["explicacao"], "Funcao": FUNCOES[g["funcao"]].split(" · ", 1)[1].lower(),
+                         "Exemplo": g["exemplo"], "ExemploPinyin": g["exemplo_pinyin"], "ExemploTraducao": g["exemplo_pt"],
+                         "Id": g["id"], "Revisar": "Frase, explicação e exemplo escritos por IA: revisar.", "deck": f"{D_GRAM}::{FUNCOES[g['funcao']]}",
+                         "tags": " ".join(tags), "due": max(due[("caractere", x)] for x in frase if x in car_de)})
+
     # ---------- CSVs ----------
     for nome, modelo, linhas, extra in [("radicais", M_RADICAL, linhas_r, []),
                                          ("caracteres", M_CARACTERE, linhas_c, ["deck_fonetico"]),
-                                         ("palavras", M_PALAVRA, linhas_p, ["Chave"])]:
+                                         ("palavras", M_PALAVRA, linhas_p, ["Chave"]),
+                                         ("gramatica", M_GRAMATICA, linhas_g, [])]:
         campos = [f["name"] for f in modelo.fields]
         cab = campos + ["deck"] + extra + ["tags", "due"]
         cam = CSV / f"{nome}.tsv"
@@ -336,6 +389,10 @@ def main():
         n = genanki.Note(M_PALAVRA, [str(l[f["name"]]) for f in M_PALAVRA.fields], tags=l["tags"].split(),
                          guid=genanki.guid_for("palavra", l["Chave"]), due=l["due"])
         deck_estavel(l["deck"]).add_note(n)
+    for l in linhas_g:
+        n = genanki.Note(M_GRAMATICA, [str(l[f["name"]]) for f in M_GRAMATICA.fields], tags=l["tags"].split(),
+                         guid=genanki.guid_for("gramatica", l["Id"]), due=l["due"])
+        deck_estavel(l["deck"]).add_note(n)
     for ms in midia.values():
         for m in ms:
             if m["arquivo"]:
@@ -350,7 +407,8 @@ def main():
     saida = APKG / PACOTE
     genanki.Package(list(decks.values()), media_files=sorted(arquivos)).write_to_file(saida)
     log.linha(f"Notas: {len(linhas_r)} radicais, {len(linhas_c)} caracteres ({2 * len(linhas_c)} cartões), "
-              f"{len(linhas_p)} palavras; total de cartões {len(linhas_r) + 2 * len(linhas_c) + len(linhas_p)}")
+              f"{len(linhas_p)} palavras, {len(linhas_g)} estruturas de gramática; "
+              f"total de cartões {len(linhas_r) + 2 * len(linhas_c) + len(linhas_p) + len(linhas_g)}")
     log.linha(f"Sub-baralhos: {len(decks)}; arquivos de mídia: {len(arquivos)}")
     for nome in sorted(decks):
         log.linha(f"  {nome}: {len(decks[nome].notes)} notas")

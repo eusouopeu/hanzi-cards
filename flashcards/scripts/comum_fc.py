@@ -3,6 +3,7 @@
 Reaproveita analises/scripts/comum.py (checksums, manifesto, Log) e redireciona
 os logs para flashcards/logs/.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +27,11 @@ Log = comum.Log
 # Níveis HSK 2.0 incluídos no baralho; cada leva acrescenta um.
 NIVEIS = {"1", "2"}
 PACOTE = "学中文_HSK1-2.apkg"
+
+def sem_cloze(texto: str) -> str:
+    """Tira a marcação de lacuna do Anki: "我{{c1::是}}学生" -> "我是学生"."""
+    return re.sub(r"\{\{c\d+::(.*?)(::[^}]*)?\}\}", r"\1", texto)
+
 
 IDC = set("⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻")
 

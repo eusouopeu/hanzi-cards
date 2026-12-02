@@ -1,0 +1,62 @@
+---
+import '@fontsource/noto-sans-sc/400.css';
+import '@fontsource/noto-sans-sc/700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Estudos de mandarim e da China: análises, flashcards e downloads.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const nav = [
+  { href: `${base}/`, label: '首页', pt: 'Início' },
+  { href: `${base}/sobre/`, label: '关于', pt: 'Sobre' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <title>{title === '学中文' ? title : `${title} · 学中文`}</title>
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container topo-linha">
+        <a class="marca" href={`${base}/`}>学中文</a>
+        <nav aria-label="Principal">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path === item.href.replace(/\/$/, '') ? 'page' : undefined}>
+              <span class="zh">{item.label}</span> {item.pt}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="container rodape">
+      <p class="sub">
+        Dados, scripts e specs em
+        <a href="https://github.com/eusouopeu/estudos-china-mandarim">github.com/eusouopeu/estudos-china-mandarim</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .topo { border-bottom: 1px solid var(--line); background: var(--card); }
+  .topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; flex-wrap: wrap; }
+  .marca { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--accent); }
+  nav { display: flex; gap: 16px; }
+  nav a { text-decoration: none; color: var(--text-sub); padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a[aria-current='page'] { color: var(--accent); border-bottom-color: var(--accent); }
+  main { padding-top: 40px; padding-bottom: 40px; }
+  .rodape { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 32px; font-size: 0.875rem; }
+</style>
