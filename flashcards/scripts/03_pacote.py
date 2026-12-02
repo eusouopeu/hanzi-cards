@@ -109,18 +109,18 @@ M_CARACTERE = genanki.Model(
     templates=[
         {"name": "义 Sentido",
          "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">义</div>',
-         "afmt": AFMT_CAR + '<div class="bloco"><b>部首</b> {{Radical}}'
-                 '{{#Semantico}}<br><b>形旁</b> {{Semantico}}{{/Semantico}}<br><b>类型</b> {{Tipo}}'
-                 '<br><b>组成</b> {{Decomposicao}} · {{Tracos}} traços'
+         "afmt": AFMT_CAR + '<div class="bloco"><b>Radical:</b> {{Radical}}'
+                 '{{#Semantico}}<br><b>Componente de sentido:</b> {{Semantico}}{{/Semantico}}<br><b>Tipo:</b> {{Tipo}}'
+                 '<br><b>Composição:</b> {{Decomposicao}} · {{Tracos}} traços'
                  '</div>'
-                 '<div class="bloco"><b>词</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}}</div></div>'
+                 '<div class="bloco"><b>Palavras:</b> {{Palavras}}<div class="meta">frequência nº {{Frequencia}}</div></div>'
                  '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
         {"name": "音 Som",
          "qfmt": '<div class="hanzi">{{Hanzi}}</div><div class="tarefa">音</div>',
-         "afmt": AFMT_CAR + '<div class="bloco">{{#Fonetico}}<b>声旁</b> {{Fonetico}}{{/Fonetico}}'
-                 '{{^Fonetico}}<b>声旁</b> sem componente fonético ({{Tipo}}){{/Fonetico}}'
-                 '<br><b>部首</b> {{Radical}}</div>'
-                 '<div class="bloco"><b>词</b> {{Palavras}}</div>'
+         "afmt": AFMT_CAR + '<div class="bloco">{{#Fonetico}}<b>Componente fonético:</b> {{Fonetico}}{{/Fonetico}}'
+                 '{{^Fonetico}}<b>Componente fonético:</b> nenhum ({{Tipo}}){{/Fonetico}}'
+                 '<br><b>Radical:</b> {{Radical}}</div>'
+                 '<div class="bloco"><b>Palavras:</b> {{Palavras}}</div>'
                  '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}'},
     ], css=CSS, sort_field_index=0)
 
@@ -134,7 +134,7 @@ M_RADICAL = genanki.Model(
         "afmt": '{{FrontSide}}<hr id="answer"><div class="img">{{Imagem}}</div>'
                 '<div class="pinyin">{{Nome}}{{#Pinyin}} · {{Pinyin}}{{/Pinyin}}</div>' + TRAD +
                 '<div class="audio">{{Audio}}</div>'
-                '<div class="bloco"><b>例</b> {{Exemplos}}<div class="meta">{{Caracteres}} caracteres no HSK 1-6</div></div>'
+                '<div class="bloco"><b>Exemplos:</b> {{Exemplos}}<div class="meta">{{Caracteres}} caracteres no HSK 1-6</div></div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, sort_field_index=0)
 
