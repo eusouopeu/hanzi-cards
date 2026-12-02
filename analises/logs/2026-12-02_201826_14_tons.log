@@ -1,0 +1,21 @@
+Script: analises/scripts/14_tons.py
+SHA-256 do script: a1afc5d3f1ad22c3ce3b4762a8b854359a938827104e427d66a27be0a91b4c09
+Início: 2026-12-02 20:18:26
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+Palavras distintas: 4993
+Duas sílabas começando com tom neutro (fora da Matriz): 起来
+Muda na fala (3-3): 126
+Muda na fala (不): 19
+Muda na fala (一): 25
+Grupos de pares mínimos (2+ sílabas): 189
+SAÍDA    analises/planilhas/tons.xlsx  sha256=3dbf422cca680f17f8490370af2b27534b946561803efb35b8460c409fb112cf
+
+Fim: 2026-12-02 20:18:26

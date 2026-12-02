@@ -14,6 +14,7 @@ export function getStaticPaths() {
 const { b } = Astro.props as { b: ResumoBaralho };
 const { pt } = partesNome(b.nome);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const PARES_TONS = [1, 2, 3, 4].flatMap((a) => [1, 2, 3, 4, 0].map((c) => `${a}-${c}`));
 
 // Sub-baralhos agrupados pelo primeiro nível ("部首 · Por radical::口 口字旁" fica no grupo "部首 · Por radical").
 const grupos = new Map<string, { valor: string; rotulo: string; cartoes: number }[]>();
@@ -49,6 +50,16 @@ for (const s of b.subbaralhos) {
         )}
       </select>
     </label>
+    {b.slug === 'palavras' && (
+      <label class="campo">
+        <span>Tons (duas sílabas)</span>
+        <select name="tons">
+          <option value="">Todos</option>
+          {PARES_TONS.map((p) => <option value={p}>{p.replace(/-0$/, '-neutro')}</option>)}
+        </select>
+      </label>
+    )}
+    <p class="recorte" id="recorte" hidden><span id="recorte-txt"></span> <a id="recorte-limpar" href="#">Limpar</a></p>
     <label class="campo">
       <span>Busca</span>
       <input name="q" type="search" placeholder="hanzi, pinyin ou tradução" autocomplete="off" />
@@ -86,6 +97,7 @@ for (const s of b.subbaralhos) {
   import { frente, verso, textoBusca, normalizar } from '../../../lib/cartao';
   import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
   import { carregarLigacoes, ligar } from '../../../lib/ligar';
+  import { lerRecorte, passa, rotuloRecorte, semRecorte } from '../../../lib/recorte';
   import { itemDaNota, alternarGlossario, noGlossario, aoMudarGlossario } from '../../../lib/glossario';
 
   const form = document.getElementById('filtros') as HTMLFormElement;
@@ -128,14 +140,26 @@ for (const s of b.subbaralhos) {
     return a;
   }
 
+  // Recorte vindo das análises (?tons=3-4, ?tag=fono::工): o par de tons vai para o seletor; a família vira um aviso com "Limpar".
+  const recorte = lerRecorte();
+  const selTons = form.elements.namedItem('tons') as HTMLSelectElement | null;
+  if (selTons && recorte.tons) selTons.value = recorte.tons;
+  if (recorte.tag) {
+    document.getElementById('recorte-txt')!.textContent = `Só a ${rotuloRecorte({ tons: '', tag: recorte.tag })}.`;
+    (document.getElementById('recorte-limpar') as HTMLAnchorElement).href = semRecorte();
+    document.getElementById('recorte')!.hidden = false;
+  }
+
   function filtrar() {
     const d = new FormData(form);
     const sub = String(d.get('sub') ?? '');
     const q = normalizar(String(d.get('q') ?? ''));
     const niveis = lerNiveis();
+    const r = { ...recorte, tons: String(d.get('tons') ?? '') };
     document.body.classList.toggle('so-imagem', d.has('soImagem'));
     lista = baralho.cartoes.filter((c) => {
       const n = baralho.notas[c.nota];
+      if (!passa(n, r)) return false;
       if (sub && !(sub.endsWith('::') ? c.sub.startsWith(sub) : c.sub === sub)) return false;
       if (n.nivel !== null && !niveis.has(n.nivel)) return false;
       if (q && !busca.get(c.nota)!.includes(q)) return false;
@@ -246,6 +270,7 @@ for (const s of b.subbaralhos) {
 </script>
 
 <style>
+  .recorte { flex-basis: 100%; margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--accent); }
   .painel { margin: 24px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
   .painel summary { cursor: pointer; padding: 12px 16px; font-size: 0.875rem; color: var(--text-sub); }
   .painel[open] summary { padding-bottom: 0; }

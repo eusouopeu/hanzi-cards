@@ -28,6 +28,9 @@ python3 analises/scripts/01_baixar_fontes.py                 # só baixa o que f
 ~/.venvs/hsk/bin/python analises/scripts/10_colunas_radicais.py       # gera colunas_radicais.xlsx (3 colunas de 2 fonéticos × 3 radicais, slide 2.6); recalcular no LibreOffice
 ~/.venvs/hsk/bin/python analises/scripts/11_conexoes_hsk.py 6         # gera conexoes_hsk1a6.xlsx (15 caracteres que formam mais palavras, com traços); aceita 3 ou 4; recalcular no LibreOffice
 ~/.venvs/hsk/bin/python analises/scripts/12_roteiro_niveis.py           # gera roteiro_niveis.xlsx (caracteres HSK 4-6 nas falas do roteiro); recalcular no LibreOffice
+~/.venvs/hsk/bin/python analises/scripts/13_fonetico_regularidade.py  # gera fonetico_regularidade.xlsx (quanto o fonético acerta o som, por família)
+~/.venvs/hsk/bin/python analises/scripts/14_tons.py                    # gera tons.xlsx (pares de tons, mudanças de tom na fala, pares mínimos)
+~/.venvs/hsk/bin/python analises/scripts/15_radicais_familias.py       # gera radicais_familias.xlsx (famílias de radical por nível e papel do radical)
 ```
 
 ## A planilha

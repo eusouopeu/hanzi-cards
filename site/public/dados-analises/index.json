@@ -145,6 +145,70 @@
    ]
   },
   {
+   "slug": "fonetico-regularidade",
+   "titulo": "Quanto o fonético acerta o som",
+   "resumo": "Quanto o componente fonético acerta o som dos caracteres do HSK 1-6.",
+   "planilha": "analises/planilhas/fonetico_regularidade.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 13
+    },
+    {
+     "nome": "Famílias",
+     "linhas": 385
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 1723
+    }
+   ]
+  },
+  {
+   "slug": "tons",
+   "titulo": "Pares de tons",
+   "resumo": "Pares de tons das palavras do HSK 1-6, mudanças de tom (3-3, 不, 一) e pares mínimos de tom.",
+   "planilha": "analises/planilhas/tons.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 8
+    },
+    {
+     "nome": "Matriz",
+     "linhas": 13
+    },
+    {
+     "nome": "Palavras",
+     "linhas": 4994
+    },
+    {
+     "nome": "Pares mínimos",
+     "linhas": 190
+    }
+   ]
+  },
+  {
+   "slug": "radicais-familias",
+   "titulo": "Famílias de radical",
+   "resumo": "Famílias de radical no HSK 1-6: caracteres por nível, papel do radical e palavras que usam a família.",
+   "planilha": "analises/planilhas/radicais_familias.xlsx",
+   "abas": [
+    {
+     "nome": "Resumo",
+     "linhas": 8
+    },
+    {
+     "nome": "Famílias",
+     "linhas": 170
+    },
+    {
+     "nome": "Caracteres",
+     "linhas": 2633
+    }
+   ]
+  },
+  {
    "slug": "afixos",
    "titulo": "Afixos: 家, 可, 反, 非, 有",
    "resumo": "Conta as palavras com o sufixo 家 e os quase-prefixos 可, 反, 非 e 有, separando o uso afixal.",
@@ -182,7 +246,7 @@
   }
  ],
  "origem": {
-  "script_sha256": "7f1c0b7e3727128ac54d08f2dc33b11128369f7b57b536051bcee2df5d286cae",
-  "gerado_em": "2026-12-02T19:33:20"
+  "script_sha256": "d75a8297e1106e0bcc60153a85ba676955969f800b2576cdadd313b9157de9c4",
+  "gerado_em": "2026-12-02T20:20:04"
  }
 }

@@ -1,0 +1,118 @@
+---
+// Página de uma família (fonético ou radical): o componente, números da família e os caracteres por nível,
+// com links para folhear e ouvir só a família. Cada hanzi abre a ficha.
+import Base from '../../layouts/Base.astro';
+import { num, pct } from '../../lib/analises';
+import type { Familia } from '../../lib/familias';
+import { CLASSES_FONETICO } from '../../lib/familias';
+import '../../styles/analises.css';
+
+interface Props { f: Familia; tipo: 'fonetico' | 'radical'; anterior?: Familia; seguinte?: Familia }
+const { f, tipo, anterior, seguinte } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const fon = tipo === 'fonetico';
+const raiz = fon ? `${base}/fonetico/` : `${base}/radicais/`;
+const nomeTipo = fon ? 'Fonético' : 'Radical';
+const tag = encodeURIComponent(f.tag);
+const explica = fon ? CLASSES_FONETICO.find(([c]) => c === f.classe)?.[1] : '';
+const niveis = [1, 2, 3, 4, 5, 6].map((k) => ({ k, ms: f.membros.filter((m) => m.nivel === k) })).filter((x) => x.ms.length);
+const numeros = fon
+  ? [['Mesma sílaba e tom', f.taxas[0]], ['Mesma sílaba', f.taxas[1]], ['Pelo menos rima', f.taxas[2]]] as [string, number][]
+  : [['Faz parte da ideia', f.taxas[0]], ['Só classificação', f.taxas[1]]] as [string, number][];
+const href = (x: Familia) => `${raiz}${encodeURIComponent(x.chave)}/`;
+---
+<Base title={`${nomeTipo} ${f.chave}`} description={`Família do ${nomeTipo.toLowerCase()} ${f.chave}: ${f.total} caracteres do HSK 1-6.`}>
+  <p class="trilha"><a href={`${base}/`}>Análises</a> › <a href={raiz}>{fon ? 'Famílias de fonético' : 'Famílias de radical'}</a></p>
+  <div class="topo-fam">
+    <button type="button" class="fam-hz" lang="zh-Hans" data-ficha={f.chave} data-tipo={fon ? undefined : 'r'} aria-label={`${f.chave}: abrir ficha`}>{f.chave}</button>
+    <div>
+      <h1>{nomeTipo} {f.chave}</h1>
+      <p class="fam-py">{f.pinyin}{f.pt && <span> · {f.pt}</span>}</p>
+      <p class="sub">{num(f.total)} caracteres no HSK 1-6, a partir do HSK {f.primeiro}{!fon && f.palavras ? ` · ${num(f.palavras)} palavras usam a família` : ''}</p>
+      {fon && <p class="classe"><span class={`selo cl-${f.classe.replace(/\s/g, '')}`}>{f.classe}</span> {explica}</p>}
+    </div>
+  </div>
+
+  <ul class="numeros">
+    {numeros.map(([r, v]) => (
+      <li class="card"><b>{pct(v, 0)}</b><span>{r}</span><i style={`--p:${v}`} /></li>
+    ))}
+  </ul>
+
+  <div class="acoes-fam">
+    <a class="botao primario" href={`${base}/praticar/caracteres/?tag=${tag}`}>Folhear a família</a>
+    <a class="botao" href={`${base}/praticar/caracteres/ouvir/?tag=${tag}`}>Ouvir a família</a>
+    {!fon && <a class="botao" href={`${base}/praticar/palavras/?tag=${tag}`}>Palavras da família</a>}
+  </div>
+
+  {niveis.map(({ k, ms }) => (
+    <section class="nivel-fam">
+      <h2>HSK {k} <small>{ms.length}</small></h2>
+      <ul class="membros">
+        {ms.map((m) => (
+          <li>
+            <button type="button" class="m-hz" lang="zh-Hans" data-ficha={m.hz} data-tipo="c">{m.hz}</button>
+            <span class="m-py">{m.pinyin}</span>
+            <span class="m-pt sub">{m.pt}</span>
+            {fon
+              ? <span class={`m-rel r${m.valor}`}>{m.extra}</span>
+              : <span class="m-rel">{m.extra}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <nav class="paginacao" aria-label={`Outras famílias de ${nomeTipo.toLowerCase()}`}>
+    {anterior ? <a href={href(anterior)}>← {anterior.chave}</a> : <span />}
+    {seguinte ? <a href={href(seguinte)}>{seguinte.chave} →</a> : <span />}
+  </nav>
+</Base>
+
+<style>
+  .topo-fam { display: flex; gap: 20px; align-items: center; margin-top: 8px; }
+  .topo-fam h1 { margin: 0; }
+  .fam-hz {
+    font: inherit; font-size: 4.5rem; line-height: 1; width: 112px; height: 112px; flex: none; border-radius: 24px; cursor: pointer;
+    border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--text);
+  }
+  .fam-py { margin: 4px 0; color: var(--accent); font-weight: 700; font-size: 1.125rem; }
+  .fam-py span { color: var(--text); font-weight: 400; }
+  .topo-fam .sub { margin: 0; font-size: 0.875rem; }
+  .classe { margin: 8px 0 0; font-size: 0.875rem; }
+  .cl-Confiável { background: #DCFCE7; color: #166534; }
+  .cl-Sórima { background: var(--accent-soft); color: var(--accent); }
+  .cl-Enganoso { background: #FEE2E2; color: #991B1B; }
+  .numeros { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .numeros li { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; position: relative; overflow: hidden; }
+  .numeros b { font-size: 1.75rem; }
+  .numeros span { font-size: 0.8125rem; color: var(--text-sub); }
+  .numeros i { position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p) * 100%); background: var(--accent); }
+  .acoes-fam { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+  .nivel-fam h2 { font-size: 1.125rem; margin: 28px 0 10px; }
+  .nivel-fam h2 small { font-weight: 400; color: var(--text-sub); font-size: 0.875rem; }
+  .membros { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .membros li {
+    display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+  }
+  .m-hz { grid-row: 1 / 4; font: inherit; font-size: 2.25rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--text); padding: 0; }
+  .m-hz:hover { color: var(--accent); }
+  .m-py { color: var(--accent); font-weight: 700; }
+  .m-pt { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-rel { font-size: 0.75rem; justify-self: start; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--text-sub); }
+  .m-rel.r3, .m-rel.r2 { background: #DCFCE7; color: #166534; }
+  .m-rel.r1 { background: var(--accent-soft); color: var(--accent); }
+  .m-rel.r0 { background: #FEE2E2; color: #991B1B; }
+  :root[data-tema='escuro'] .m-rel.r3, :root[data-tema='escuro'] .m-rel.r2, :root[data-tema='escuro'] .cl-Confiável { background: #14532D; color: #BBF7D0; }
+  :root[data-tema='escuro'] .m-rel.r0, :root[data-tema='escuro'] .cl-Enganoso { background: #7F1D1D; color: #FECACA; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema='claro']) .m-rel.r3, :root:not([data-tema='claro']) .m-rel.r2, :root:not([data-tema='claro']) .cl-Confiável { background: #14532D; color: #BBF7D0; }
+    :root:not([data-tema='claro']) .m-rel.r0, :root:not([data-tema='claro']) .cl-Enganoso { background: #7F1D1D; color: #FECACA; }
+  }
+  .paginacao { display: flex; justify-content: space-between; margin-top: 40px; font-weight: 700; }
+  .paginacao a { text-decoration: none; }
+  @media (max-width: 600px) {
+    .fam-hz { width: 88px; height: 88px; font-size: 3.5rem; }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import IndiceFamilias from '../../components/familias/IndiceFamilias.astro';
+import { CLASSES_FONETICO, familiasFonetico } from '../../lib/familias';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const todas = familiasFonetico();
+const grupos = [
+  ...CLASSES_FONETICO.map(([nome, nota]) => ({ nome, nota, itens: todas.filter((f) => f.classe === nome && f.total >= 3) })),
+  { nome: 'Famílias de dois caracteres', nota: 'Pequenas demais para classificar; o selo de cada uma fica na página dela.', itens: todas.filter((f) => f.total < 3) },
+];
+---
+<IndiceFamilias
+  tipo="fonetico"
+  titulo="Famílias de fonético"
+  lead="Caracteres do HSK 1-6 agrupados pelo componente que dá o som, do mais confiável ao que engana. A barra mostra quantos têm a mesma sílaba do fonético."
+  grupos={grupos}
+  analise={{ href: `${base}/analises/fonetico-regularidade/`, texto: 'Ver a análise completa' }}
+  rotuloTaxa="mesma sílaba"
+/>

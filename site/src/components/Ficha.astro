@@ -4,6 +4,11 @@
 // tipo, nível, áudio e onde ele aparece; daí o estudante abre o cartão no Folhear ou salva no glossário.
 // Embaixo no celular, centralizada no computador.
 import Icone from './Icone.astro';
+import { familiasFonetico, familiasRadical } from '../lib/familias';
+
+// Componentes que têm página de família, para o link "Família" da ficha.
+const fon = familiasFonetico().map((f) => f.chave).join('');
+const rad = familiasRadical().map((f) => f.chave).join('');
 ---
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-hz">
   <div class="ficha-corpo">
@@ -21,6 +26,7 @@ import Icone from './Icone.astro';
       <p class="ficha-rotulo" id="ficha-rotulo">Aparece em:</p>
       <ul class="ficha-lista" id="ficha-lista"></ul>
     </div>
+    <p class="ficha-familias" id="ficha-familias" data-fon={fon} data-rad={rad} hidden></p>
     <div class="ficha-acoes">
       <button type="button" class="botao" id="ficha-voltar">Voltar</button>
       <button type="button" class="botao ficha-salvar" id="ficha-salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário"><Icone nome="bookmark" /></button>
@@ -38,12 +44,16 @@ import Icone from './Icone.astro';
   const NOMES: Record<string, string> = { palavras: 'Palavras', caracteres: 'Caracteres', componentes: 'Componentes' };
   const BARALHO: Record<string, string> = { palavras: '词汇 · Palavras', caracteres: '汉字 · Caracteres', componentes: '偏旁 · Componentes' };
   const MAX = 3;
+  const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
   const $ = (id: string) => document.getElementById(id)!;
   const dlg = $('ficha') as HTMLDialogElement;
   const lista = $('ficha-lista');
   const salvar = $('ficha-salvar') as HTMLButtonElement;
   const abrir = $('ficha-abrir') as HTMLAnchorElement;
   const somBtn = $('ficha-som') as HTMLButtonElement;
+  const famEl = $('ficha-familias');
+  const famFon = new Set([...(famEl.dataset.fon ?? '')]);
+  const famRad = new Set([...(famEl.dataset.rad ?? '')]);
 
   interface Vista { hz: string; tipo?: string }
   let pilha: Vista[] = [];
@@ -126,6 +136,12 @@ import Icone from './Icone.astro';
     lista.replaceChildren(...itens.map(([k, t]) => item(k, t)));
     $('ficha-aparece').hidden = !itens.length;
     salvar.hidden = abrir.hidden = !alvo;
+    // Família: o próprio hanzi como fonético ou radical; num caractere, também o fonético e o radical dele.
+    const links: [string, string][] = [];
+    if (famFon.has(hz)) links.push([`${BASE}/fonetico/${encodeURIComponent(hz)}/`, `Família do fonético ${hz}`]);
+    if (famRad.has(hz)) links.push([`${BASE}/radicais/${encodeURIComponent(hz)}/`, `Família do radical ${hz}`]);
+    famEl.replaceChildren(...links.map(([h, t]) => { const a = document.createElement('a'); a.href = h; a.textContent = `${t} →`; return a; }));
+    famEl.hidden = !links.length;
     if (alvo) abrir.href = hrefNota(alvo[0], alvo[1]);
     $('ficha-voltar').textContent = pilha.length > 1 ? 'Voltar' : 'Fechar';
     pintarSalvar();
@@ -208,6 +224,8 @@ import Icone from './Icone.astro';
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .ficha-som:hover { background: var(--accent-soft); color: var(--accent); }
+  .ficha-familias { margin: -6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.875rem; font-weight: 700; }
+  .ficha-familias :global(a) { text-decoration: none; }
   .ficha-rotulo { margin: 0 0 8px; font-size: 0.875rem; font-weight: 700; }
   .ficha-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9375rem; }
   .ficha-lista :global(button) {

@@ -52,6 +52,9 @@ ANALISES = [
     ("grade-fonetica", "grade_fonetica.xlsx", "Grades de fonético × semântico", []),
     ("colunas-radicais", "colunas_radicais.xlsx", "Mesmo fonético, radicais diferentes", []),
     ("radicais-consistencia", "radicais_consistencia.xlsx", "Quanto o radical diz do sentido", []),
+    ("fonetico-regularidade", "fonetico_regularidade.xlsx", "Quanto o fonético acerta o som", []),
+    ("tons", "tons.xlsx", "Pares de tons", []),
+    ("radicais-familias", "radicais_familias.xlsx", "Famílias de radical", []),
     ("afixos", "afixos.xlsx", "Afixos: 家, 可, 反, 非, 有", []),
     ("roteiro-niveis", "roteiro_niveis.xlsx", "Caracteres difíceis no roteiro da apresentação", []),
 ]

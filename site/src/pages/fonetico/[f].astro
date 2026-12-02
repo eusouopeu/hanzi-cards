@@ -1,0 +1,11 @@
+---
+import PaginaFamilia from '../../components/familias/PaginaFamilia.astro';
+import { familiasFonetico, type Familia } from '../../lib/familias';
+
+export function getStaticPaths() {
+  const l = familiasFonetico();
+  return l.map((f, i) => ({ params: { f: f.chave }, props: { f, anterior: l[i - 1], seguinte: l[i + 1] } }));
+}
+const { f, anterior, seguinte } = Astro.props as { f: Familia; anterior?: Familia; seguinte?: Familia };
+---
+<PaginaFamilia f={f} tipo="fonetico" anterior={anterior} seguinte={seguinte} />

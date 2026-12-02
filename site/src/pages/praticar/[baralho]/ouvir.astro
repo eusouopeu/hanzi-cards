@@ -24,6 +24,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <Modos slug={b.slug} atual="ouvir" />
   </div>
   <p class="lead">Português, depois três vezes o mandarim: repita em voz alta em cada pausa.</p>
+  <p class="recorte" id="recorte" hidden><span id="recorte-txt"></span> <a id="recorte-limpar" href="#">Ouvir o baralho todo</a></p>
 
   <section class="radio" id="radio" data-slug={b.slug} aria-label="Reprodução">
     <div class="painel">
@@ -70,6 +71,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
   import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
   import type { Baralho } from '../../../lib/baralhos';
+  import { lerRecorte, passa, rotuloRecorte, semRecorte } from '../../../lib/recorte';
 
   const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
   const raiz = document.getElementById('radio')!;
@@ -235,10 +237,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   fetch(`${BASE}/dados/baralhos/${slug}.json`).then((r) => r.json()).then((b: Baralho) => {
     const vistas = new Set<string>();
+    const recorte = lerRecorte();
+    if (recorte.tons || recorte.tag) {
+      $('recorte-txt').textContent = `Só ${rotuloRecorte(recorte)}.`;
+      ($('recorte-limpar') as HTMLAnchorElement).href = semRecorte();
+      $('recorte').hidden = false;
+    }
     for (const c of [...b.cartoes].sort((x, y) => x.due - y.due)) {
       if (vistas.has(c.nota)) continue;
       vistas.add(c.nota);
       const n = b.notas[c.nota];
+      if (!passa(n, recorte)) continue;
       const k = n.campos;
       const som = (k.Audio ?? '').match(/\[sound:([^\]]+)\]/)?.[1];
       todos.push({
@@ -257,6 +266,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <style>
   .lead { margin: 12px 0 0; max-width: 62ch; }
+  .recorte { margin: 8px 0 0; font-weight: 700; color: var(--accent); }
   .radio { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 560px; }
   .painel { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; text-align: center; }
   .fase { margin: 0; font-weight: 700; color: var(--accent); font-size: 1rem; min-height: 1.5em; }

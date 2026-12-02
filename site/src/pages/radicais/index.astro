@@ -1,0 +1,20 @@
+---
+import IndiceFamilias from '../../components/familias/IndiceFamilias.astro';
+import { familiasRadical } from '../../lib/familias';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const todas = familiasRadical();
+const grupos = [
+  { nome: 'Famílias grandes', nota: 'Dez caracteres ou mais no HSK 1-6.', itens: todas.filter((f) => f.total >= 10) },
+  { nome: 'Famílias médias', nota: 'De cinco a nove caracteres.', itens: todas.filter((f) => f.total >= 5 && f.total < 10) },
+  { nome: 'Famílias pequenas', nota: 'De dois a quatro caracteres.', itens: todas.filter((f) => f.total < 5) },
+];
+---
+<IndiceFamilias
+  tipo="radical"
+  titulo="Famílias de radical"
+  lead="Caracteres do HSK 1-6 agrupados pelo radical, com as variantes juntas (氵 e 水, 亻 e 人). A barra mostra em quantos o radical faz parte da ideia do caractere."
+  grupos={grupos}
+  analise={{ href: `${base}/analises/radicais-familias/`, texto: 'Ver a análise completa' }}
+  rotuloTaxa="na ideia"
+/>

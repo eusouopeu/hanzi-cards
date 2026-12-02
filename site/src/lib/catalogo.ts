@@ -10,7 +10,10 @@ export interface ItemCatalogo extends ItemIndice {
 
 /** Categorias do site, na ordem de leitura. Categoria sem análise ainda não aparece. */
 const GRUPOS: { nome: string; itens: [string, string][] }[] = [
-  { nome: 'Tons', itens: [] },
+  {
+    nome: 'Tons',
+    itens: [['tons', 'Pares de tons das palavras de duas sílabas, mudanças de tom na fala e pares mínimos.']],
+  },
   {
     nome: 'Componentes',
     itens: [
@@ -18,6 +21,8 @@ const GRUPOS: { nome: string; itens: [string, string][] }[] = [
       ['radicais-consistencia', 'Consistência do radical como pista de significado.'],
       ['grade-fonetica', 'Matrizes de componente fonético por radical.'],
       ['colunas-radicais', 'Colunas de caracteres que compartilham o som e mudam o sentido.'],
+      ['fonetico-regularidade', 'Quanto o componente fonético acerta o som, família por família.'],
+      ['radicais-familias', 'Cada família de radical: caracteres por nível, papel do radical e palavras.'],
     ],
   },
   {
@@ -57,6 +62,9 @@ export function gruposDoCatalogo(): { nome: string; itens: ItemCatalogo[] }[] {
  */
 const PRINCIPAIS: Record<string, string[]> = {
   afixos: ['Resumo', 'Palavras'],
+  'fonetico-regularidade': ['Resumo', 'Famílias'],
+  'radicais-familias': ['Resumo', 'Famílias'],
+  tons: ['Resumo', 'Pares mínimos'],
   'colunas-radicais': ['Colunas'],
   conexoes: ['Matriz'],
   'grade-fonetica': ['Grades', 'Grades com lacunas', 'HSK 1-4 e som'],
@@ -118,6 +126,24 @@ export function conclusao(a: Analise): string | null {
         const g = aba(a, 'Grades').linhas.slice(1);
         const melhor = g.reduce((m, x) => (n(x[19]) > n(m[19]) ? x : m), g[0]);
         return `Na grade mais completa (${t(melhor[1])}), ${num(n(melhor[19]))} das 16 casas são caracteres do HSK 1-6.`;
+      }
+      case 'fonetico-regularidade': {
+        const l = aba(a, 'Resumo').linhas.find((x) => x[0] === 'HSK 1-6');
+        if (!l) return null;
+        return `O fonético dá a sílaba exata em ${pct(n(l[3]))} dos ${num(n(l[1]))} caracteres com fonético; pelo menos a rima, em ${pct(n(l[4]))}.`;
+      }
+      case 'tons': {
+        const m = aba(a, 'Matriz').linhas.slice(2, 6);
+        const cols = ['1', '2', '3', '4', 'neutro'];
+        let melhor = ['', 0] as [string, number];
+        for (const x of m) x.slice(1).forEach((v, j) => { if (n(v) > melhor[1]) melhor = [`${t(x[0])}-${cols[j]}`, n(v)]; });
+        const l = aba(a, 'Resumo').linhas.find((x) => x[0] === 'HSK 1-6');
+        return `${melhor[0]} é o par de tons mais comum: ${num(melhor[1])} das ${num(n(l?.[2]))} palavras de duas sílabas do HSK 1-6.`;
+      }
+      case 'radicais-familias': {
+        const l = aba(a, 'Resumo').linhas.find((x) => x[0] === 'HSK 1-6');
+        if (!l) return null;
+        return `O radical faz parte da ideia em ${pct(n(l[4]))} dos caracteres; em ${pct(n(l[5]))}, só serve para achar o caractere no dicionário.`;
       }
       default:
         return null;

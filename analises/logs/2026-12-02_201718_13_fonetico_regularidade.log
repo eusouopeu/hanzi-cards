@@ -1,0 +1,33 @@
+Script: analises/scripts/13_fonetico_regularidade.py
+SHA-256 do script: f0605380607cc9629674d4ededf4716be040cfdf03e213ab4e70baf735e6b8ef
+Início: 2026-12-02 20:17:18
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  _dados/brutos/makemeahanzi_dictionary.txt  sha256=744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203
+ENTRADA  _dados/brutos/hsk20_nivel1.json  sha256=63ebbe4aa1b8af45bc2bd135f804e0a958430186fda8ff65c31c2d87865a89c5
+ENTRADA  _dados/brutos/hsk20_nivel2.json  sha256=ff3eec98bb02678ad6ec0ab96843abf574caf837b6b4883c36a069ac4551cfca
+ENTRADA  _dados/brutos/hsk20_nivel3.json  sha256=92823c20766b05cb01a56dd341f32909f1f2a1125e2caaab2dde6f6016072649
+ENTRADA  _dados/brutos/hsk20_nivel4.json  sha256=fe3217e67103fe50b93872dd8990f3dd24541518944d9cc293dbfee249a127f5
+ENTRADA  _dados/brutos/hsk20_nivel5.json  sha256=4079e551ad788a303d089bce3494d6ed07f3e029c5c735e344af32465917d28c
+ENTRADA  _dados/brutos/hsk20_nivel6.json  sha256=eb10d2c2c8ece8affd967db8a88d1ec8d66e0d893f3705713d729574e473354a
+Caracteres do HSK 1-6: 2632
+Caracteres sem verbete no Make Me a Hanzi: 0 ()
+Caracteres com fonético e leitura dos dois: 1722
+Fora por fonético sem leitura: 5 caracteres, 4 fonéticos (⺌:2 ⺍:1 冃:1 
+
+
+
+
+
+
+
+辡:1)
+Som 3: 430
+Som 2: 325
+Som 1: 456
+Som 0: 511
+Famílias com 2+ caracteres: 384; com 3+: 241
+SAÍDA    analises/planilhas/fonetico_regularidade.xlsx  sha256=cb5354a0396fc7598036e5cef5d952e9a473bcad72ba7aa0664e5fb5163cbbf0
+
+Fim: 2026-12-02 20:17:18

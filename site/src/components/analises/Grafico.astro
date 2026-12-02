@@ -38,6 +38,39 @@ if (s === 'silabas-e-familias') {
   nota = 'No HSK 1 metade das palavras tem uma sílaba; do HSK 4 em diante, a maioria tem duas.';
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+let link: { href: string; texto: string } | null = null;
+
+if (s === 'fonetico-regularidade') {
+  titulo = 'O que o fonético diz do som, em cada nível';
+  legenda = [{ cls: 'c3', nome: 'Mesma sílaba e tom' }, { cls: 'c2', nome: 'Mesma sílaba, outro tom' }, { cls: 'c1', nome: 'Só a rima' }, { cls: 'c0', nome: 'Rima diferente' }];
+  barras = aba(analise, 'Resumo').linhas.slice(1, 8).map((l) => ({
+    rotulo: t(l[0]), extra: `${num(n(l[1]))} caracteres`, base: `de ${num(n(l[1]))} caracteres com fonético`,
+    segs: [n(l[2]), n(l[3]) - n(l[2]), n(l[4]) - n(l[3]), n(l[5])].map((v, k) => ({ v, cls: legenda[k].cls, nome: legenda[k].nome })),
+  }));
+  nota = 'Sílaba igual ou só a rima: o fonético ajuda a adivinhar a leitura em sete de cada dez caracteres; nos outros, engana.';
+  link = { href: `${base}/fonetico/`, texto: 'Ver as famílias de fonético' };
+}
+
+if (s === 'radicais-familias') {
+  titulo = 'Papel do radical nos caracteres de cada nível';
+  legenda = [{ cls: 'c3', nome: 'Faz parte da ideia' }, { cls: 'c2', nome: 'Dá o som' }, { cls: 'c0', nome: 'Só classificação' }];
+  barras = aba(analise, 'Resumo').linhas.slice(1, 8).map((l) => ({
+    rotulo: t(l[0]), extra: `${num(n(l[1]))} caracteres`, base: `de ${num(n(l[1]))} caracteres`,
+    segs: [n(l[4]), Math.max(0, 1 - n(l[4]) - n(l[5])), n(l[5])].map((v, k) => ({ v, cls: legenda[k].cls, nome: legenda[k].nome })),
+  }));
+  nota = '"Faz parte da ideia" junta o radical semântico, o ideográfico e o caractere que é o próprio radical.';
+  link = { href: `${base}/radicais/`, texto: 'Ver as famílias de radical' };
+}
+
+// Tons: matriz 1º tom × 2º tom, cada casa leva ao Folhear com o par filtrado.
+const COLS_TOM = ['1', '2', '3', '4', '0'];
+const tons = s === 'tons'
+  ? aba(analise, 'Matriz').linhas.slice(2, 6).map((l) => ({ t1: t(l[0]), v: l.slice(1, 6).map(n) }))
+  : [];
+const maxTom = Math.max(0, ...tons.flatMap((l) => l.v));
+const nomeTom = (x: string) => (x === '0' ? 'neutro' : `${x}º tom`);
+
 // Radicais por nível: top 6 de cada nível, escala comum.
 const paineis = s === 'radicais-por-nivel'
   ? aba(analise, 'Resumo').linhas.slice(1, 8).map((l) => ({
@@ -76,7 +109,7 @@ const afixos = (() => {
   return [...g.entries()];
 })();
 const listasAfixo = afixos[0]?.[1].map((x) => x.lista) ?? [];
-const temGrafico = barras.length || paineis.length || matriz.length || grades.length || familias.length || afixos.length;
+const temGrafico = tons.length || barras.length || paineis.length || matriz.length || grades.length || familias.length || afixos.length;
 ---
 {temGrafico ? (
 <section class="grafico" aria-label="Visual principal">
@@ -97,6 +130,43 @@ const temGrafico = barras.length || paineis.length || matriz.length || grades.le
           </>
         ))}
       </div>
+      {link && <p class="ver-mais"><a href={link.href}>{link.texto} →</a></p>}
+    </>
+  )}
+
+  {tons.length > 0 && (
+    <>
+      <h3>Palavras de duas sílabas por par de tons (HSK 1-6)</h3>
+      <p class="nota">Linha = tom da 1ª sílaba; coluna = tom da 2ª. Clique numa casa para folhear as palavras daquele par.</p>
+      <div class="rolagem-x">
+        <table class="calor tons">
+          <thead><tr><th scope="col">1ª \ 2ª</th>{COLS_TOM.map((c) => <th scope="col">{c === '0' ? 'Neutro' : c}</th>)}</tr></thead>
+          <tbody>
+            {tons.map((l) => (
+              <tr>
+                <th scope="row">{l.t1}</th>
+                {l.v.map((v, j) => {
+                  const x = Math.round((v / maxTom) * 100);
+                  const par = `${l.t1}-${COLS_TOM[j]}`;
+                  const d = `${nomeTom(l.t1)} + ${nomeTom(COLS_TOM[j])}: ${num(v)} palavras`;
+                  return (
+                    <td style={`background:color-mix(in srgb, var(--accent) ${x}%, var(--card))`} data-t={x > 70 ? 'alto' : x > 50 ? 'medio' : undefined}>
+                      <a href={`${base}/praticar/palavras/?tons=${par}`} data-dica={d} aria-label={`${d}. Folhear.`}>{num(v)}</a>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <form class="escolha par-tons" action={`${base}/praticar/palavras/ouvir/`}>
+        <label for="par-tons">Ouvir só um par</label>
+        <select id="par-tons" name="tons">
+          {tons.flatMap((l) => COLS_TOM.map((c) => <option value={`${l.t1}-${c}`}>{`${l.t1}-${c === '0' ? 'neutro' : c}`}</option>))}
+        </select>
+        <button type="submit" class="botao primario">Ouvir</button>
+      </form>
     </>
   )}
 
@@ -253,6 +323,11 @@ const temGrafico = barras.length || paineis.length || matriz.length || grades.le
   .grande { font-size: 1.25rem; }
 
   .rolagem-x { overflow-x: auto; }
+  .ver-mais { margin: 12px 0 0; font-weight: 700; }
+  .tons td { padding: 0; }
+  .tons td a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 36px; color: inherit; text-decoration: none; font-weight: 700; }
+  .tons td a:hover { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 4px; }
+  .escolha.par-tons select { flex: 0 1 160px; }
   .calor { border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; font-size: 0.875rem; margin: 0 auto; }
   .calor th { font-weight: 400; color: var(--text-sub); padding: 4px 8px; }
   .calor th.zh { color: var(--text); font-weight: 700; }

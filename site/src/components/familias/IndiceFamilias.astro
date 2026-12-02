@@ -1,0 +1,81 @@
+---
+// Índice das famílias (fonético ou radical): um bloco por grupo, cada família num cartão com o componente,
+// o pinyin, quantos caracteres tem e a taxa principal numa barra. O seletor de nível apaga as famílias que
+// só começam depois dos níveis marcados.
+import Base from '../../layouts/Base.astro';
+import SeletorNivel from '../SeletorNivel.astro';
+import { num, pct } from '../../lib/analises';
+import type { Familia } from '../../lib/familias';
+import '../../styles/analises.css';
+
+interface Props {
+  tipo: 'fonetico' | 'radical';
+  titulo: string;
+  lead: string;
+  grupos: { nome: string; nota: string; itens: Familia[] }[];
+  analise: { href: string; texto: string };
+  rotuloTaxa: string;
+}
+const { tipo, titulo, lead, grupos, analise, rotuloTaxa } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const raiz = tipo === 'fonetico' ? `${base}/fonetico/` : `${base}/radicais/`;
+---
+<Base title={titulo} description={lead}>
+  <p class="trilha"><a href={`${base}/`}>Análises</a> › Componentes</p>
+  <h1>{titulo}</h1>
+  <p class="lead">{lead}</p>
+  <p><a href={analise.href}>{analise.texto} →</a></p>
+  <div class="filtro"><SeletorNivel /><p class="sub">Famílias que só começam em níveis desmarcados ficam apagadas.</p></div>
+
+  {grupos.map((g) => (
+    <section class="grupo">
+      <h2>{g.nome} <small>{g.itens.length}</small></h2>
+      {g.nota && <p class="sub nota-g">{g.nota}</p>}
+      <ul class="fams">
+        {g.itens.map((f) => (
+          <li data-primeiro={f.primeiro}>
+            <a href={`${raiz}${encodeURIComponent(f.chave)}/`} class="card fam" title={f.pt}>
+              <span class="f-hz" lang="zh-Hans">{f.chave}</span>
+              <span class="f-py">{f.pinyin || '—'}</span>
+              <span class="f-n sub">{num(f.total)} car. · {pct(f.taxas[tipo === 'fonetico' ? 1 : 0], 0)} {rotuloTaxa}</span>
+              <span class="f-barra" style={`--p:${f.taxas[tipo === 'fonetico' ? 1 : 0]}`} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<script>
+  import { lerNiveis, aoMudarNiveis } from '../../lib/niveis';
+  function pintar() {
+    const s = lerNiveis();
+    const max = Math.max(...s);
+    document.querySelectorAll<HTMLElement>('[data-primeiro]').forEach((li) => {
+      li.classList.toggle('apagada', Number(li.dataset.primeiro) > max);
+    });
+  }
+  pintar();
+  aoMudarNiveis(pintar);
+</script>
+
+<style>
+  .filtro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin: 16px 0 8px; }
+  .filtro :global(.seletor) { flex: 0 1 380px; }
+  .filtro p { margin: 0; font-size: 0.8125rem; }
+  .grupo h2 { margin: 32px 0 4px; font-size: 1.25rem; }
+  .grupo h2 small { font-weight: 400; font-size: 0.875rem; color: var(--text-sub); }
+  .nota-g { margin: 0 0 12px; font-size: 0.875rem; }
+  .fams { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .fam {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px;
+    padding: 10px 12px 14px; text-decoration: none; color: inherit; align-items: center;
+  }
+  .fam:hover { border-color: var(--accent); }
+  .f-hz { grid-row: 1 / 3; font-size: 2.25rem; line-height: 1; }
+  .f-py { color: var(--accent); font-weight: 700; font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .f-n { font-size: 0.6875rem; line-height: 1.3; }
+  .f-barra { position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--p) * 100%); background: var(--accent); }
+  .apagada .fam { opacity: 0.35; }
+</style>

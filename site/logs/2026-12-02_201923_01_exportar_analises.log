@@ -1,0 +1,36 @@
+Script: site/scripts/01_exportar_analises.py
+SHA-256 do script: d75a8297e1106e0bcc60153a85ba676955969f800b2576cdadd313b9157de9c4
+Início: 2026-12-02 20:19:23
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  analises/planilhas/hsk_dados_consolidados.xlsx  sha256=614401e6884f8d0b9c5a05c17c7291916fab4866d44082f102dd9f8613f6ad33
+         recálculo: success · fórmulas 20131 · erros 0
+SAÍDA    site/public/dados-analises/tipos-de-caracteres.json  sha256=05fe5eef99414f69e201e81d49987fb538d00e3acebf3159d6c3a9d00cbbc94f
+         4 abas: Resumo (74), Palavras (5001), Caracteres (2633), Tongyong (3501)
+ENTRADA  analises/planilhas/radicais_por_nivel.xlsx  sha256=e3c57291dc22a7b1f5eefb931228341908ff6337cbc6c3d370ffaea402d714ea
+         recálculo: success · fórmulas 84 · erros 0
+SAÍDA    site/public/dados-analises/radicais-por-nivel.json  sha256=22e71f12ab2b688f50a8df15e5b1947a6884390f81b140c1cce8fa2a135c083b
+         2 abas: Resumo (8), Caracteres (2633)
+ENTRADA  analises/planilhas/silabas_e_familias.xlsx  sha256=03a3a372ef1f9a739e979fa4eebb2f246291d971740274cf36ad0317b94ccf3d
+         recálculo: success · fórmulas 20013 · erros 0
+SAÍDA    site/public/dados-analises/silabas-e-familias.json  sha256=3b92e58ea2ad86a601579289485c9d3355758f85d890a1c6d1cf65e68279e618
+         2 abas: Resumo (12), Palavras (4994)
+ENTRADA  analises/planilhas/conexoes_hsk1a6.xlsx  sha256=ed4133ef1d8083322c573b7239906f3f4ec926f5f67a47ef796029bbfc47f66b
+         recálculo: success · fórmulas 9069 · erros 0
+SAÍDA    site/public/dados-analises/conexoes.json  sha256=84bb085add9d92bc03e9fec351b87e77fe4db7c270acce4231404329197643fc
+         3 abas: Matriz (16), Tracos (2633), Ocorrencias (8935)
+ENTRADA  analises/planilhas/grade_fonetica.xlsx  sha256=00ca7afd381de7922d768636af942d04cbb09cd603916321c386df16a4c580b4
+         recálculo: success · fórmulas 2980 · erros 0
+SAÍDA    site/public/dados-analises/grade-fonetica.json  sha256=3fe3bfedc3e0ce7136eb726f37055c45fc9f73213e9398fa2e8e59197f7d2b55
+         5 abas: Grades (16), Grades com lacunas (16), Grades 3 × 3 (1436), HSK 1-4 e som (51), Caracteres (738)
+ENTRADA  analises/planilhas/colunas_radicais.xlsx  sha256=3389d3ea82029a780ee36a120c7f3378924238f1b0045746eee3f161987cab59
+         recálculo: success · fórmulas 412 · erros 0
+SAÍDA    site/public/dados-analises/colunas-radicais.json  sha256=711392a2e486fc3f3e545765adbcdbae9a55e777b975b32932db45a9e1621488
+         3 abas: Colunas (15), Caracteres (618), Candidatas (500)
+ENTRADA  analises/planilhas/radicais_consistencia.xlsx  sha256=071ef2e863468944bdbdd011f33b93aad9d4e952a752b37f896a375f01bcaae5
+         recálculo: success · fórmulas 696 · erros 0
+SAÍDA    site/public/dados-analises/radicais-consistencia.json  sha256=fe2a904ff599749e26fe9856c48304decab25542f2e19afb3e87bb268984e415
+         3 abas: Resumo (59), Caracteres (2072), Campos (110)
+ENTRADA  analises/planilhas/fonetico_regularidade.xlsx  sha256=3f0a61d12815dc00f7330d48fc4392f866b820c1b8ebf426634b5d3cebb827e7
+         recálculo: errors_found · fórmulas 4067 · erros 384
