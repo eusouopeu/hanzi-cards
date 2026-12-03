@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-export type TipoNota = 'radical' | 'caractere' | 'palavra' | 'gramatica';
+export type TipoNota = 'radical' | 'caractere' | 'palavra' | 'gramatica' | 'fonetico' | 'grade';
 
 export interface Nota {
   tipo: TipoNota;

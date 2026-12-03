@@ -19,6 +19,23 @@
 .cartao .revisar { color: var(--gray-400); font-size: 13px; margin-top: 10px; }
 .cartao .som { font: inherit; font-size: 14px; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
   border: 1px solid var(--line); background: var(--card); color: var(--accent); vertical-align: middle; }
+.cartao .pergunta { color: var(--text-sub); font-size: 18px; }
+.cartao .familia { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; text-align: center; }
+.cartao .familia span { white-space: nowrap; }
+.cartao .familia b { font-size: 26px; font-weight: 400; color: inherit; }
+.cartao .r3, .cartao .r2 { color: #15803D; }
+.cartao .r1 { color: var(--accent); }
+.cartao .r0 { color: #B91C1C; }
+:root[data-tema='escuro'] .cartao .r3, :root[data-tema='escuro'] .cartao .r2 { color: #86EFAC; }
+:root[data-tema='escuro'] .cartao .r0 { color: #FCA5A5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) .cartao .r3, :root:not([data-tema='claro']) .cartao .r2 { color: #86EFAC; }
+  :root:not([data-tema='claro']) .cartao .r0 { color: #FCA5A5; }
+}
+.cartao .grade { margin: 12px auto; border-collapse: collapse; font-size: 34px; }
+.cartao .grade td { padding: 4px 8px; }
+.cartao .grade .g-op { color: var(--gray-400); font-size: 24px; }
+.cartao .grade .g-py { font-size: 20px; color: var(--text-sub); text-align: left; }
 .cartao .som:hover { border-color: var(--accent); }
 
 /* Modo só imagem: esconde a tradução nos cartões com imagem de sentido e mostra a dica. */

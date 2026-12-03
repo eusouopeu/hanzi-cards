@@ -14,11 +14,13 @@ export function midia(html: string): string {
       `<img src="${MIDIA}/${arq}" alt="" loading="lazy" onerror="this.remove()"`);
 }
 
-const CLOZE = /\{\{c\d+::(.*?)(?:::([^}]*))?\}\}/g;
+const CLOZE = /\{\{c(\d+)::(.*?)(?:::([^}]*))?\}\}/g;
 
-function cloze(texto: string, revelar: boolean): string {
-  return texto.replace(CLOZE, (_, resp, dica) =>
-    `<span class="cloze">${revelar ? resp : `[${dica ?? '...'}]`}</span>`);
+/** Esconde as lacunas; com `casa`, só a lacuna cN (as outras aparecem como texto, como no Anki). */
+function cloze(texto: string, revelar: boolean, casa?: number): string {
+  return texto.replace(CLOZE, (_, n, resp, dica) =>
+    casa !== undefined && Number(n) !== casa ? resp
+      : `<span class="cloze">${revelar ? resp : `[${dica ?? '...'}]`}</span>`);
 }
 
 function se(valor: string | undefined, html: string): string {
@@ -40,6 +42,9 @@ export function frente(nota: Nota, _cartao: Cartao): string {
   switch (nota.tipo) {
     case 'radical': return `<div class="hanzi">${c.Radical}</div>`;
     case 'gramatica': return `<div class="frase">${cloze(c.Texto, false)}</div>`;
+    case 'fonetico': return `<div class="hanzi">${c.Fonetico}</div><div class="pergunta">Que som este componente sugere?</div>`;
+    case 'grade': return `<table class="grade">${cloze(c.Texto, false, _cartao.ord + 1)}</table>` +
+      '<div class="pergunta">Que caractere fecha a casa?</div>';
     default: return `<div class="hanzi">${c.Hanzi}</div>`;
   }
 }
@@ -74,6 +79,17 @@ export function verso(nota: Nota, cartao: Cartao): string {
         traducao(c) + `<div class="audio">${c.Audio}</div>` +
         `<div class="bloco"><b>Exemplos:</b> ${c.Exemplos}<div class="meta">${c.Caracteres} caracteres no HSK 1-6</div></div>`;
       break;
+    case 'fonetico':
+      html = `<div class="pinyin">${c.Pinyin}</div><div class="traducao">${c.Traducao}</div>` +
+        `<div class="audio">${c.Audio}</div>` +
+        `<div class="bloco"><b>${c.Classe}:</b> ${c.Explicacao}<div class="meta">${c.Taxas}</div></div>` +
+        `<div class="bloco"><div class="familia">${c.Familia}</div><div class="meta">${c.Caracteres} caracteres no HSK 1-6 · ` +
+        'verde: mesma sílaba; roxo: mesma rima; vermelho: rima diferente</div></div>';
+      return midia(`<div class="hanzi">${c.Fonetico}</div><hr>` + html + revisar(c));
+    case 'grade':
+      return midia(`<table class="grade">${cloze(c.Texto, true, cartao.ord + 1)}</table><hr>` +
+        `<div class="bloco"><b>Fonético ${c.Fonetico}</b> ${c.Pinyin} · ${c.Classe}` +
+        `<div class="familia">${c.Familia}</div></div>` + revisar(c));
     case 'gramatica':
       return midia(`<div class="frase">${cloze(c.Texto, true)}</div><hr>` +
         `<div class="frase-py">${c.Pinyin}</div><div class="traducao">${c.Traducao}</div>` +
@@ -89,7 +105,7 @@ export function verso(nota: Nota, cartao: Cartao): string {
 /** Texto usado na busca: campos principais, sem marcação. */
 export function textoBusca(nota: Nota): string {
   const c = nota.campos;
-  return [c.Hanzi, c.Radical, c.Texto, c.Pinyin, c.Traducao, c.Nome, c.Chave, ...nota.tags]
+  return [c.Hanzi, c.Radical, c.Fonetico, c.Texto, c.Pinyin, c.Traducao, c.Nome, c.Chave, ...nota.tags]
     .filter(Boolean).join(' ').replace(/<[^>]+>|\[sound:[^\]]+\]/g, ' ').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }

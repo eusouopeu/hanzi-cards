@@ -46,6 +46,9 @@ TIPOS = [
     ("caracteres.tsv", "caractere", "Hanzi", [("义 Sentido", "deck"), ("音 Som", "deck_fonetico")]),
     ("palavras.tsv", "palavra", "Chave", [("Reconhecer", "deck")]),
     ("gramatica.tsv", "gramatica", "Id", [("Lacuna", "deck")]),
+    ("foneticos.tsv", "fonetico", "Fonetico", [("Som", "deck")]),
+    # Grade: um cartão por casa do cloze (c1, c2…), como no Anki; a lista sai do campo Texto.
+    ("grades.tsv", "grade", "Id", None),
 ]
 SLUGS = {"偏旁": "componentes", "汉字": "caracteres", "词汇": "palavras", "规律": "padroes", "语法": "gramatica"}
 CONTROLE = {"deck", "deck_fonetico", "tags", "due"}
@@ -94,7 +97,9 @@ def main():
             tags = linha["tags"].split()
             nivel = next((int(t.split("::")[1]) for t in tags if re.fullmatch(r"hsk::\d+", t)), None)
             campos = {k: v for k, v in linha.items() if k not in CONTROLE}
-            for ord_, (nome_cartao, coluna) in enumerate(cartoes):
+            tipos_cartao = cartoes or [(f"Casa {n}", "deck") for n in
+                                       sorted({int(x) for x in re.findall(r"\{\{c(\d+)::", linha["Texto"])})]
+            for ord_, (nome_cartao, coluna) in enumerate(tipos_cartao):
                 principal, sub = separar_deck(linha[coluna])
                 b = baralhos.setdefault(principal, {
                     "nome": principal, "slug": slug_de(principal), "notas": {}, "cartoes": [], "fontes": [],

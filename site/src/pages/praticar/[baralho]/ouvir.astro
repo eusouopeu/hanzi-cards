@@ -247,12 +247,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       if (vistas.has(c.nota)) continue;
       vistas.add(c.nota);
       const n = b.notas[c.nota];
-      if (!passa(n, recorte)) continue;
+      // Grade não tem som próprio (é a família inteira numa tabela): fica fora do Ouvir.
+      if (n.tipo === 'grade' || !passa(n, recorte)) continue;
       const k = n.campos;
       const som = (k.Audio ?? '').match(/\[sound:([^\]]+)\]/)?.[1];
       todos.push({
         nota: c.nota,
-        hz: limpar(k.Hanzi || k.Radical || (k.Texto ?? '').replace(/\{\{c\d+::(.*?)(?:::[^}]*)?\}\}/g, '$1')),
+        hz: limpar(k.Hanzi || k.Radical || k.Fonetico || (k.Texto ?? '').replace(/\{\{c\d+::(.*?)(?:::[^}]*)?\}\}/g, '$1')),
         py: limpar(k.Pinyin || k.Nome),
         tr: limpar(k.Traducao),
         som: som ? `${BASE}/midia/${som}` : null,

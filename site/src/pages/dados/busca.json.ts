@@ -24,7 +24,7 @@ export function GET() {
     const b = JSON.parse(readFileSync(arq, 'utf-8')) as Baralho;
     for (const [id, n] of Object.entries(b.notas)) {
       const c = n.campos;
-      const hanzi = limpar(semCloze(c.Hanzi || c.Radical || c.Texto));
+      const hanzi = limpar(semCloze(c.Hanzi || c.Radical || c.Fonetico || c.Texto));
       if (!hanzi) continue;
       notas.push([slug, id, hanzi, limpar(c.Pinyin || c.Nome), curta(limpar(c.Traducao)), n.nivel]);
     }
