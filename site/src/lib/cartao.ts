@@ -59,7 +59,7 @@ export function verso(nota: Nota, cartao: Cartao): string {
         se(c.Exemplo, `<div class="bloco"><div class="ex-hz">${c.Exemplo}</div>` +
           `<div class="ex-py">${c.ExemploPinyin}</div><div>${c.ExemploTraducao}</div></div>`) +
         `<div class="bloco">${c.Caracteres}<div class="meta">${c.Classe} · tons ${c.Tons}` +
-        se(c.Tradicional, ` · tradicional ${c.Tradicional}`) + se(c.NivelHSK3, ` · HSK 3.0 nível ${c.NivelHSK3}`) +
+        se(c.Tradicional, ` · tradicional ${c.Tradicional}`) + se(c.NivelHSK3, ` · HSK ${c.NivelHSK3}`) +
         ` · frequência em palavras nº ${c.Frequencia}</div></div>`;
       break;
     case 'caractere': {

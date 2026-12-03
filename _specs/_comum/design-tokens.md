@@ -1,5 +1,7 @@
 # Variáveis de cor e tamanho
 
+Como usar estes valores (hierarquia, componentes, tabelas, cartões): [`estetica.md`](estetica.md).
+
 Paleta do hub. Nasceu na apresentação de dezembro de 2026 e vale também para infográficos e flashcards (só as cores e a fonte; tamanhos e estrutura de frame são do Figma). A regra "só fotos, nunca emoji" abaixo é dos slides; nos flashcards vale [`imagens-e-licencas.md`](imagens-e-licencas.md).
 
 As variáveis estão no Figma, na coleção **`HSK tokens`** (modo `Padrão`), e já estão vinculadas aos elementos dos dois decks e dos componentes. Elemento novo usa só valores desta lista, vinculados à variável; valor fora da lista precisa de motivo.

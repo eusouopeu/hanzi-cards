@@ -14,6 +14,8 @@ Tomadas em 2 de dezembro de 2026:
 
 ## Redesenho
 
+As regras gerais de aparência e uso que saíram deste redesenho estão em [`../_comum/estetica.md`](../_comum/estetica.md); a lista abaixo registra o que foi implementado.
+
 Decidido em 2 de dezembro de 2026, a partir do Figma e das correções do Pedro:
 
 - **Marca e navegação:** nome HanziCards. Abas Análises, Praticar, Baixar e Sobre; no computador, pílulas no topo; no celular (até 720 px), barra inferior flutuante só com ícones do Heroicons (rótulo em `aria-label`). Tema claro e escuro, com botão no topo (`xzw:tema`) e o tema do sistema como padrão. Trilha de navegação no alto de cada página e rodapé com o link do repositório ficam.
