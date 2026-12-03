@@ -32,8 +32,8 @@
   --line: var(--border);
   --sombra: 0 8px 24px rgba(89, 33, 140, 0.14);
 
-  /* Interface em Montserrat; o chinês cai na Noto Sans SC (Montserrat não tem esses caracteres). */
-  --font: 'Montserrat', 'Noto Sans SC', system-ui, 'PingFang SC', sans-serif;
+  /* Interface em Noto Sans; o chinês cai na Noto Sans SC, da mesma família. */
+  --font: 'Noto Sans', 'Noto Sans SC', system-ui, 'PingFang SC', sans-serif;
   --font-zh: 'Noto Sans SC', 'PingFang SC', sans-serif;
 
   /* Card branco sobre o fundo lavanda não leva borda; no escuro, a borda separa as superfícies. */

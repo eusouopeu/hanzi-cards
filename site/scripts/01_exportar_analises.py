@@ -45,14 +45,14 @@ SOFFICE_DIR = "/Applications/LibreOffice.app/Contents/MacOS"
 
 # slug, arquivo, título no site, abas que ficam fora (específicas da apresentação de 2026)
 ANALISES = [
-    ("tipos-de-caracteres", "hsk_dados_consolidados.xlsx", "Tipos de caracteres e dados do HSK", ["Vocabulário", "Verificação"]),
-    ("radicais-por-nivel", "radicais_por_nivel.xlsx", "Radicais mais comuns por nível", []),
-    ("silabas-e-familias", "silabas_e_familias.xlsx", "Sílabas por palavra e famílias de palavras", []),
-    ("conexoes", "conexoes_hsk1a6.xlsx", "Caracteres que formam mais palavras", []),
+    ("tipos-de-caracteres", "hsk_dados_consolidados.xlsx", "Frequência de caracteres por tipo", ["Vocabulário", "Verificação"]),
+    ("radicais-por-nivel", "radicais_por_nivel.xlsx", "Componentes semânticos mais comuns", []),
+    ("silabas-e-familias", "silabas_e_familias.xlsx", "Frequência de palavras por número de sílabas", []),
+    ("conexoes", "conexoes_hsk1a6.xlsx", "Caracteres que mais formam palavras", []),
     ("grade-fonetica", "grade_fonetica.xlsx", "Grades de fonético × semântico", []),
     ("colunas-radicais", "colunas_radicais.xlsx", "Mesmo fonético, radicais diferentes", []),
-    ("radicais-consistencia", "radicais_consistencia.xlsx", "Quanto o radical diz do sentido", []),
-    ("fonetico-regularidade", "fonetico_regularidade.xlsx", "Quanto o fonético acerta o som", []),
+    ("radicais-consistencia", "radicais_consistencia.xlsx", "Preservação de sentido nos componentes semânticos", []),
+    ("fonetico-regularidade", "fonetico_regularidade.xlsx", "Preservação de som nos componentes fonéticos", []),
     ("tons", "tons.xlsx", "Pares de tons", []),
     ("radicais-familias", "radicais_familias.xlsx", "Famílias de radical", []),
     ("afixos", "afixos.xlsx", "Afixos: 家, 可, 反, 非, 有", []),

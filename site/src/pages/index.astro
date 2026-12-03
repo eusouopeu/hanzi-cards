@@ -40,7 +40,7 @@ const repetidas = totalPalavras - ap;
 const numeros = [
   { rotulo: 'Palavras', valor: num(totalPalavras), nota: 'HSK 2.0, níveis 1 a 6' },
   { rotulo: 'Caracteres', valor: num(aba(tipos, 'Caracteres').linhas.length - 1), nota: 'nas palavras do HSK 1-6' },
-  { rotulo: 'Fono-semânticos (形声)', valor: pct(n(totalTipos?.[6])), nota: 'dos caracteres classificados' },
+  { rotulo: 'Fono-semânticos', zh: '形声', valor: pct(n(totalTipos?.[6])), nota: 'dos caracteres classificados' },
   { rotulo: 'Palavras de 2 sílabas', valor: pct(n(linhaSil('HSK 1-6')?.[2])), nota: 'no HSK 1-6' },
 ];
 
@@ -64,8 +64,8 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   <dl class="numeros">
     {numeros.map((x) => (
       <div class="card numero">
-        <dt>{x.rotulo}</dt>
-        <dd><span class="valor">{x.valor}</span><span class="sub">{x.nota}</span></dd>
+        <dt>{x.rotulo}{x.zh && <span class="so-largo"> (<span lang="zh-Hans">{x.zh}</span>)</span>}</dt>
+        <dd><span class="valor">{x.valor}</span><span class="sub so-largo">{x.nota}</span></dd>
       </div>
     ))}
   </dl>
@@ -103,11 +103,11 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
         );
       })}
     </div>
-    <p class="nota sub">Acima de cada coluna, o total acumulado até aquele nível. Os níveis desmarcados ficam em cinza.
+    <p class="nota sub so-largo">Acima de cada coluna, o total acumulado até aquele nível. Os níveis desmarcados ficam em cinza.
       {repetidas > 0 && ` Palavra que aparece em dois níveis conta só no primeiro, por isso o HSK 1-6 soma ${num(ap)} e não ${num(totalPalavras)}.`}</p>
   </section>
 
-  <div class="tabelas-raiz">
+  <div class="tabelas-raiz so-largo">
     <section class="card bloco-raiz" aria-labelledby="t-radicais">
       <h2 id="t-radicais">Radicais que mais rendem</h2>
       <p class="sub">As dez famílias com mais caracteres no HSK 1-6 e em quantos deles o radical aponta o sentido.</p>
@@ -160,7 +160,7 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
         {g.itens.map((a) => (
           <li class="card item">
             <h3><a href={`${base}/analises/${a.slug}/`}>{a.titulo}</a></h3>
-            <p class="sub">{a.descricao}</p>
+            <p class="sub so-largo">{a.descricao}</p>
             <span class="abrir" aria-hidden="true">Abrir →</span>
           </li>
         ))}
@@ -248,7 +248,12 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
     .tabelas-raiz { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
-    .cards { grid-template-columns: 1fr; }
+    /* Celular: só o essencial (Figma, Mobile / Análises): sem notas dos números, tabelas e descrições; cards em duas colunas. */
+    .so-largo { display: none; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .item { padding: 16px; gap: 12px; }
+    .item h3 { font-size: 1rem; }
+    .item .abrir { margin-top: auto; align-self: flex-end; }
     .valor { font-size: 1.75rem; }
     .numero { padding: 14px 16px; }
     .painel-niveis { padding: 16px; }

@@ -6,7 +6,7 @@ Paleta do hub. Nasceu na apresentação de dezembro de 2026 e vale também para 
 
 As variáveis estão no Figma, na coleção **`HSK tokens`** (modo `Padrão`), e já estão vinculadas aos elementos dos dois decks e dos componentes. Elemento novo usa só valores desta lista, vinculados à variável; valor fora da lista precisa de motivo.
 
-Fonte dos slides e dos cartões: **Noto Sans SC** (Regular, Medium, Bold; Black só na capa). No site, a interface usa Montserrat e o chinês continua em Noto Sans SC (`--font` e `--font-zh` em `site/src/styles/tokens.css`).
+Fonte dos slides e dos cartões: **Noto Sans SC** (Regular, Medium, Bold; Black só na capa). No site, a interface usa Noto Sans e o chinês Noto Sans SC (`--font` e `--font-zh` em `site/src/styles/tokens.css`), com altura de linha de 120% em todo texto (só hanzi grande em destaque usa menos).
 
 ## Cores
 

@@ -4,7 +4,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.5;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 ::selection { background: var(--purple-300); color: var(--ink); }
@@ -79,7 +79,7 @@ p { margin: 0 0 12px; }
 /* Dica (tooltip) global: marcas dos gráficos e botões só de ícone. */
 #dica {
   position: fixed; z-index: 1000; pointer-events: none; max-width: 260px;
-  background: var(--text); color: var(--bg); font-size: 0.8125rem; line-height: 1.4;
+  background: var(--text); color: var(--bg); font-size: 0.8125rem; line-height: 1.2;
   padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity var(--dur-micro) var(--curva-entra);
 }
 #dica.on { opacity: 1; }
@@ -106,7 +106,7 @@ p { margin: 0 0 12px; }
 .ajuda-botao .icone { width: 20px; height: 20px; }
 .ajuda-pop {
   inset: auto; margin: 0; max-width: min(320px, calc(100vw - 32px)); padding: 12px 16px; border: 0; border-radius: 12px;
-  background: var(--card); color: var(--text); box-shadow: var(--sombra); font-size: 0.875rem; font-weight: 400; line-height: 1.5;
+  background: var(--card); color: var(--text); box-shadow: var(--sombra); font-size: 0.875rem; font-weight: 400; line-height: 1.2;
   letter-spacing: 0; text-align: left;
 }
 .ajuda-pop:popover-open { animation: ajuda-entra var(--dur-micro) var(--curva-entra); }

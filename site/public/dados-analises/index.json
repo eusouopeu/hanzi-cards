@@ -2,7 +2,7 @@
  "analises": [
   {
    "slug": "tipos-de-caracteres",
-   "titulo": "Tipos de caracteres e dados do HSK",
+   "titulo": "Frequência de caracteres por tipo",
    "resumo": "Dados consolidados da apresentação HSK · 学中文，难不难？",
    "planilha": "analises/planilhas/hsk_dados_consolidados.xlsx",
    "abas": [
@@ -26,7 +26,7 @@
   },
   {
    "slug": "radicais-por-nivel",
-   "titulo": "Radicais mais comuns por nível",
+   "titulo": "Componentes semânticos mais comuns",
    "resumo": "Dez radicais de significado mais comuns entre os caracteres NOVOS de cada nível do HSK 2.0 (slide 1.5).",
    "planilha": "analises/planilhas/radicais_por_nivel.xlsx",
    "abas": [
@@ -42,7 +42,7 @@
   },
   {
    "slug": "silabas-e-familias",
-   "titulo": "Sílabas por palavra e famílias de palavras",
+   "titulo": "Frequência de palavras por número de sílabas",
    "resumo": "Sílabas por palavra em cada nível do HSK 2.0 e famílias de palavras de 工 e 学 (slides 1.2 e 3.1).",
    "planilha": "analises/planilhas/silabas_e_familias.xlsx",
    "abas": [
@@ -58,7 +58,7 @@
   },
   {
    "slug": "conexoes",
-   "titulo": "Caracteres que formam mais palavras",
+   "titulo": "Caracteres que mais formam palavras",
    "resumo": "Caracteres com mais conexões no HSK 2.0: em quantas palavras de cada nível cada caractere aparece, com o número de traços.",
    "planilha": "analises/planilhas/conexoes_hsk1a6.xlsx",
    "abas": [
@@ -126,7 +126,7 @@
   },
   {
    "slug": "radicais-consistencia",
-   "titulo": "Quanto o radical diz do sentido",
+   "titulo": "Preservação de sentido nos componentes semânticos",
    "resumo": "Mede quanto cada radical conserva o sentido original nos caracteres do HSK 1–6.",
    "planilha": "analises/planilhas/radicais_consistencia.xlsx",
    "abas": [
@@ -146,7 +146,7 @@
   },
   {
    "slug": "fonetico-regularidade",
-   "titulo": "Quanto o fonético acerta o som",
+   "titulo": "Preservação de som nos componentes fonéticos",
    "resumo": "Quanto o componente fonético acerta o som dos caracteres do HSK 1-6.",
    "planilha": "analises/planilhas/fonetico_regularidade.xlsx",
    "abas": [
@@ -246,7 +246,7 @@
   }
  ],
  "origem": {
-  "script_sha256": "d75a8297e1106e0bcc60153a85ba676955969f800b2576cdadd313b9157de9c4",
-  "gerado_em": "2026-12-02T20:20:04"
+  "script_sha256": "6c2b61448a4713e1338ed4d4ae22c746a3a8292e06b5949b17b8f9e41e197475",
+  "gerado_em": "2026-12-03T11:48:04"
  }
 }

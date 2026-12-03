@@ -1,0 +1,57 @@
+Script: site/scripts/01_exportar_analises.py
+SHA-256 do script: 6c2b61448a4713e1338ed4d4ae22c746a3a8292e06b5949b17b8f9e41e197475
+Início: 2026-12-03 11:48:04
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  analises/planilhas/hsk_dados_consolidados.xlsx  sha256=614401e6884f8d0b9c5a05c17c7291916fab4866d44082f102dd9f8613f6ad33
+         recálculo: success · fórmulas 20131 · erros 0
+SAÍDA    site/public/dados-analises/tipos-de-caracteres.json  sha256=1f23391b8113d8a9e7e6416c4383f45f77ea4dd7bfa3324caed0f0f608d6db3e
+         4 abas: Resumo (74), Palavras (5001), Caracteres (2633), Tongyong (3501)
+ENTRADA  analises/planilhas/radicais_por_nivel.xlsx  sha256=e3c57291dc22a7b1f5eefb931228341908ff6337cbc6c3d370ffaea402d714ea
+         recálculo: success · fórmulas 84 · erros 0
+SAÍDA    site/public/dados-analises/radicais-por-nivel.json  sha256=2f83036bcd8f6f04d110ae1619caa5a91ba009addeb53c60f620c2df7340f8b3
+         2 abas: Resumo (8), Caracteres (2633)
+ENTRADA  analises/planilhas/silabas_e_familias.xlsx  sha256=03a3a372ef1f9a739e979fa4eebb2f246291d971740274cf36ad0317b94ccf3d
+         recálculo: success · fórmulas 20013 · erros 0
+SAÍDA    site/public/dados-analises/silabas-e-familias.json  sha256=f5e2404ae90e0a2a7bdd7d6c47ab538837dfcf2d09f391e9af81ed80541372a3
+         2 abas: Resumo (12), Palavras (4994)
+ENTRADA  analises/planilhas/conexoes_hsk1a6.xlsx  sha256=ed4133ef1d8083322c573b7239906f3f4ec926f5f67a47ef796029bbfc47f66b
+         recálculo: success · fórmulas 9069 · erros 0
+SAÍDA    site/public/dados-analises/conexoes.json  sha256=c7427ecbbb01f023edd41bca5244741c740a1abcc8bcf27d51b647949b5996df
+         3 abas: Matriz (16), Tracos (2633), Ocorrencias (8935)
+ENTRADA  analises/planilhas/grade_fonetica.xlsx  sha256=00ca7afd381de7922d768636af942d04cbb09cd603916321c386df16a4c580b4
+         recálculo: success · fórmulas 2980 · erros 0
+SAÍDA    site/public/dados-analises/grade-fonetica.json  sha256=3f017ed6e21bf5582b29acc879b1c5a7873309a019ed0c80e43753a078eba13f
+         5 abas: Grades (16), Grades com lacunas (16), Grades 3 × 3 (1436), HSK 1-4 e som (51), Caracteres (738)
+ENTRADA  analises/planilhas/colunas_radicais.xlsx  sha256=3389d3ea82029a780ee36a120c7f3378924238f1b0045746eee3f161987cab59
+         recálculo: success · fórmulas 412 · erros 0
+SAÍDA    site/public/dados-analises/colunas-radicais.json  sha256=b2391924449fc4e919f19509363ac651984ece4aacafb6ce4976cfe90b6437e7
+         3 abas: Colunas (15), Caracteres (618), Candidatas (500)
+ENTRADA  analises/planilhas/radicais_consistencia.xlsx  sha256=071ef2e863468944bdbdd011f33b93aad9d4e952a752b37f896a375f01bcaae5
+         recálculo: success · fórmulas 696 · erros 0
+SAÍDA    site/public/dados-analises/radicais-consistencia.json  sha256=5154b7729a3b387a75d99f68a6cebcb669bf41aa59a73fb5182c029e9ae24907
+         3 abas: Resumo (59), Caracteres (2072), Campos (110)
+ENTRADA  analises/planilhas/fonetico_regularidade.xlsx  sha256=6a4b8685172ca45d50d184693323b7a5e9f9938dca92154f6137fc29741feb9d
+         recálculo: success · fórmulas 4067 · erros 0
+SAÍDA    site/public/dados-analises/fonetico-regularidade.json  sha256=f6b810e39c606992fb9d20599d3c4851e524d91037d0f82e06de2ca1c8cdc557
+         3 abas: Resumo (13), Famílias (385), Caracteres (1723)
+ENTRADA  analises/planilhas/tons.xlsx  sha256=3dbf422cca680f17f8490370af2b27534b946561803efb35b8460c409fb112cf
+         recálculo: success · fórmulas 10061 · erros 0
+SAÍDA    site/public/dados-analises/tons.json  sha256=989baddd713d28cb36556102340d5784efbb24961edc7717a886e11e570ea70d
+         4 abas: Resumo (8), Matriz (13), Palavras (4994), Pares mínimos (190)
+ENTRADA  analises/planilhas/radicais_familias.xlsx  sha256=dbfbb49e59595afc44de1a37b766e48cdab25c64a2b646fe4094cfcdd402a1f8
+         recálculo: success · fórmulas 1894 · erros 0
+SAÍDA    site/public/dados-analises/radicais-familias.json  sha256=6fb05e04714d41fbbf22fde106a32afeceb4ccef0b7fa9d4476742550db28e7f
+         3 abas: Resumo (8), Famílias (170), Caracteres (2633)
+ENTRADA  analises/planilhas/afixos.xlsx  sha256=b3759fd153dc21734a78e1464a38529646921e0b3328a901eefc48182b37cd06
+         recálculo: success · fórmulas 45 · erros 0
+SAÍDA    site/public/dados-analises/afixos.json  sha256=a4a3907b0d331dff76a100a9ca3066f1dc13068d708e374e6258a7a96a3af7a6
+         2 abas: Resumo (16), Palavras (119)
+ENTRADA  analises/planilhas/roteiro_niveis.xlsx  sha256=d5401adf1f614a0a69c41a794d21dac48cebebca24ac069e268affacd3aa6218
+         recálculo: success · fórmulas 203 · erros 0
+SAÍDA    site/public/dados-analises/roteiro-niveis.json  sha256=4cb5a0cf53c7f08a11815e0a28da14b2cbc7a2d783907a82c86d891626e30338
+         3 abas: Resumo (22), Caracteres (40), Ocorrencias (99)
+SAÍDA    site/public/dados-analises/index.json  sha256=f88e4e2fbbbd8e2d173b449854a6d5cbc0db5a85ea388329850c6654dd8a2254
+
+Fim: 2026-12-03 11:48:48
