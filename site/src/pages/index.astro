@@ -31,8 +31,8 @@ const niveis = [1, 2, 3, 4, 5, 6].map((k) => ({
 let ap = 0, ac = 0;
 const acumulado = niveis.map((x) => ({ ...x, ap: (ap += x.palavras), ac: (ac += x.caracteres) }));
 const series = [
-  { chave: 'palavras' as const, ac: 'ap' as const, titulo: 'Palavras novas', unidade: 'palavras' },
-  { chave: 'caracteres' as const, ac: 'ac' as const, titulo: 'Caracteres novos', unidade: 'caracteres' },
+  { chave: 'palavras' as const, ac: 'ap' as const, titulo: 'Palavras novas', unidade: 'palavras novas', acum: 'acumuladas' },
+  { chave: 'caracteres' as const, ac: 'ac' as const, titulo: 'Caracteres novos', unidade: 'caracteres novos', acum: 'acumulados' },
 ];
 
 const totalPalavras = aba(tipos, 'Palavras').linhas.length - 1;
@@ -86,15 +86,15 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
             <figcaption>{s.titulo}</figcaption>
             <div class="colunas" role="list">
               {acumulado.map((x) => {
-                const d = `HSK ${x.k}: ${num(x[s.chave])} ${s.unidade} novos · ${num(x[s.ac])} acumulados até aqui`;
+                const d = `HSK ${x.k}: ${num(x[s.chave])} ${s.unidade} · ${num(x[s.ac])} ${s.acum} até aqui`;
                 return (
                   <div class="col" role="listitem" data-k={x.k}>
-                    <span class="col-v">{num(x[s.chave])}</span>
-                    <span class="col-trilho">
-                      <span class="col-barra" style={`height:${(x[s.chave] / max) * 100}%`} data-dica={d} aria-label={d} tabindex="0" />
+                    <span class="col-ac sub">{num(x[s.ac])}</span>
+                    <span class="col-trilho" style={`--h:${x[s.chave] / max}`}>
+                      <span class="col-v">{num(x[s.chave])}</span>
+                      <span class="col-barra" data-dica={d} aria-label={d} tabindex="0" />
                     </span>
                     <span class="col-n">HSK {x.k}</span>
-                    <span class="col-ac sub">{num(x[s.ac])}</span>
                   </div>
                 );
               })}
@@ -103,7 +103,7 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
         );
       })}
     </div>
-    <p class="nota sub">Embaixo de cada coluna, o total acumulado até aquele nível. Os níveis desmarcados ficam em cinza.
+    <p class="nota sub">Acima de cada coluna, o total acumulado até aquele nível. Os níveis desmarcados ficam em cinza.
       {repetidas > 0 && ` Palavra que aparece em dois níveis conta só no primeiro, por isso o HSK 1-6 soma ${num(ap)} e não ${num(totalPalavras)}.`}</p>
   </section>
 
@@ -208,10 +208,11 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   .colunas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; }
   .col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
   .col-v { font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .col-trilho { display: flex; align-items: flex-end; width: 100%; height: 160px; border-bottom: 1px solid var(--line); }
-  .col-barra { display: block; width: 100%; max-width: 44px; margin: 0 auto; border-radius: 4px 4px 0 0; background: var(--accent); min-height: 2px; transition: background 0.15s; }
+  /* Valor do nível colado no topo da barra; a barra divide a altura que sobra depois do rótulo do valor. */
+  .col-trilho { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; width: 100%; height: 160px; border-bottom: 1px solid var(--line); }
+  .col-barra { display: block; width: 100%; max-width: 44px; height: calc((100% - 24px) * var(--h)); border-radius: 4px 4px 0 0; background: var(--accent); min-height: 2px; transition: background 0.15s; }
   .col-n { font-size: 0.75rem; white-space: nowrap; }
-  .col-ac { font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+  .col-ac { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--text-sub); }
   .col.apagado .col-barra { background: var(--gray-400); opacity: 0.45; }
   .col.apagado .col-v, .col.apagado .col-n { color: var(--text-sub); font-weight: 400; }
   .nota { font-size: 0.8125rem; margin: 16px 0 0; }
