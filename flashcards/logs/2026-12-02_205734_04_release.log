@@ -1,0 +1,16 @@
+Script: flashcards/scripts/04_release.py
+SHA-256 do script: 4fd35648ecc4296a18a5b640097afe3cf49f38becfa73fc82f62264212a4e2d1
+Início: 2026-12-02 20:57:34
+Python 3.14.5 · macOS-27.2.1-arm64-arm-64bit-Mach-O
+Argumentos: []
+
+ENTRADA  flashcards/apkg/学中文_HSK1-6.apkg  sha256=3a9d9fc2463152f4d0920dbd581900ecb686b6dce2f5f1a95207674b1ddc83e2
+ENTRADA  flashcards/creditos.md  sha256=ff7048646484b35e48a3851cc37c6d21f93fea132dd642d0552e30794ac26b65
+ENTRADA  flashcards/apkg/学中文_HSK1.apkg  sha256=71b398a898ee30f0c864a10f46670992a06ecf0bfd06474c68c8d7f7d5f7c515
+ENTRADA  flashcards/apkg/学中文_HSK2.apkg  sha256=b8c9bbb905ca06279cf2fadd7548b1a10e67b7880f374a00702113b44ac260ab
+ENTRADA  flashcards/apkg/学中文_HSK3.apkg  sha256=b8f47901949cd6003c99e39f9051a1b0e3426fca585c3746da0f7e14ab7745c7
+ENTRADA  flashcards/apkg/学中文_HSK4.apkg  sha256=7b577a126a6724a2acd5e8f61940c8d3670bf3c472396e2d34aa24bc7b676426
+ENTRADA  flashcards/apkg/学中文_HSK5.apkg  sha256=763a3326f7ac7dac321d38d642e717087c997786128fb28e5d8fff1af60a2930
+ENTRADA  flashcards/apkg/学中文_HSK6.apkg  sha256=206f5739a28d6dedfe62706ab786610304a99c951be3418948efedc3474b16b7
+Mídia: 8900 arquivos em 学中文_midia_hsk1-6.zip
+SAÍDA    flashcards/apkg/学中文_midia_hsk1-6.zip  sha256=e8e9502a40ae661b4db050ac41845a2b035f4fb504595b5e1f0fc904e145795f
