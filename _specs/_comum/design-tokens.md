@@ -1,12 +1,12 @@
 # Variáveis de cor e tamanho
 
-Como usar estes valores: padrão único em `~/Codigos/apps/_shared/design-standards.md` e perfil do hub em [`estetica.md`](estetica.md).
+Como usar estes valores: padrão único em `~/Codigos/_shared/design-standards.md` e perfil do hub em [`estetica.md`](estetica.md).
 
 Paleta do hub. Nasceu na apresentação de dezembro de 2026 e vale também para infográficos e flashcards (só as cores e a fonte; tamanhos e estrutura de frame são do Figma). A regra "só fotos, nunca emoji" abaixo é dos slides; nos flashcards vale [`imagens-e-licencas.md`](imagens-e-licencas.md).
 
 As variáveis estão no Figma, na coleção **`HSK tokens`** (modo `Padrão`), e já estão vinculadas aos elementos dos dois decks e dos componentes. Elemento novo usa só valores desta lista, vinculados à variável; valor fora da lista precisa de motivo.
 
-Fonte única: **Noto Sans SC** (Regular, Medium, Bold; Black só na capa).
+Fonte dos slides e dos cartões: **Noto Sans SC** (Regular, Medium, Bold; Black só na capa). No site, a interface usa Montserrat e o chinês continua em Noto Sans SC (`--font` e `--font-zh` em `site/src/styles/tokens.css`).
 
 ## Cores
 
