@@ -41,4 +41,4 @@ Fora do chat vale prosa normal: commits, specs, CLAUDE.md, memórias, READMEs e 
 - Nível de referência do estudante: ver [`_specs/_comum/nivel-do-estudante.md`](_specs/_comum/nivel-do-estudante.md).
 - Imagens só com licença livre e crédito: ver [`_specs/_comum/imagens-e-licencas.md`](_specs/_comum/imagens-e-licencas.md).
 - Cores e tipografia: [`_specs/_comum/design-tokens.md`](_specs/_comum/design-tokens.md).
-- Aparência, uso e estrutura (site, cartões, slides): [`_specs/_comum/estetica.md`](_specs/_comum/estetica.md).
+- Aparência, uso e estrutura: padrão único em `~/Codigos/apps/_shared/` (`design-standards.md`, `processo-de-design.md` e os de plataforma) e o perfil do hub em [`_specs/_comum/estetica.md`](_specs/_comum/estetica.md).
