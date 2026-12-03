@@ -13,8 +13,6 @@ const t = (c: Celula | undefined) => (c === null || c === undefined ? '' : Strin
 // Tudo lido das planilhas exportadas; nenhum número escrito à mão.
 const tipos = lerAnalise('tipos-de-caracteres');
 const silabas = lerAnalise('silabas-e-familias');
-const consist = lerAnalise('radicais-consistencia');
-const conexoes = lerAnalise('conexoes');
 
 const resumoTipos = aba(tipos, 'Resumo').linhas;
 const resumoSil = aba(silabas, 'Resumo').linhas;
@@ -36,25 +34,13 @@ const series = [
 ];
 
 const totalPalavras = aba(tipos, 'Palavras').linhas.length - 1;
-const repetidas = totalPalavras - ap;
 const numeros = [
-  { rotulo: 'Palavras', valor: num(totalPalavras), nota: 'HSK 2.0, níveis 1 a 6' },
-  { rotulo: 'Caracteres', valor: num(aba(tipos, 'Caracteres').linhas.length - 1), nota: 'nas palavras do HSK 1-6' },
-  { rotulo: 'Fono-semânticos', zh: '形声', valor: pct(n(totalTipos?.[6])), nota: 'dos caracteres classificados' },
-  { rotulo: 'Palavras de 2 sílabas', valor: pct(n(linhaSil('HSK 1-6')?.[2])), nota: 'no HSK 1-6' },
+  { rotulo: 'Palavras', valor: num(totalPalavras) },
+  { rotulo: 'Caracteres', valor: num(aba(tipos, 'Caracteres').linhas.length - 1) },
+  { rotulo: 'Fono-semânticos', valor: pct(n(totalTipos?.[6])) },
+  { rotulo: 'Palavras de 2 sílabas', valor: pct(n(linhaSil('HSK 1-6')?.[2])) },
 ];
 
-// Radicais que mais rendem: as dez famílias com mais caracteres e quanto o radical acerta o sentido.
-const familias = aba(consist, 'Resumo').linhas.slice(1).filter((l) => typeof l[2] === 'number')
-  .sort((a, b) => n(b[2]) - n(a[2])).slice(0, 10)
-  .map((l) => ({ fam: t(l[0]), sentido: t(l[1]), total: n(l[2]), tudo: n(l[9]) }));
-const maxFam = Math.max(...familias.map((f) => f.total));
-
-// Caracteres mais conectados: palavras novas que cada um forma, nível a nível.
-const matriz = aba(conexoes, 'Matriz').linhas;
-const conectados = matriz.slice(1).sort((a, b) => n(b[7]) - n(a[7])).slice(0, 10)
-  .map((l) => ({ ch: t(l[0]), porNivel: l.slice(1, 7).map(n), total: n(l[7]) }));
-const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
 ---
 <Base title="Análises" description="Gráficos e tabelas sobre o vocabulário e os caracteres do HSK 1-6.">
   <p class="trilha">Início</p>
@@ -64,8 +50,8 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   <dl class="numeros">
     {numeros.map((x) => (
       <div class="card numero">
-        <dt>{x.rotulo}{x.zh && <span class="so-largo"> (<span lang="zh-Hans">{x.zh}</span>)</span>}</dt>
-        <dd><span class="valor">{x.valor}</span><span class="sub so-largo">{x.nota}</span></dd>
+        <dt>{x.rotulo}</dt>
+        <dd><span class="valor">{x.valor}</span></dd>
       </div>
     ))}
   </dl>
@@ -103,55 +89,7 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
         );
       })}
     </div>
-    <p class="nota sub so-largo">Acima de cada coluna, o total acumulado até aquele nível. Os níveis desmarcados ficam em cinza.
-      {repetidas > 0 && ` Palavra que aparece em dois níveis conta só no primeiro, por isso o HSK 1-6 soma ${num(ap)} e não ${num(totalPalavras)}.`}</p>
   </section>
-
-  <div class="tabelas-raiz so-largo">
-    <section class="card bloco-raiz" aria-labelledby="t-radicais">
-      <h2 id="t-radicais">Radicais que mais rendem</h2>
-      <p class="sub">As dez famílias com mais caracteres no HSK 1-6 e em quantos deles o radical aponta o sentido.</p>
-      <table class="tab compacta">
-        <thead><tr><th scope="col" class="c">Radical</th><th scope="col">Sentido</th><th scope="col" class="n c">Caracteres</th><th scope="col" class="n c">Acerta o sentido</th></tr></thead>
-        <tbody>
-          {familias.map((f) => (
-            <tr>
-              <td><span class="hz" lang="zh-Hans" data-pref="r">{f.fam}</span></td>
-              <td class="quebra">{f.sentido}</td>
-              <td class="n barra" style={`--p:${(f.total / maxFam).toFixed(4)}`}>{num(f.total)}</td>
-              <td class="n barra" style={`--p:${f.tudo.toFixed(4)}`}>{pct(f.tudo, 0)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <a class="ver" href={`${base}/analises/radicais-consistencia/`}>Ver as {aba(consist, 'Resumo').linhas.length - 1} famílias →</a>
-    </section>
-
-    <section class="card bloco-raiz" aria-labelledby="t-conectados">
-      <h2 id="t-conectados">Caracteres mais conectados</h2>
-      <p class="sub">Os dez caracteres que formam mais palavras no HSK 1-6 e quantas palavras novas cada nível traz.</p>
-      <table class="tab compacta">
-        <thead><tr><th scope="col" class="c">Caractere</th><th scope="col" class="c">HSK 1 a 6</th><th scope="col" class="n">Palavras</th></tr></thead>
-        <tbody>
-          {conectados.map((c) => (
-            <tr>
-              <td><span class="hz" lang="zh-Hans">{c.ch}</span></td>
-              <td class="c">
-                <span class="faisca" role="img" aria-label={`${c.ch}: ${c.porNivel.map((v, i) => `HSK ${i + 1} ${v}`).join(', ')}`}>
-                  {c.porNivel.map((v, i) => (
-                    <span class="f-barra" style={`height:${Math.max(6, (v / maxCx) * 100)}%`} data-vazio={v === 0 ? '' : undefined} data-k={i + 1}
-                      data-dica={`${c.ch} · HSK ${i + 1}: ${v} ${v === 1 ? 'palavra nova' : 'palavras novas'}`} />
-                  ))}
-                </span>
-              </td>
-              <td class="n"><b>{num(c.total)}</b></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <a class="ver" href={`${base}/analises/conexoes/`}>Ver a matriz completa →</a>
-    </section>
-  </div>
 
   {grupos.map((g) => (
     <section>
@@ -160,7 +98,6 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
         {g.itens.map((a) => (
           <li class="card item">
             <h3><a href={`${base}/analises/${a.slug}/`}>{a.titulo}</a></h3>
-            <p class="sub so-largo">{a.descricao}</p>
             <span class="abrir" aria-hidden="true">Abrir →</span>
           </li>
         ))}
@@ -171,7 +108,6 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
 
 <script>
   import { lerNiveis, aoMudarNiveis, rotuloNiveis } from '../lib/niveis';
-  import { carregarLigacoes, ligarHanzi } from '../lib/ligar';
 
   const fmt = (x: number) => x.toLocaleString('pt-BR');
   const caixa = document.querySelector<HTMLElement>('[data-niveis]')!;
@@ -186,7 +122,6 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   }
   aoMudarNiveis(pintar);
   pintar(lerNiveis());
-  carregarLigacoes().then((m) => ligarHanzi(document, m));
 </script>
 
 <style>
@@ -195,7 +130,6 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   .numero dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-sub); }
   .numero dd { margin: 0; display: flex; flex-direction: column; }
   .valor { font-size: 2.25rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .numero .sub { font-size: 0.8125rem; }
 
   .painel-niveis { margin-top: 24px; padding: 24px; }
   .painel-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 20px; }
@@ -215,45 +149,27 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
   .col-ac { font-size: 0.6875rem; font-variant-numeric: tabular-nums; color: var(--text-sub); }
   .col.apagado .col-barra { background: var(--gray-400); opacity: 0.45; }
   .col.apagado .col-v, .col.apagado .col-n { color: var(--text-sub); font-weight: 400; }
-  .nota { font-size: 0.8125rem; margin: 16px 0 0; }
 
-  .tabelas-raiz { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-  .bloco-raiz { padding: 20px 20px 16px; display: flex; flex-direction: column; min-width: 0; }
-  .bloco-raiz h2 { margin: 0; font-size: 1.25rem; }
-  .bloco-raiz > .sub { font-size: 0.875rem; margin: 4px 0 12px; }
-  .compacta td, .compacta th { padding: 4px 8px; }
-  .compacta th { white-space: normal; vertical-align: middle; line-height: 1.2; }
-  .compacta :global(th[aria-sort]) { padding: 0; }
-  .compacta td.quebra { white-space: normal; font-size: 0.8125rem; color: var(--text-sub); }
-  .compacta td.barra { min-width: 64px; background-size: calc(100% - 16px) 4px, calc(100% - 16px) 4px; background-position: 8px calc(100% - 3px), 8px calc(100% - 3px); }
-  .faisca { display: inline-flex; align-items: flex-end; gap: 3px; height: 28px; vertical-align: middle; }
-  .f-barra { width: 10px; background: var(--accent); border-radius: 2px 2px 0 0; }
-  .f-barra[data-vazio] { background: var(--line); }
-  .f-barra.apagado { background: var(--gray-400); opacity: 0.45; }
-  .ver { margin-top: auto; padding-top: 12px; font-size: 0.9375rem; text-decoration: none; }
 
   .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .item { position: relative; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.15s; }
+  .item { position: relative; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.15s; }
   .item:hover { border-color: var(--accent); }
   .item h3 a { color: var(--text); text-decoration: none; }
   .item h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
   .item h3 a:focus-visible { outline: none; }
   .item:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .item .sub { font-size: 0.9375rem; flex: 1; margin: 0 0 8px; }
-  .abrir { color: var(--accent); font-size: 0.9375rem; }
+  .item h3 { margin: 0; }
+  .abrir { color: var(--accent); font-size: 0.9375rem; margin-top: auto; align-self: flex-end; }
 
   @media (max-width: 960px) {
     .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tabelas-raiz { grid-template-columns: 1fr; }
-  }
+    }
   @media (max-width: 600px) {
-    /* Celular: só o essencial (Figma, Mobile / Análises): sem notas dos números, tabelas e descrições; cards em duas colunas. */
-    .so-largo { display: none; }
+    /* Celular: cards em duas colunas (Figma, Mobile / Análises). */
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .item { padding: 16px; gap: 12px; }
     .item h3 { font-size: 1rem; }
-    .item .abrir { margin-top: auto; align-self: flex-end; }
     .valor { font-size: 1.75rem; }
     .numero { padding: 14px 16px; }
     .painel-niveis { padding: 16px; }
@@ -261,9 +177,5 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
     .col-trilho { height: 120px; }
     .col-v { font-size: 0.6875rem; }
     .col-n { font-size: 0.6875rem; }
-    .bloco-raiz { padding: 16px 12px 12px; }
-    .compacta td, .compacta th { padding: 4px 6px; }
-    .compacta td.barra { min-width: 48px; }
-    .compacta th { font-size: 0.75rem; }
   }
 </style>
