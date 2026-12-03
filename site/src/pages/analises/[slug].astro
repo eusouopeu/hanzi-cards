@@ -1,8 +1,9 @@
 ---
+import Ajuda from '../../components/Ajuda.astro';
 import Base from '../../layouts/Base.astro';
 import Grafico from '../../components/analises/Grafico.astro';
 import Tabela from '../../components/analises/Tabela.astro';
-import { indiceAnalises, lerAnalise, LIMITE_INLINE, num, urlDownload } from '../../lib/analises';
+import { indiceAnalises, lerAnalise, LIMITE_INLINE, num, urlGithub, urlDownload } from '../../lib/analises';
 import SeletorNivel from '../../components/SeletorNivel.astro';
 import { catalogo, abasPrincipais, conclusao } from '../../lib/catalogo';
 import { lerColunas, colunaNivel } from '../../lib/tabela';
@@ -54,7 +55,7 @@ const temNivel = analise.abas.some((a) => {
   {temNivel && (
     <div class="filtro-nivel">
       <SeletorNivel />
-      <p class="sub">As tabelas com coluna de nível mostram só os níveis marcados. Linhas fora do HSK continuam.</p>
+      <Ajuda rotulo="Sobre o filtro de nível">As tabelas com coluna de nível mostram só os níveis marcados. Linhas fora do HSK continuam.</Ajuda>
     </div>
   )}
 
@@ -64,7 +65,8 @@ const temNivel = analise.abas.some((a) => {
       {k === 0 && frase && <p class="conclusao">{frase}</p>}
       {a.linhas.length <= LIMITE_INLINE
         ? <Tabela aba={a} analise={analise} />
-        : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub">Carregando a tabela…</p></div>}
+        : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub carregando">Carregando a tabela…</p></div>}
+      <p class="fonte">Fonte: <a href={urlGithub(o.planilha)}>{o.planilha.split('/').pop()}</a>, gerada por <a href={urlGithub(o.script)}>{o.script.split('/').pop()}</a>; fontes brutas em <a href={`${base}/sobre/`}>Sobre</a>.</p>
     </section>
   ))}
 
@@ -76,7 +78,7 @@ const temNivel = analise.abas.some((a) => {
           <h3>{a.nome} <small class="sub" data-conta>{num(a.linhas.length - 1)} linhas</small></h3>
           {a.linhas.length <= LIMITE_INLINE
             ? <Tabela aba={a} analise={analise} />
-            : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub">Carregando a tabela…</p></div>}
+            : <div class="remota" data-url={`${base}/dados-analises/${analise.slug}.json`} data-aba={a.nome}><p class="sub carregando">Carregando a tabela…</p></div>}
         </section>
       ))}
     </details>
@@ -91,11 +93,9 @@ const temNivel = analise.abas.some((a) => {
       {seguinte ? <a href={`${base}/analises/${seguinte.slug}/`}>{seguinte.titulo} →</a> : <span></span>}
     </nav>
   )}
-  <div id="dica" role="tooltip"></div>
 </Base>
 
 <script>
-  import '../../scripts/dica';
   import '../../scripts/tabelas';
 
   // Abas: o link abre a seção recolhida e a pílula da aba visível fica marcada.
@@ -128,7 +128,7 @@ const temNivel = analise.abas.some((a) => {
 </script>
 
 <style>
-  .leia { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .leia { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--borda-card); border-radius: 12px; padding: 12px 16px; }
   .leia summary { cursor: pointer; font-weight: 700; }
   .leia pre { white-space: pre-wrap; font-family: var(--font); font-size: 0.875rem; margin: 12px 0 0; color: var(--text-sub); }
   /* Uma linha só, presa no alto ao rolar; o que não cabe rola para o lado. */
@@ -151,6 +151,8 @@ const temNivel = analise.abas.some((a) => {
   .filtro-nivel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin: 24px 0 0; }
   .filtro-nivel :global(.seletor) { flex: 0 1 380px; }
   .filtro-nivel p { margin: 0; font-size: 0.8125rem; flex: 1 1 240px; max-width: 48ch; }
+  .fonte { margin: 8px 0 0; font-size: 0.8125rem; color: var(--text-sub); }
+  .fonte a { color: inherit; }
   .completos { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; }
   .completos > summary { cursor: pointer; font-weight: 700; font-size: 1.125rem; }
   .completos > summary .sub { font-weight: 400; font-size: 0.875rem; }

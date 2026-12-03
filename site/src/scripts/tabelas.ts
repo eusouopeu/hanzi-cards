@@ -1,3 +1,4 @@
+import { mostrarErro, ERRO_CONEXAO } from '../lib/estados';
 // Comportamento das tabelas de análise no navegador: ordenar pelo cabeçalho, filtrar pelos níveis marcados,
 // abrir o cartão no celular, ligar os hanzi aos cartões e montar as abas grandes a partir do JSON.
 import { lerColunas, cabecalhoHtml, linhaHtml, colunaNivel, viraCartao, ehTotal, type Coluna } from '../lib/tabela';
@@ -87,8 +88,13 @@ const cache = new Map<string, Promise<{ abas: { nome: string; linhas: Celula[][]
 
 async function montarRemota(caixa: HTMLElement) {
   const url = caixa.dataset.url!;
-  if (!cache.has(url)) cache.set(url, fetch(url).then((r) => r.json()));
-  const dado = await cache.get(url)!;
+  if (!cache.has(url)) cache.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
+  let dado;
+  try { dado = await cache.get(url)!; } catch {
+    cache.delete(url);
+    mostrarErro(caixa, ERRO_CONEXAO, () => { caixa.innerHTML = '<p class="sub carregando">Carregando a tabela…</p>'; montarRemota(caixa); });
+    return;
+  }
   const aba = dado.abas.find((a) => a.nome === caixa.dataset.aba)!;
   const [cab, ...corpo] = aba.linhas;
   const fmts = (aba.formatos ?? []).slice(1);

@@ -1,6 +1,6 @@
 # Perfil estético do hub de mandarim
 
-Desde 3 de dezembro de 2026, os projetos do Pedro seguem um **padrão único** de aparência e uso, no repositório `apps-shared` (`~/Codigos/apps/_shared/`, em github.com/eusouopeu/apps-shared):
+Desde 3 de dezembro de 2026, os projetos do Pedro seguem um **padrão único** de aparência e uso, no repositório `apps-shared` (`~/Codigos/_shared/`, em github.com/eusouopeu/apps-shared):
 
 - `design-standards.md`: variáveis, tipografia, cor, navegação, tabelas, gráficos, estados, busca e movimento;
 - `minimalismo.md`, `mobile-design.md` e `desktop-design.md`;
@@ -81,20 +81,12 @@ Quatro botões (Errei, Difícil, Bom, Fácil), com o intervalo pequeno em cima. 
 - **Controles:** grandes (anterior, tocar/pausar, próximo). Funcionam também pelo volante, pelo fone e pela tela de bloqueio. A tela fica acesa enquanto toca, e cada baralho lembra onde parou.
 - **Ícone:** o carro, desenhado no traço do Heroicons.
 
-## 6 Adequações pendentes ao padrão único
+## 6 Adequações ao padrão único
 
-O site e os cartões ainda não seguem estas regras do padrão único. Entram quando a tela for tocada, ou numa rodada própria se o Pedro pedir.
+Feitas no site em 3 de dezembro de 2026: interface em Montserrat, cards sem borda sobre o lavanda (variável `--borda-card`), trilha e selos de lista neutros, relação de som e classe das famílias em degraus de roxo (variáveis `--rel-*`), aba ativa com ícone `24/solid`, dica nos botões-ícone (mouse, foco e toque longo), estados de carregando, erro com "Tentar de novo" e vazio com ação, busca com recentes, termo destacado, grupos por tipo e sugestão em "sem resultados", ficha que fecha ao arrastar, ⓘ em popover (Progresso, filtros de nível, ajustes do Estudar, uso no carro), movimento por variáveis com `prefers-reduced-motion`, cabeçalho de tabela tingido, coluna principal em Bold e fonte dos dados em cinza.
 
-- **Interface do site em Montserrat**, mantendo a Noto Sans SC no chinês (seção 1).
-- **Cards sem borda** sobre o fundo lavanda (`minimalismo.md`, "Bordas e elevação").
-- **Menos roxo cheio** (regra 60-30-10): trilha, links de apoio e selos de lista passam para neutro ou degrau claro; o 700 fica no pinyin, na ação principal e no estado ativo.
-- **Relação de som e classe das famílias em degraus de roxo** (seção 4.3). Hoje estão em verde, roxo e vermelho, no site e nas notas Fonético e Grade do Anki.
-- **Aba ativa da barra inferior com ícone `24/solid`**. Hoje é outline de traço mais grosso.
-- **Algarismos tabulares** nas colunas e contadores.
-- **Estados de carregando e de erro** nas páginas que buscam JSON (Praticar, Folhear, Estudar, Ouvir, Glossário, busca) e estado vazio com ação nas listas filtradas.
-- **Busca com buscas recentes antes de digitar, termo destacado e sugestão em "sem resultados".**
-- **Dica ao passar o mouse e ao manter pressionado** nos botões-ícone.
-- **Ficha do hanzi fechando ao arrastar para baixo** no celular.
-- **ⓘ em popover** no lugar dos textos fixos de explicação (card Progresso, legenda de cores no cartão Fonético, abertura das páginas).
-- **Movimento** com as curvas e durações do padrão e respeito a `prefers-reduced-motion`.
-- **Cabeçalho de tabela tingido**, coluna principal em Bold e fonte dos dados em cinza nas tabelas que ainda não têm.
+Ainda pendente:
+
+- **Pacote do Anki:** `03_pacote.py` já usa os degraus de roxo nas notas Fonético e Grade, mas o `.apkg` do Release só muda na próxima geração do pacote.
+- **Legenda de cores do cartão Fonético** continua como linha de metadados, porque o cartão é o mesmo HTML no Anki, onde não há popover.
+- **Raios e espaços fora da grade de 4 px** (6, 10 e 14 px em alguns componentes) e o roxo do "Hoje" nos cards de baralho.

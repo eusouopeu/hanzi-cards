@@ -194,10 +194,11 @@ const n = (x: number) => x.toLocaleString('pt-BR');
   .passos { padding-left: 20px; max-width: 70ch; }
   .passos li { margin-bottom: 8px; }
 
-  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); max-width: 640px; }
+  .tabela { overflow-x: auto; border: 1px solid var(--borda-card); border-radius: 16px; background: var(--card); max-width: 640px; }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  th { font-size: 0.875rem; color: var(--text-sub); font-weight: 700; }
+  th { font-size: 0.875rem; color: var(--text); font-weight: 700; background: var(--cabecalho-tabela); vertical-align: middle; }
+  tbody td:first-child { font-weight: 700; }
   tfoot td { font-weight: 700; border-bottom: 0; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .acao { text-align: right; width: 1%; white-space: nowrap; }

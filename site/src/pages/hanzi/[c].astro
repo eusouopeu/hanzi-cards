@@ -55,7 +55,7 @@ const descricao = `${p.hz} (${p.pinyin}): ${p.pt}. Composição, família do rad
       {fon ? (
         <>
           <p><a class="chave" href={`${base}/fonetico/${encodeURIComponent(fon.familia.chave)}/`} lang="zh-Hans">{fon.familia.chave}</a> <span class="py">{fon.familia.pinyin}</span>{fon.familia.pt && <span class="sub"> · {fon.familia.pt}</span>}</p>
-          <p class="sub"><span class={`rel r${fon.valor}`}>{fon.relacao}</span> com o fonético</p>
+          <p class="sub"><span class={`selo rel r${fon.valor}`}>{fon.relacao}</span> com o fonético</p>
           <p class="sub">Família <b>{fon.familia.classe}</b>: {classe}</p>
           <Vizinhos vs={fon.vizinhos} />
         </>
@@ -132,16 +132,7 @@ const descricao = `${p.hz} (${p.pinyin}): ${p.pt}. Composição, família do rad
   .bloco p { margin: 4px 0; }
   .chave { font-size: 2rem; text-decoration: none; margin-right: 4px; }
   .selo { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--text-sub); font-size: 0.75rem; text-decoration: none; }
-  .rel { padding: 1px 8px; border-radius: 999px; background: var(--soft); }
-  .rel.r3, .rel.r2 { background: #DCFCE7; color: #166534; }
-  .rel.r1 { background: var(--accent-soft); color: var(--accent); }
-  .rel.r0 { background: #FEE2E2; color: #991B1B; }
-  :root[data-tema='escuro'] .rel.r3, :root[data-tema='escuro'] .rel.r2 { background: #14532D; color: #BBF7D0; }
-  :root[data-tema='escuro'] .rel.r0 { background: #7F1D1D; color: #FECACA; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-tema='claro']) .rel.r3, :root:not([data-tema='claro']) .rel.r2 { background: #14532D; color: #BBF7D0; }
-    :root:not([data-tema='claro']) .rel.r0 { background: #7F1D1D; color: #FECACA; }
-  }
+  .rel { font-size: inherit; }
   .partes { font-size: 2rem; display: flex; gap: 8px; align-items: center; }
   .partes button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); }
   .partes button:hover { color: var(--accent); }
@@ -152,7 +143,7 @@ const descricao = `${p.hz} (${p.pinyin}): ${p.pt}. Composição, família do rad
   .palavras { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .palavras li {
     display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px;
+    background: var(--card); border: 1px solid var(--borda-card); border-radius: 14px; padding: 8px 12px;
   }
   .w-hz { grid-row: 1 / 3; font: inherit; font-size: 1.75rem; line-height: 1; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); }
   .w-hz:hover { color: var(--accent); }

@@ -9,7 +9,8 @@ import Icone from './Icone.astro';
     <input type="search" id="busca-q" placeholder="Hanzi, pinyin ou português" aria-label="Buscar no site" autocomplete="off" enterkeyhint="search" />
     <button type="button" class="busca-fechar" id="busca-fechar">Fechar</button>
   </div>
-  <p class="busca-estado sub" id="busca-estado" aria-live="polite">Digite para buscar nos baralhos e nas análises.</p>
+  <p class="busca-estado sub" id="busca-estado" aria-live="polite"></p>
+  <div class="busca-atalhos" id="busca-atalhos"></div>
   <ul class="busca-lista" id="busca-lista"></ul>
 </dialog>
 
@@ -26,6 +27,59 @@ import Icone from './Icone.astro';
   const q = document.getElementById('busca-q') as HTMLInputElement;
   const lista = document.getElementById('busca-lista')!;
   const estado = document.getElementById('busca-estado')!;
+  const atalhos = document.getElementById('busca-atalhos')!;
+  const CHAVE_RECENTES = 'xzw:buscas';
+  const EXEMPLOS = ['好', 'peng you', 'água', 'radicais'];
+  const NOME_GRUPO: Record<string, string> = { analise: 'Análises', ...NOMES };
+
+  const lerRecentes = (): string[] => { try { return JSON.parse(localStorage.getItem(CHAVE_RECENTES) ?? '[]'); } catch { return []; } };
+  function guardarRecente(t: string) {
+    t = t.trim();
+    if (!t) return;
+    try { localStorage.setItem(CHAVE_RECENTES, JSON.stringify([t, ...lerRecentes().filter((x) => x !== t)].slice(0, 6))); } catch { /* sem armazenamento */ }
+  }
+  /** Botões de termo: buscas recentes, exemplos ou sugestão de correção. */
+  function chips(rotulo: string, termos: string[], limpar = false) {
+    const p = document.createElement('p');
+    p.className = 'busca-chips';
+    const r = document.createElement('span');
+    r.className = 'sub';
+    r.textContent = rotulo;
+    p.append(r);
+    for (const t of termos) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'busca-chip'; b.textContent = t;
+      b.addEventListener('click', () => { q.value = t; buscar(); q.focus(); });
+      p.append(b);
+    }
+    if (limpar) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'busca-limpar'; b.textContent = 'Limpar';
+      b.addEventListener('click', () => { try { localStorage.removeItem(CHAVE_RECENTES); } catch { /* nada */ } vazio(); q.focus(); });
+      p.append(b);
+    }
+    return p;
+  }
+  function vazio() {
+    lista.replaceChildren();
+    const rec = lerRecentes();
+    estado.textContent = 'Hanzi, pinyin (com ou sem tom) ou português, nos baralhos e nas análises.';
+    atalhos.replaceChildren(rec.length ? chips('Recentes:', rec, true) : chips('Experimente:', EXEMPLOS));
+  }
+
+  /** Envolve em <mark> o trecho que casa com o termo, comparando sem acento e sem maiúscula. */
+  function marcar(alvo: HTMLElement, texto: string, termo: string) {
+    if (!termo) { alvo.textContent = texto; return; }
+    let norm = '';
+    const pos: number[] = [];
+    [...texto].reduce((i, ch) => { const n = sem(ch); for (const c of n) { norm += c; pos.push(i); } return i + ch.length; }, 0);
+    const k = norm.indexOf(termo);
+    if (k < 0) { alvo.textContent = texto; return; }
+    const ini = pos[k], fim = k + termo.length < pos.length ? pos[k + termo.length] : texto.length;
+    const m = document.createElement('mark');
+    m.textContent = texto.slice(ini, fim);
+    alvo.replaceChildren(texto.slice(0, ini), m, texto.slice(fim));
+  }
 
   const sem = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const CJK = /[⺀-⿟㐀-䶿一-鿿]/;
@@ -55,28 +109,33 @@ import Icone from './Icone.astro';
     return l.tr.includes(termo) ? 4 : -1;
   }
 
+  let termoAtual = '';
   function item(l: Linha): HTMLLIElement {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.className = 'busca-item';
-    const el = (cls: string, txt: string, lang?: string) => { const s = document.createElement('span'); s.className = cls; s.textContent = txt; if (lang) s.lang = lang; return s; };
+    const el = (cls: string, txt: string, lang?: string, realce = false) => {
+      const s = document.createElement('span'); s.className = cls; if (lang) s.lang = lang;
+      if (realce) marcar(s, txt, termoAtual); else s.textContent = txt;
+      return s;
+    };
     if (l.tipo === 'analise') {
       const [titulo, caminho, grupo] = l.dado as IndiceBusca['analises'][number];
       a.href = `${BASE}${caminho}`;
-      a.append(el('busca-hz busca-titulo', titulo), el('selo', `Análise · ${grupo}`));
+      a.append(el('busca-hz busca-titulo', titulo, undefined, true), el('selo', grupo));
     } else {
       const [slug, id, hz, py, tr, nv] = l.dado as IndiceBusca['notas'][number];
       // Caractere abre a página dele (composição, famílias, palavras); o resto abre o cartão no Folhear.
       a.href = slug === 'caracteres' ? `${BASE}/hanzi/${encodeURIComponent(hz)}/` : hrefNota(slug, id);
       const topo = document.createElement('span');
       topo.className = 'busca-linha';
-      topo.append(el('busca-hz', hz, 'zh-Hans'), el('busca-py', py));
+      topo.append(el('busca-hz', hz, 'zh-Hans', true), el('busca-py', py, undefined, true));
       const meta = document.createElement('span');
       meta.className = 'busca-meta';
-      meta.append(el('selo', NOMES[slug] ?? slug));
       if (nv) meta.append(el('selo nivel', `HSK ${nv}`));
-      a.append(topo, meta, el('busca-tr sub', tr));
+      a.append(topo, meta, el('busca-tr sub', tr, undefined, true));
     }
+    a.addEventListener('click', () => guardarRecente(q.value));
     li.append(a);
     return li;
   }
@@ -85,39 +144,70 @@ import Icone from './Icone.astro';
   async function buscar() {
     const minha = ++vez;
     const bruto = q.value.trim();
-    if (!bruto) { lista.replaceChildren(); estado.textContent = 'Digite para buscar nos baralhos e nas análises.'; return; }
+    if (!bruto) return vazio();
+    atalhos.replaceChildren();
     estado.textContent = 'Buscando…';
-    const linhas = await carregar();
+    let linhas: Linha[];
+    try { linhas = await carregar(); } catch {
+      indice = null;
+      if (minha === vez) { estado.textContent = 'Não deu para carregar o índice da busca. Confira a conexão e tente de novo.'; const b = document.createElement('button'); b.type = 'button'; b.className = 'busca-chip'; b.textContent = 'Tentar de novo'; b.addEventListener('click', buscar); atalhos.replaceChildren(b); }
+      return;
+    }
     if (minha !== vez) return;
     const hz = CJK.test(bruto);
     const termo = hz ? bruto : sem(bruto);
     const termoJunto = termo.replace(/[\s'’-]/g, '');
-    const achados = linhas
-      .map((l) => ({ l, p: nota(l, termo, termoJunto, hz) }))
+    const achar = (t: string, tj: string) => linhas
+      .map((l) => ({ l, p: nota(l, t, tj, hz) }))
       .filter((x) => x.p >= 0)
       .sort((a, b) => a.p - b.p || (ORDEM[(a.l.dado as string[])[0]] ?? 9) - (ORDEM[(b.l.dado as string[])[0]] ?? 9));
-    lista.replaceChildren(...achados.slice(0, LIMITE).map((x) => item(x.l)));
-    estado.textContent = achados.length
-      ? (achados.length > LIMITE ? `${LIMITE} primeiros de ${achados.length.toLocaleString('pt-BR')} resultados` : `${achados.length.toLocaleString('pt-BR')} ${achados.length === 1 ? 'resultado' : 'resultados'}`)
-      : 'Nada encontrado. Tente o pinyin sem acento ou uma palavra em português.';
+    const achados = achar(termo, termoJunto);
+    termoAtual = termo;
+    // Agrupa por tipo (Análises, Palavras, Caracteres…), na ordem do melhor resultado de cada grupo.
+    const grupos = new Map<string, Linha[]>();
+    for (const x of achados.slice(0, LIMITE)) {
+      const g = x.l.tipo === 'analise' ? 'analise' : (x.l.dado as string[])[0];
+      (grupos.get(g) ?? grupos.set(g, []).get(g)!).push(x.l);
+    }
+    const itens: HTMLLIElement[] = [];
+    for (const [g, ls] of grupos) {
+      if (grupos.size > 1) { const h = document.createElement('li'); h.className = 'busca-grupo'; h.textContent = NOME_GRUPO[g] ?? g; itens.push(h); }
+      itens.push(...ls.map(item));
+    }
+    lista.replaceChildren(...itens);
+    if (achados.length) {
+      estado.textContent = achados.length > LIMITE ? `${LIMITE} primeiros de ${achados.length.toLocaleString('pt-BR')} resultados` : `${achados.length.toLocaleString('pt-BR')} ${achados.length === 1 ? 'resultado' : 'resultados'}`;
+      return;
+    }
+    // Sem resultados: sugere o termo mais longo que ainda acha algo (tirando letras do fim) e exemplos.
+    estado.textContent = `Nada para "${bruto}".`;
+    let sugestao = '';
+    for (let n = [...bruto].length - 1; n >= 2 && !sugestao; n--) {
+      const t = [...bruto].slice(0, n).join('');
+      const tt = hz ? t : sem(t);
+      if (achar(tt, tt.replace(/[\s'’-]/g, '')).length) sugestao = t;
+    }
+    atalhos.replaceChildren(sugestao ? chips('Tente:', [sugestao]) : chips('Tente o pinyin sem tom ou uma palavra em português, como', EXEMPLOS));
   }
 
   function abrir() {
     if (dlg.open) return;
     dlg.showModal();
+    if (!q.value.trim()) vazio();
     q.select();
     carregar();
   }
   let espera = 0;
   q.addEventListener('input', () => { clearTimeout(espera); espera = window.setTimeout(buscar, 120); });
   q.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { const a = lista.querySelector<HTMLAnchorElement>('a'); if (a) location.href = a.href; }
+    if (e.key === 'Enter') { const a = lista.querySelector<HTMLAnchorElement>('a'); if (a) { guardarRecente(q.value); location.href = a.href; } }
     if (e.key === 'ArrowDown') { e.preventDefault(); lista.querySelector<HTMLAnchorElement>('a')?.focus(); }
   });
   lista.addEventListener('keydown', (e) => {
-    const atual = (e.target as HTMLElement).closest('li');
-    if (e.key === 'ArrowDown') { e.preventDefault(); atual?.nextElementSibling?.querySelector<HTMLAnchorElement>('a')?.focus(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); const ant = atual?.previousElementSibling?.querySelector<HTMLAnchorElement>('a'); (ant ?? q).focus(); }
+    const links = [...lista.querySelectorAll<HTMLAnchorElement>('a')];
+    const i = links.indexOf(e.target as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') { e.preventDefault(); links[i + 1]?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); (links[i - 1] ?? q).focus(); }
   });
   // Teclas dentro da busca não chegam aos atalhos de Folhear, Estudar e Ouvir (espaço, Enter, setas).
   dlg.addEventListener('keydown', (e) => e.stopPropagation());
@@ -134,7 +224,7 @@ import Icone from './Icone.astro';
 <style>
   .busca {
     width: min(640px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 96px)); margin: 72px auto auto; padding: 0;
-    border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--text); box-shadow: var(--sombra);
+    border: 1px solid var(--borda-card); border-radius: 20px; background: var(--card); color: var(--text); box-shadow: var(--sombra);
     display: none; flex-direction: column; overflow: hidden;
   }
   .busca[open] { display: flex; }
@@ -146,6 +236,17 @@ import Icone from './Icone.astro';
   .busca-topo input::-webkit-search-cancel-button { cursor: pointer; }
   .busca-fechar { font: inherit; font-size: 0.875rem; border: 1px solid var(--line); background: var(--card); color: var(--text-sub); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
   .busca-estado { margin: 0; padding: 10px 16px 6px; font-size: 0.8125rem; }
+  .busca-atalhos:empty { display: none; }
+  .busca-atalhos { padding: 0 16px 12px; }
+  .busca-atalhos :global(.busca-chips) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 0.875rem; }
+  .busca-atalhos :global(.busca-chip) {
+    font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    transition: border-color var(--dur-micro) var(--curva-move);
+  }
+  .busca-atalhos :global(.busca-chip:hover) { border-color: var(--accent); }
+  .busca-atalhos :global(.busca-limpar) { font: inherit; border: 0; background: none; color: var(--text-sub); text-decoration: underline; cursor: pointer; padding: 4px; }
+  .busca-lista :global(.busca-grupo) { padding: 12px 12px 4px; font-size: 0.75rem; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.04em; }
+  .busca-lista :global(mark) { background: var(--rel-media-fundo); color: var(--rel-media-texto); border-radius: 3px; padding: 0 1px; }
   .busca-lista { list-style: none; margin: 0; padding: 0 8px 8px; overflow-y: auto; }
   .busca-lista :global(.busca-item) {
     display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: inherit;

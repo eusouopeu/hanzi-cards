@@ -76,7 +76,7 @@ for (const s of b.subbaralhos) {
   </details>
 
   <section class="mesa" aria-live="polite">
-    <p class="contador sub" id="contador">Carregando…</p>
+    <p class="contador sub carregando" id="contador">Carregando o baralho…</p>
     <div class="cartao-caixa" id="caixa" tabindex="0" role="button" aria-label="Virar cartão">
       <button type="button" class="salvar" id="salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário">
         <Icone nome="bookmark" />
@@ -93,6 +93,7 @@ for (const s of b.subbaralhos) {
 </Base>
 
 <script>
+  import { mostrarErro, ERRO_CONEXAO } from '../../../lib/estados';
   import type { Baralho, Cartao } from '../../../lib/baralhos';
   import { frente, verso, textoBusca, normalizar } from '../../../lib/cartao';
   import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
@@ -173,7 +174,18 @@ for (const s of b.subbaralhos) {
   function mostrar(virar: boolean) {
     virado = virar;
     if (!lista.length) {
-      cartaoEl.innerHTML = '<p class="vazio">Nenhum cartão com esses filtros.</p>';
+      // Estado vazio com saída: limpar os filtros desta página (os níveis ficam no seletor de nível).
+      cartaoEl.innerHTML = '<div class="vazio"><p>Nenhum cartão com esses filtros e níveis.</p>' +
+        '<button type="button" class="botao" id="limpar-filtros">Limpar filtros</button></div>';
+      document.getElementById('limpar-filtros')!.addEventListener('click', (e) => {
+        e.stopPropagation();
+        for (const el of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
+          if (el.name === 'soImagem' || el.name === 'som') continue;
+          if (el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')) el.checked = el.defaultChecked;
+          else el.value = el instanceof HTMLSelectElement ? (el.querySelector<HTMLOptionElement>('option[selected]') ?? el.options[0]).value : '';
+        }
+        filtrar();
+      });
       contador.textContent = '0 cartões';
       return;
     }
@@ -266,12 +278,12 @@ for (const s of b.subbaralhos) {
       const nota = new URLSearchParams(location.search).get('nota');
       if (nota) irPara(nota);
     })
-    .catch(() => { contador.textContent = 'Não foi possível carregar o baralho.'; });
+    .catch(() => { contador.textContent = ''; mostrarErro(document.getElementById('cartao')!, ERRO_CONEXAO); });
 </script>
 
 <style>
   .recorte { flex-basis: 100%; margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--accent); }
-  .painel { margin: 24px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .painel { margin: 24px 0 24px; background: var(--card); border: 1px solid var(--borda-card); border-radius: 12px; }
   .painel summary { cursor: pointer; padding: 12px 16px; font-size: 0.875rem; color: var(--text-sub); }
   .painel[open] summary { padding-bottom: 0; }
   :global(.seletor-filtros) { padding: 16px 16px 0; max-width: 420px; }
@@ -293,5 +305,6 @@ for (const s of b.subbaralhos) {
   .acoes button:hover { border-color: var(--accent); }
   .acoes .primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); min-width: 120px; }
   @media (max-width: 600px) { .acoes .rot { display: none; } }
-  :global(.vazio) { color: var(--text-sub); }
+  :global(.vazio) { color: var(--text-sub); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  :global(.vazio p) { margin: 0; }
 </style>

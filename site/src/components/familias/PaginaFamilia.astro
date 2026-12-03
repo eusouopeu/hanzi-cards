@@ -55,8 +55,8 @@ const href = (x: Familia) => `${raiz}${encodeURIComponent(x.chave)}/`;
             <span class="m-py">{m.pinyin}</span>
             <span class="m-pt sub">{m.pt}</span>
             {fon
-              ? <span class={`m-rel r${m.valor}`}>{m.extra}</span>
-              : <span class="m-rel">{m.extra}</span>}
+              ? <span class={`selo m-rel r${m.valor}`}>{m.extra}</span>
+              : <span class="selo m-rel">{m.extra}</span>}
           </li>
         ))}
       </ul>
@@ -80,9 +80,6 @@ const href = (x: Familia) => `${raiz}${encodeURIComponent(x.chave)}/`;
   .fam-py span { color: var(--text); font-weight: 400; }
   .topo-fam .sub { margin: 0; font-size: 0.875rem; }
   .classe { margin: 8px 0 0; font-size: 0.875rem; }
-  .cl-Confiável { background: #DCFCE7; color: #166534; }
-  .cl-Sórima { background: var(--accent-soft); color: var(--accent); }
-  .cl-Enganoso { background: #FEE2E2; color: #991B1B; }
   .numeros { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   .numeros li { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; position: relative; overflow: hidden; }
   .numeros b { font-size: 1.75rem; }
@@ -94,22 +91,13 @@ const href = (x: Familia) => `${raiz}${encodeURIComponent(x.chave)}/`;
   .membros { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
   .membros li {
     display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; align-items: center;
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px;
+    background: var(--card); border: 1px solid var(--borda-card); border-radius: 14px; padding: 10px 12px;
   }
   .m-hz { grid-row: 1 / 4; font: inherit; font-size: 2.25rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--text); padding: 0; }
   .m-hz:hover { color: var(--accent); }
   .m-py { color: var(--accent); font-weight: 700; }
   .m-pt { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .m-rel { font-size: 0.75rem; justify-self: start; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--text-sub); }
-  .m-rel.r3, .m-rel.r2 { background: #DCFCE7; color: #166534; }
-  .m-rel.r1 { background: var(--accent-soft); color: var(--accent); }
-  .m-rel.r0 { background: #FEE2E2; color: #991B1B; }
-  :root[data-tema='escuro'] .m-rel.r3, :root[data-tema='escuro'] .m-rel.r2, :root[data-tema='escuro'] .cl-Confiável { background: #14532D; color: #BBF7D0; }
-  :root[data-tema='escuro'] .m-rel.r0, :root[data-tema='escuro'] .cl-Enganoso { background: #7F1D1D; color: #FECACA; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-tema='claro']) .m-rel.r3, :root:not([data-tema='claro']) .m-rel.r2, :root:not([data-tema='claro']) .cl-Confiável { background: #14532D; color: #BBF7D0; }
-    :root:not([data-tema='claro']) .m-rel.r0, :root:not([data-tema='claro']) .cl-Enganoso { background: #7F1D1D; color: #FECACA; }
-  }
+  .m-rel { font-size: 0.75rem; justify-self: start; padding: 1px 8px; }
   .paginacao { display: flex; justify-content: space-between; margin-top: 40px; font-weight: 700; }
   .paginacao a { text-decoration: none; }
   @media (max-width: 600px) {

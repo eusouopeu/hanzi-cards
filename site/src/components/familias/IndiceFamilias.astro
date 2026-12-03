@@ -1,4 +1,5 @@
 ---
+import Ajuda from '../Ajuda.astro';
 // Índice das famílias (fonético ou radical): um bloco por grupo, cada família num cartão com o componente,
 // o pinyin, quantos caracteres tem e a taxa principal numa barra. O seletor de nível apaga as famílias que
 // só começam depois dos níveis marcados.
@@ -25,7 +26,7 @@ const raiz = tipo === 'fonetico' ? `${base}/fonetico/` : `${base}/radicais/`;
   <h1>{titulo}</h1>
   <p class="lead">{lead}</p>
   <p><a href={analise.href}>{analise.texto} →</a></p>
-  <div class="filtro"><SeletorNivel /><p class="sub">Famílias que só começam em níveis desmarcados ficam apagadas.</p></div>
+  <div class="filtro"><SeletorNivel /><Ajuda rotulo="Sobre o filtro de nível">Famílias que só começam em níveis desmarcados ficam apagadas.</Ajuda></div>
 
   {grupos.map((g) => (
     <section class="grupo">

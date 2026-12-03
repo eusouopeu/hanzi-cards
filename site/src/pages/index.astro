@@ -167,11 +167,9 @@ const maxCx = Math.max(...conectados.flatMap((c) => c.porNivel));
       </ul>
     </section>
   ))}
-  <div id="dica" role="tooltip"></div>
 </Base>
 
 <script>
-  import '../scripts/dica';
   import { lerNiveis, aoMudarNiveis, rotuloNiveis } from '../lib/niveis';
   import { carregarLigacoes, ligarHanzi } from '../lib/ligar';
 

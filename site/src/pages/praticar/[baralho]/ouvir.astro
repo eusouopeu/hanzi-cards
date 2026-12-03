@@ -1,4 +1,5 @@
 ---
+import Ajuda from '../../../components/Ajuda.astro';
 // Ouvir: shadowing sem tocar na tela, pensado para o trajeto de carro. Para cada cartão dos níveis marcados,
 // na ordem planejada do baralho: a tradução em português (voz do navegador) e três vezes o áudio em mandarim,
 // cada uma seguida de uma pausa para repetir em voz alta. Não mexe no agendamento do Estudar.
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <section class="radio" id="radio" data-slug={b.slug} aria-label="Reprodução">
     <div class="painel">
-      <p class="fase" id="fase" aria-live="polite">Pronto para começar</p>
+      <p class="fase carregando" id="fase" aria-live="polite">Carregando o baralho…</p>
       <ol class="passos" aria-hidden="true">
         <li data-passo="pt">PT</li><li data-passo="1">1</li><li data-passo="2">2</li><li data-passo="3">3</li>
       </ol>
@@ -62,13 +63,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <label><input type="radio" name="pausa" value="2.2" /> Longa</label>
       </fieldset>
       <button type="button" class="botao texto" id="reiniciar">Voltar ao primeiro cartão</button>
-      <p class="sub aviso">No carro: deixe o celular no suporte e use os botões do volante, do fone ou da tela de bloqueio (tocar, pausar, próximo e anterior).</p>
-      <p class="sub aviso" id="aviso">A pausa dura o tempo do áudio vezes o fator escolhido, mais um segundo. A tela fica acesa enquanto toca; com a tela bloqueada, alguns celulares interrompem a voz em português.</p>
+      <p class="sub aviso com-ajuda" id="aviso">Como usar no carro <Ajuda rotulo="Como usar no carro">Deixe o celular no suporte e use os botões do volante, do fone ou da tela de bloqueio (tocar, pausar, próximo e anterior). A pausa dura o tempo do áudio vezes o fator escolhido, mais um segundo. A tela fica acesa enquanto toca; com a tela bloqueada, alguns celulares interrompem a voz em português.</Ajuda></p>
     </div>
   </details>
 </Base>
 
 <script>
+  import { mostrarErro, ERRO_CONEXAO } from '../../../lib/estados';
   import { lerNiveis, aoMudarNiveis } from '../../../lib/niveis';
   import type { Baralho } from '../../../lib/baralhos';
   import { lerRecorte, passa, rotuloRecorte, semRecorte } from '../../../lib/recorte';
@@ -235,7 +236,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   // Algumas vozes só aparecem depois deste evento.
   if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 
-  fetch(`${BASE}/dados/baralhos/${slug}.json`).then((r) => r.json()).then((b: Baralho) => {
+  fetch(`${BASE}/dados/baralhos/${slug}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((b: Baralho) => {
     const vistas = new Set<string>();
     const recorte = lerRecorte();
     if (recorte.tons || recorte.tag) {
@@ -262,14 +263,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
     montarFila();
     $('fase').textContent = 'Pronto para começar';
-  }).catch(() => { $('fase').textContent = 'Não foi possível carregar o baralho. Recarregue a página.'; });
+    $('fase').classList.remove('carregando');
+  }).catch(() => { $('fase').classList.remove('carregando'); mostrarErro($('fase'), ERRO_CONEXAO); });
 </script>
 
 <style>
   .lead { margin: 12px 0 0; max-width: 62ch; }
   .recorte { margin: 8px 0 0; font-weight: 700; color: var(--accent); }
   .radio { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 560px; }
-  .painel { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; text-align: center; }
+  .painel { width: 100%; background: var(--card); border: 1px solid var(--borda-card); border-radius: 24px; padding: 24px; text-align: center; }
   .fase { margin: 0; font-weight: 700; color: var(--accent); font-size: 1rem; min-height: 1.5em; }
   .passos { list-style: none; display: flex; justify-content: center; gap: 8px; padding: 0; margin: 12px 0 8px; }
   .passos li { min-width: 40px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 999px; border: 1.5px solid var(--accent-line); color: var(--text-sub); font-size: 0.8125rem; font-weight: 700; }

@@ -1,4 +1,6 @@
 ---
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/700.css';
 import '@fontsource/noto-sans-sc/400.css';
 import '@fontsource/noto-sans-sc/700.css';
 import '../styles/tokens.css';
@@ -68,7 +70,7 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       <nav class="nav-baixo" aria-label="Principal">
         {nav.map((item) => (
           <a href={item.href} aria-current={item.ativo(path) ? 'page' : undefined} aria-label={item.rotulo} title={item.rotulo}>
-            <Icone nome={item.icone} />
+            <Icone nome={item.icone} solido={item.ativo(path)} />
           </a>
         ))}
       </nav>
@@ -78,7 +80,18 @@ const path = Astro.url.pathname.replace(/\/$/, '');
     </div>
     <Busca />
     <Ficha />
+    <div id="dica" role="tooltip"></div>
     <script>
+      import '../scripts/dica';
+      // ⓘ: no computador, o popover abre ancorado embaixo do botão que o chamou.
+      document.addEventListener('toggle', (e) => {
+        const pop = e.target as HTMLElement;
+        if (!pop.classList?.contains('ajuda-pop') || !pop.matches(':popover-open') || matchMedia('(max-width: 600px)').matches) return;
+        const b = document.querySelector<HTMLElement>(`[popovertarget="${pop.id}"]`)!.getBoundingClientRect();
+        const w = pop.offsetWidth, h = pop.offsetHeight;
+        pop.style.left = `${Math.min(Math.max(16, b.left + b.width / 2 - w / 2), innerWidth - w - 16)}px`;
+        pop.style.top = `${b.bottom + 8 + h > innerHeight - 8 ? b.top - h - 8 : b.bottom + 8}px`;
+      }, true);
       const raiz = document.documentElement;
       const escuroSistema = matchMedia('(prefers-color-scheme: dark)');
       const escuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : escuroSistema.matches;
@@ -126,11 +139,10 @@ const path = Astro.url.pathname.replace(/\/$/, '');
       display: flex; align-items: center; gap: 12px; position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
     }
-    .nav-baixo, .buscar-baixo { background: var(--card); border: 1px solid var(--line); box-shadow: var(--sombra); }
+    .nav-baixo, .buscar-baixo { background: var(--card); border: 1px solid var(--borda-card); box-shadow: var(--sombra); }
     .nav-baixo { display: flex; gap: 4px; padding: 6px; border-radius: 999px; }
     .nav-baixo a { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 44px; border-radius: 999px; color: var(--text-sub); }
     .nav-baixo a[aria-current='page'] { color: var(--accent); background: var(--accent-soft); }
-    .nav-baixo a[aria-current='page'] :global(.icone) { stroke-width: 2; }
     .buscar-baixo {
       display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; flex-shrink: 0;
       border-radius: 999px; color: var(--text); cursor: pointer; padding: 0;

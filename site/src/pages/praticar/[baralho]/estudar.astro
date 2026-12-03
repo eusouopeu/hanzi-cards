@@ -1,4 +1,5 @@
 ---
+import Ajuda from '../../../components/Ajuda.astro';
 import Base from '../../../layouts/Base.astro';
 import Modos from '../../../components/Modos.astro';
 import SeletorNivel from '../../../components/SeletorNivel.astro';
@@ -33,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <button type="button" class="salvar" id="salvar" aria-pressed="false" aria-label="Salvar no glossário" title="Salvar no glossário" hidden>
         <Icone nome="bookmark" />
       </button>
-      <div class="cartao" id="cartao"><p class="sub">Carregando…</p></div>
+      <div class="cartao" id="cartao"><p class="sub carregando">Carregando o baralho…</p></div>
     </div>
 
     <div class="acoes" id="acoes-frente">
@@ -63,13 +64,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <input type="number" name="novosPorDia" min="0" max="200" step="1" />
       </label>
       <SeletorNivel class="seletor-ajustes" />
-      <p class="sub">Valem para todos os baralhos. O progresso fica só neste navegador: exporte uma cópia em
-        <a href={`${base}/praticar/#progresso`}>Praticar › Progresso</a>.</p>
+      <p class="com-ajuda sub">Valem para todos os baralhos. <Ajuda rotulo="Onde fica o progresso">O progresso fica só neste navegador: exporte uma cópia em <a href={`${base}/praticar/#progresso`}>Praticar › Progresso</a>.</Ajuda></p>
     </form>
   </details>
 </Base>
 
 <script>
+  import { mostrarErro, ERRO_CONEXAO } from '../../../lib/estados';
   import type { Baralho, Cartao } from '../../../lib/baralhos';
   import { frente, verso } from '../../../lib/cartao';
   import { carregar, salvar, montarFila, proximo, previsao, responder, preparar, type Nota, type Fila } from '../../../lib/srs';
@@ -229,7 +230,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     baralho = b as Baralho;
     fila = montarFila(baralho, progresso, lerNiveis());
     seguir();
-  }).catch(() => { cartaoEl.innerHTML = '<p class="sub">Não foi possível carregar o baralho.</p>'; });
+  }).catch(() => { mostrarErro(cartaoEl, ERRO_CONEXAO); document.getElementById('acoes-frente')!.hidden = true; });
 </script>
 
 <style>
@@ -265,9 +266,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .notas button:hover, .notas button:focus-visible { border-color: var(--cor); color: var(--cor); }
   .notas button:active, .notas button.apertado { background: var(--cor); border-color: var(--cor); color: var(--on-accent); }
   .int { font-size: 0.75rem; opacity: 0.8; min-height: 1em; }
-  .fim { text-align: center; padding: 48px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-top: 24px; }
+  .fim { text-align: center; padding: 48px 16px; background: var(--card); border: 1px solid var(--borda-card); border-radius: 16px; margin-top: 24px; }
   .zh-grande { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
-  .ajustes { margin-top: 32px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .ajustes { margin-top: 32px; background: var(--card); border: 1px solid var(--borda-card); border-radius: 12px; padding: 12px 16px; }
   .ajustes summary { cursor: pointer; color: var(--text-sub); font-size: 0.875rem; }
   .ajustes form { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; align-items: flex-end; }
   .ajustes label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; }

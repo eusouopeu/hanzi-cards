@@ -23,15 +23,9 @@
 .cartao .familia { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; text-align: center; }
 .cartao .familia span { white-space: nowrap; }
 .cartao .familia b { font-size: 26px; font-weight: 400; color: inherit; }
-.cartao .r3, .cartao .r2 { color: #15803D; }
-.cartao .r1 { color: var(--accent); }
-.cartao .r0 { color: #B91C1C; }
-:root[data-tema='escuro'] .cartao .r3, :root[data-tema='escuro'] .cartao .r2 { color: #86EFAC; }
-:root[data-tema='escuro'] .cartao .r0 { color: #FCA5A5; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema='claro']) .cartao .r3, :root:not([data-tema='claro']) .cartao .r2 { color: #86EFAC; }
-  :root:not([data-tema='claro']) .cartao .r0 { color: #FCA5A5; }
-}
+.cartao .r3, .cartao .r2 { color: var(--rel-forte-tinta); font-weight: 700; }
+.cartao .r1 { color: var(--rel-media-tinta); }
+.cartao .r0 { color: var(--rel-fraca-tinta); }
 .cartao .grade { margin: 12px auto; border-collapse: collapse; font-size: 34px; }
 .cartao .grade td { padding: 4px 8px; }
 .cartao .grade .g-op { color: var(--gray-400); font-size: 24px; }

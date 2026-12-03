@@ -4,7 +4,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.6;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 ::selection { background: var(--purple-300); color: var(--ink); }
@@ -21,17 +21,18 @@ p { margin: 0 0 12px; }
 .sub { color: var(--text-sub); }
 .lead { font-size: 1.125rem; color: var(--text-sub); max-width: 65ch; }
 .zh { font-weight: 700; }
+[lang^='zh'] { font-family: var(--font-zh); }
 
 /* Trilha de navegação acima do título */
-.trilha { font-size: 0.875rem; margin: 0 0 4px; color: var(--accent); }
-.trilha a { text-decoration: none; }
-.trilha a:hover { text-decoration: underline; }
+.trilha { font-size: 0.875rem; margin: 0 0 4px; color: var(--text-sub); }
+.trilha a { color: inherit; text-decoration: none; }
+.trilha a:hover { color: var(--text); text-decoration: underline; }
 
 /* Botões */
 .botao {
   font: inherit; font-size: 0.9375rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 10px 18px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card);
-  color: var(--text); text-decoration: none; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  color: var(--text); text-decoration: none; cursor: pointer; transition: border-color var(--dur-micro) var(--curva-move), background var(--dur-micro) var(--curva-move);
 }
 .botao:hover { border-color: var(--accent); }
 .botao.primario { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -42,8 +43,9 @@ p { margin: 0 0 12px; }
 .botao:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* Superfícies */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
-.selo { display: inline-block; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--borda-card); border-radius: 16px; }
+/* Selo de lista: neutro (60-30-10); o roxo cheio fica para ação principal, estado ativo e pinyin. */
+.selo { display: inline-block; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text-sub); white-space: nowrap; }
 
 /* Ícone em botão só de ícone */
 .icone { width: 24px; height: 24px; flex-shrink: 0; }
@@ -67,4 +69,50 @@ p { margin: 0 0 12px; }
 /* Celular: âncoras e foco não param embaixo da barra flutuante. */
 @media (max-width: 720px) {
   html { scroll-padding-bottom: 96px; scroll-padding-top: 12px; }
+}
+
+/* Movimento reduzido: só a troca de estado, sem deslocamento. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Dica (tooltip) global: marcas dos gráficos e botões só de ícone. */
+#dica {
+  position: fixed; z-index: 1000; pointer-events: none; max-width: 260px;
+  background: var(--text); color: var(--bg); font-size: 0.8125rem; line-height: 1.4;
+  padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity var(--dur-micro) var(--curva-entra);
+}
+#dica.on { opacity: 1; }
+
+/* Selos de relação de som (r3 a r0) e de classe de família. */
+.selo.r3, .selo.r2, .cl-Confiável { background: var(--rel-forte-fundo); color: var(--rel-forte-texto); }
+.selo.r1, .cl-Sórima { background: var(--rel-media-fundo); color: var(--rel-media-texto); }
+.selo.r0, .cl-Enganoso { background: var(--rel-fraca-fundo); color: var(--rel-fraca-texto); }
+
+/* Estados: carregando pulsa de leve; erro diz o que houve e oferece tentar de novo. */
+.carregando { animation: pulsar 1.4s var(--curva-move) infinite alternate; }
+@keyframes pulsar { from { opacity: 1; } to { opacity: 0.45; } }
+.estado-erro { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; text-align: center; color: var(--text); font-size: 0.9375rem; }
+.estado-erro p { margin: 0; }
+
+/* ⓘ ao lado do texto a que se refere; a explicação abre num popover (folha embaixo no celular). */
+.com-ajuda { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ajuda-botao {
+  display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; flex: none;
+  border: 0; border-radius: 999px; background: transparent; color: var(--text-sub); cursor: pointer; vertical-align: middle;
+  transition: background var(--dur-micro) var(--curva-move), color var(--dur-micro) var(--curva-move);
+}
+.ajuda-botao:hover { background: var(--accent-soft); color: var(--accent); }
+.ajuda-botao .icone { width: 20px; height: 20px; }
+.ajuda-pop {
+  inset: auto; margin: 0; max-width: min(320px, calc(100vw - 32px)); padding: 12px 16px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--text); box-shadow: var(--sombra); font-size: 0.875rem; font-weight: 400; line-height: 1.5;
+  letter-spacing: 0; text-align: left;
+}
+.ajuda-pop:popover-open { animation: ajuda-entra var(--dur-micro) var(--curva-entra); }
+@keyframes ajuda-entra { from { opacity: 0; transform: translateY(4px); } }
+@media (max-width: 600px) {
+  .ajuda-pop { inset: auto 0 0 0; max-width: none; width: 100%; border-radius: 24px 24px 0 0; padding: 20px 24px max(28px, env(safe-area-inset-bottom)); font-size: 0.9375rem; }
+  .ajuda-pop:popover-open { animation-name: folha-entra; animation-duration: var(--dur-camada); }
+  @keyframes folha-entra { from { transform: translateY(100%); } }
 }

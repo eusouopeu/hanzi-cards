@@ -107,8 +107,8 @@ CSS = """
 .familia { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; text-align: center; }
 .familia span { white-space: nowrap; }
 .familia b { font-size: 26px; font-weight: normal; color: inherit; }
-.r3, .r2 { color: #15803D; } .r1 { color: #7E22CE; } .r0 { color: #B91C1C; }
-.nightMode .r3, .nightMode .r2 { color: #86EFAC; } .nightMode .r1 { color: #D8B4FE; } .nightMode .r0 { color: #FCA5A5; }
+.r3, .r2 { color: #7E22CE; font-weight: bold; } .r1 { color: #A855F7; } .r0 { color: #6B7280; }
+.nightMode .r3, .nightMode .r2 { color: #D8B4FE; } .nightMode .r1 { color: #A855F7; } .nightMode .r0 { color: #A1A1AA; }
 .grade { margin: 12px auto; border-collapse: collapse; font-size: 34px; }
 .grade td { padding: 4px 8px; }
 .grade .g-op { color: #9CA3AF; font-size: 24px; }
@@ -235,7 +235,7 @@ M_FONETICO = genanki.Model(
                 '<div class="audio">{{Audio}}</div>'
                 '<div class="bloco"><b>{{Classe}}:</b> {{Explicacao}}<div class="meta">{{Taxas}}</div></div>'
                 '<div class="bloco"><div class="familia">{{Familia}}</div>'
-                '<div class="meta">{{Caracteres}} caracteres no HSK 1-6 · verde: mesma sílaba; roxo: mesma rima; vermelho: rima diferente</div></div>'
+                '<div class="meta">{{Caracteres}} caracteres no HSK 1-6 · roxo forte: mesma sílaba; roxo claro: mesma rima; cinza: rima diferente</div></div>'
                 '{{#Revisar}}<div class="revisar">{{Revisar}}</div>{{/Revisar}}',
     }], css=CSS, sort_field_index=0)
 

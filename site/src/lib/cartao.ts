@@ -84,7 +84,7 @@ export function verso(nota: Nota, cartao: Cartao): string {
         `<div class="audio">${c.Audio}</div>` +
         `<div class="bloco"><b>${c.Classe}:</b> ${c.Explicacao}<div class="meta">${c.Taxas}</div></div>` +
         `<div class="bloco"><div class="familia">${c.Familia}</div><div class="meta">${c.Caracteres} caracteres no HSK 1-6 · ` +
-        'verde: mesma sílaba; roxo: mesma rima; vermelho: rima diferente</div></div>';
+        'roxo forte: mesma sílaba; roxo claro: mesma rima; cinza: rima diferente</div></div>';
       return midia(`<div class="hanzi">${c.Fonetico}</div><hr>` + html + revisar(c));
     case 'grade':
       return midia(`<table class="grade">${cloze(c.Texto, true, cartao.ord + 1)}</table><hr>` +

@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="vazio card" id="vazio" hidden>
     <span class="vazio-icone"><Icone nome="bookmark" /></span>
     <p>Nenhum cartão salvo ainda. Em Folhear ou Estudar, toque no marcador do cartão para guardá-lo aqui.</p>
+    <a class="botao primario" href={`${base}/praticar/`}>Escolher um baralho</a>
     <a class="botao primario" href={`${base}/praticar/`}>Ir para os baralhos</a>
   </div>
   <template id="marcador"><Icone nome="bookmark" cheio /></template>
@@ -72,7 +73,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <style>
   .lead { margin-top: 16px; }
   .lista { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; max-width: 760px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    background: var(--card); border: 1px solid var(--borda-card); border-radius: 16px; }
   :global(.item) { display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; border-top: 1px solid var(--line); }
   :global(.item:first-child) { border-top: 0; }
   :global(.item-link) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: inherit; }

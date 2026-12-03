@@ -192,6 +192,34 @@ const rad = familiasRadical().map((f) => f.chave).join('');
   });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { audio.pause(); });
+  // Celular: arrastar a ficha para baixo pela alça ou pelo topo fecha (bottom sheet).
+  const corpo = dlg.querySelector<HTMLElement>('.ficha-corpo')!;
+  const estreita = matchMedia('(max-width: 600px)');
+  let y0 = -1, dy = 0;
+  corpo.addEventListener('pointerdown', (e) => {
+    const t = e.target as HTMLElement;
+    if (!estreita.matches || e.pointerType === 'mouse' || !t.closest('.ficha-alca, .ficha-topo') || t.closest('button')) return;
+    corpo.setPointerCapture(e.pointerId);
+    y0 = e.clientY; dy = 0;
+    corpo.style.transition = 'none';
+  });
+  corpo.addEventListener('pointermove', (e) => {
+    if (y0 < 0) return;
+    dy = Math.max(0, e.clientY - y0);
+    corpo.style.transform = `translateY(${dy}px)`;
+  });
+  const soltar = () => {
+    if (y0 < 0) return;
+    y0 = -1;
+    corpo.style.transition = '';
+    if (dy > 96) {
+      corpo.style.transform = 'translateY(100%)';
+      // Fecha ao fim da descida (a mesma duração de --dur-camada), sem depender de transitionend.
+      window.setTimeout(() => { dlg.close(); corpo.style.transform = ''; }, 280);
+    } else corpo.style.transform = '';
+  };
+  corpo.addEventListener('pointerup', soltar);
+  corpo.addEventListener('pointercancel', soltar);
   // Teclas dentro da ficha não chegam aos atalhos de Folhear, Estudar e Ouvir.
   dlg.addEventListener('keydown', (e) => { if (e.key !== 'Escape') e.stopPropagation(); });
 
@@ -211,6 +239,10 @@ const rad = familiasRadical().map((f) => f.chave).join('');
 <style>
   .ficha { border: 0; padding: 0; background: transparent; max-width: 480px; width: calc(100% - 32px); color: var(--text); }
   .ficha::backdrop { background: rgba(20, 17, 26, 0.45); }
+  .ficha[open] .ficha-corpo { animation: ficha-entra var(--dur-camada) var(--curva-entra); }
+  .ficha[open]::backdrop { animation: fundo-entra var(--dur-camada) var(--curva-entra); }
+  @keyframes ficha-entra { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @keyframes fundo-entra { from { opacity: 0; } }
   .ficha-corpo { background: var(--card); border-radius: 24px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--sombra); }
   .ficha-alca { display: none; width: 40px; height: 4px; border-radius: 999px; background: var(--line); align-self: center; margin-bottom: -6px; }
   .ficha-topo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; }
@@ -244,5 +276,9 @@ const rad = familiasRadical().map((f) => f.chave).join('');
     .ficha[open] { margin: auto 0 0; width: 100%; max-width: none; }
     .ficha-corpo { border-radius: 24px 24px 0 0; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
     .ficha-alca { display: block; }
+    .ficha-corpo { transition: transform var(--dur-camada) var(--curva-sai); }
+    .ficha-alca, .ficha-topo { touch-action: none; }
+    .ficha-alca { box-sizing: content-box; padding: 8px 40px; margin: -8px auto -14px; background-clip: content-box; }
+    @keyframes ficha-entra { from { transform: translateY(100%); } }
   }
 </style>

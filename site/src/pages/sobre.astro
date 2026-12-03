@@ -48,10 +48,11 @@ const fontes = [...grupos.values()].map((g) => ({ ...g, ...(NOMES[g.repo] ?? { n
 <style>
   .lead { margin-top: 12px; }
   .texto { max-width: 70ch; }
-  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .tabela { overflow-x: auto; border: 1px solid var(--borda-card); border-radius: 16px; background: var(--card); }
   table { border-collapse: collapse; width: 100%; }
   th, td { text-align: left; vertical-align: top; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  th { font-size: 0.875rem; color: var(--text-sub); font-weight: 700; }
+  th { font-size: 0.875rem; color: var(--text); font-weight: 700; background: var(--cabecalho-tabela); vertical-align: middle; }
+  tbody td:first-child { font-weight: 700; }
   tbody tr:last-child td { border-bottom: 0; }
   td:first-child { white-space: nowrap; font-weight: 700; }
 </style>

@@ -1,0 +1,10 @@
+---
+// Botão ⓘ com a explicação num popover (padrão único, "Ajuda e explicações"): fica ao lado do texto a que se refere.
+// Popover ancorado no botão no computador; folha embaixo no celular. O posicionamento é feito em Base.astro.
+import Icone from './Icone.astro';
+interface Props { rotulo: string }
+const { rotulo } = Astro.props;
+const id = `ajuda-${Math.random().toString(36).slice(2, 9)}`;
+---
+<button type="button" class="ajuda-botao" popovertarget={id} aria-label={rotulo}><Icone nome="sobre" /></button>
+<div class="ajuda-pop" id={id} popover role="note"><slot /></div>
